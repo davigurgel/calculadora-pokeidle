@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import gengar from './fixtures/gengar.txt?raw';
 import {
-  DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
+  DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
   freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, restoreRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
 } from './team';
 import type { Arena, RoleCounts, RosterEntry, Stat, TeamCandidate } from './types';
@@ -218,20 +218,21 @@ describe('adviseCandidate', () => {
 
   it('diz que está no time', () => {
     const candidates = candidatesOf([entry(carry({ name: 'Forte', power: 2000 }))]);
-    expect(adviseCandidate(candidates, candidates[0], counts, 'hunt')).toEqual({ kind: 'inTeam' });
+    expect(adviseCandidate(candidates, candidates[0], counts, 'pvp')).toEqual({ kind: 'inTeam' });
   });
 
   it('acha o menor nível para entrar e quem sai', () => {
+    const strongAt100 = ['Forte 1', 'Forte 2', 'Forte 3', 'Forte 4'].map((name) => entry(carry({ name, power: 9000, level: 100 })));
     const candidates = candidatesOf([
-      ...strongCarries(),
-      entry(carry({ name: 'Titular', power: 2000 })),
-      entry(carry({ name: 'Reserva', power: 1000 })),
-    ]);
-    const advice = adviseCandidate(candidates, candidates[5], counts, 'hunt');
-    // Poder 1.000 no Nv 1.000: no Nv 2.000 empata (o titular fica) e no 2.001 passa.
+      ...strongAt100,
+      entry(carry({ name: 'Titular', power: 2000, level: 100 })),
+      entry(carry({ name: 'Reserva', power: 1000, level: 100 })),
+    ], 'guerra');
+    const advice = adviseCandidate(candidates, candidates[5], counts, 'guerra');
     expect(advice.kind).toBe('enters');
     if (advice.kind !== 'enters') return;
-    expect(advice.level).toBe(2001);
+    expect(powerAt(candidates[5].pokemon, advice.level, 'guerra')).toBeGreaterThan(candidates[4].power);
+    expect(powerAt(candidates[5].pokemon, advice.level - 1, 'guerra')).toBeLessThanOrEqual(candidates[4].power);
     expect(advice.replaces.map((candidate) => candidate.pokemon.name)).toEqual(['Titular']);
   });
 
@@ -254,7 +255,7 @@ describe('adviseCandidate', () => {
       entry(carry({ name: 'Carry', power: 2000 })),
       entry(tank({ name: 'Tank', power: 1000 })),
     ]);
-    expect(adviseCandidate(candidates, candidates[5], onlyCarries, 'hunt')).toEqual({ kind: 'never' });
+    expect(adviseCandidate(candidates, candidates[5], onlyCarries, 'pvp')).toEqual({ kind: 'never' });
   });
 
   it('no Showdown o teto do 150 pode impedir a entrada', () => {
@@ -264,6 +265,91 @@ describe('adviseCandidate', () => {
       entry(carry({ name: 'Reserva', power: 1000, level: 150 })),
     ], 'showdown');
     expect(adviseCandidate(candidates, candidates[5], counts, 'showdown')).toEqual({ kind: 'never' });
+  });
+});
+
+describe('hunt (wiki: só o ativo luta; o AoE limpa o bando inteiro)', () => {
+  const huntCandidates = (roster: RosterEntry[], bandSize = DEFAULT_BAND_SIZE): TeamCandidate[] =>
+    roster.map((item) => {
+      const candidate = makeCandidate(item, 'hunt', item.level, bandSize);
+      if (!candidate) throw new Error('ficha inválida');
+      return candidate;
+    });
+
+  it('com AoE o ⚔ vale pelo bando inteiro', () => {
+    expect(huntScore(1000, true, 5)).toBe(5000);
+    expect(huntScore(1000, false, 5)).toBe(1000);
+  });
+
+  it('a pontuação só conta o bando na hunt', () => {
+    const withAoe = entry(carry({ name: 'AoE', power: 1000 }), { aoe: true });
+    expect(makeCandidate(withAoe, 'hunt', withAoe.level, 4)?.score).toBe(4000);
+    expect(makeCandidate(withAoe, 'pvp', withAoe.level, 4)?.score).toBe(makeCandidate(withAoe, 'pvp')?.power);
+  });
+
+  it('o time da hunt é um só, e ignora a composição', () => {
+    expect(teamShape('hunt', DEFAULT_ROLE_COUNTS)).toEqual({ counts: STRONGEST_ROLE_COUNTS, size: 1 });
+    expect(teamShape('pvp', DEFAULT_ROLE_COUNTS)).toEqual({ counts: DEFAULT_ROLE_COUNTS, size: 5 });
+  });
+
+  it('AoE com ⚔ menor vence quem bate mais forte sozinho', () => {
+    const roster = [
+      entry(carry({ name: 'Forte', power: 4000 })),
+      entry(tank({ name: 'Varredor', power: 1000 }), { aoe: true }),
+    ];
+    const plan = buildTeamPlan(roster, DEFAULT_ROLE_COUNTS, 'hunt', 5);
+    expect(names(plan.team)).toEqual(['Varredor']);
+    expect(plan.advice[roster[1].id]).toEqual({ kind: 'inTeam' });
+  });
+
+  it('sem AoE precisa de nível vezes o bando para passar quem tem', () => {
+    const roster = [
+      entry(carry({ name: 'Varredor', power: 1000 }), { aoe: true }),
+      entry(carry({ name: 'Sozinho', power: 1000 })),
+    ];
+    const plan = buildTeamPlan(roster, DEFAULT_ROLE_COUNTS, 'hunt', 5);
+    const advice = plan.advice[roster[1].id];
+    // Varredor pontua 1.000 × 5 = 5.000: no Nv 5.000 empata, no 5.001 passa.
+    expect(advice.kind).toBe('enters');
+    if (advice.kind !== 'enters') return;
+    expect(advice.level).toBe(5001);
+    expect(advice.replaces.map((candidate) => candidate.pokemon.name)).toEqual(['Varredor']);
+  });
+
+  it('ganhar AoE resolve sem subir nível', () => {
+    const roster = [
+      entry(carry({ name: 'Forte', power: 4000 })),
+      entry(carry({ name: 'Fraco', power: 1000 }), { aoe: true }),
+    ];
+    expect(names(buildTeam(huntCandidates(roster, 3), STRONGEST_ROLE_COUNTS, 1))).toEqual(['Forte']);
+    expect(names(buildTeam(huntCandidates(roster, 5), STRONGEST_ROLE_COUNTS, 1))).toEqual(['Fraco']);
+  });
+
+  it('mostra a conta do AoE só na hunt', () => {
+    const [withAoe, without] = huntCandidates([
+      entry(carry({ name: 'Varredor', power: 1000 }), { aoe: true }),
+      entry(carry({ name: 'Sozinho', power: 1000 })),
+    ], 6);
+    expect(huntScoreDetail(withAoe, 'hunt', 6)).toBe('⚔ 1.000 × 6 do bando (AoE) = 6.000');
+    expect(huntScoreDetail(without, 'hunt', 6)).toBeNull();
+    expect(huntScoreDetail(withAoe, 'pvp', 6)).toBeNull();
+  });
+
+  it('textos da hunt', () => {
+    const [best, other] = huntCandidates([
+      entry(carry({ name: 'Varredor', power: 1000 }), { aoe: true }),
+      entry(carry({ name: 'Sozinho', power: 1000 })),
+    ]);
+    expect(adviceText({ kind: 'inTeam' }, best, 'hunt')).toBe('Melhor para a hunt.');
+    expect(adviceText({ kind: 'enters', level: 5001, replaces: [best] }, other, 'hunt'))
+      .toBe('Precisa de Nv 5.001 para virar o melhor da hunt, no lugar de Varredor.');
+  });
+
+  it('o bando fica entre 1 e 30', () => {
+    expect(clampBandSize(0)).toBe(1);
+    expect(clampBandSize(7.8)).toBe(7);
+    expect(clampBandSize(99)).toBe(30);
+    expect(clampBandSize(Number.NaN)).toBe(DEFAULT_BAND_SIZE);
   });
 });
 
@@ -293,7 +379,7 @@ describe('textos', () => {
 
   it('explica cada situação', () => {
     expect(adviceText({ kind: 'inTeam' }, titular, 'pvp')).toBe('No time.');
-    expect(adviceText({ kind: 'enters', level: 2001, replaces: [titular] }, reserva, 'hunt'))
+    expect(adviceText({ kind: 'enters', level: 2001, replaces: [titular] }, reserva, 'pvp'))
       .toBe('Precisa de Nv 2.001 para entrar no lugar de Gengar ✨ (P3).');
     expect(adviceText({ kind: 'blocked', reasons: ['shiny', 'Z-Move'] }, titular, 'showdown'))
       .toBe('Não pode lutar no Showdown: shiny, Z-Move.');
@@ -304,7 +390,7 @@ describe('textos', () => {
   });
 
   it('lista mais de um que sai', () => {
-    expect(adviceText({ kind: 'enters', level: 10, replaces: [titular, reserva, titular] }, reserva, 'hunt'))
+    expect(adviceText({ kind: 'enters', level: 10, replaces: [titular, reserva, titular] }, reserva, 'guerra'))
       .toBe('Precisa de Nv 10 para entrar no lugar de Gengar ✨ (P3), Alakazam e Gengar ✨ (P3).');
   });
 });

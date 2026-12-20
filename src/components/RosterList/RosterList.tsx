@@ -6,11 +6,12 @@ type RosterListProps = {
   roster: RosterEntry[];
   plan: TeamPlan;
   arena: Arena;
+  bandSize: number;
   onUpdate: (id: string, patch: Partial<RosterEntry>) => void;
   onRemove: (id: string) => void;
 };
 
-const RosterList = ({ roster, plan, arena, onUpdate, onRemove }: RosterListProps) => {
+const RosterList = ({ roster, plan, arena, bandSize, onUpdate, onRemove }: RosterListProps) => {
   if (roster.length === 0) return null;
   const candidateById = new Map(plan.candidates.map((candidate) => [candidate.entry.id, candidate]));
   return (
@@ -27,6 +28,7 @@ const RosterList = ({ roster, plan, arena, onUpdate, onRemove }: RosterListProps
             candidate={candidateById.get(entry.id) ?? null}
             advice={plan.advice[entry.id]}
             arena={arena}
+            bandSize={bandSize}
             onUpdate={(patch) => onUpdate(entry.id, patch)}
             onRemove={() => onRemove(entry.id)}
           />

@@ -1,4 +1,4 @@
-import { DEFAULT_ROLE_COUNTS, ROLES, TEAM_SIZE } from './team';
+import { DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, ROLES, TEAM_SIZE, clampBandSize } from './team';
 import type { Arena, Role, RoleCounts, RosterEntry, TeamState } from './types';
 import { ARENAS } from './utils';
 
@@ -12,6 +12,7 @@ export const defaultTeamState = (): TeamState => ({
   roster: [],
   roleCounts: { ...DEFAULT_ROLE_COUNTS },
   arena: 'pvp',
+  bandSize: DEFAULT_BAND_SIZE,
 });
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -59,6 +60,7 @@ export const deserializeTeam = (raw: string | null): TeamState => {
       roster,
       roleCounts: readRoleCounts(data.roleCounts),
       arena: isArena(data.arena) ? data.arena : 'pvp',
+      bandSize: typeof data.bandSize === 'number' ? clampBandSize(data.bandSize) : DEFAULT_BAND_SIZE,
     };
   } catch {
     return defaultTeamState();

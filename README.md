@@ -49,6 +49,7 @@ Cadastre os seus pokemon colando a ficha de cada um. A lista fica salva no naveg
 - **Poder:** é o ⚔ da ficha, convertido pela régua de nível da arena escolhida. Z-Move e AoE desempatam.
 - **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
 - **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
+- **Hunt:** só o pokemon ativo luta, então o site aponta um único melhor caçador, sem composição. Quem tem TM AoE limpa o bando de uma vez, por isso o ⚔ dele conta multiplicado pelo número de selvagens por bando (campo editável, padrão 5, porque a wiki não diz o tamanho). Os outros veem o nível que precisam para virar o melhor da hunt.
 
 ## Desenvolvimento
 

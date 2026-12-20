@@ -174,6 +174,7 @@ export type TeamState = {
   roster: RosterEntry[];
   roleCounts: RoleCounts;
   arena: Arena;
+  bandSize: number;
 };
 
 export type TeamCandidate = {
@@ -183,6 +184,7 @@ export type TeamCandidate = {
   role: Role;
   range: Range;
   power: number;
+  score: number; // o que decide a ordem: o ⚔, ou ⚔ × bando com AoE na hunt
   blockers: string[];
 };
 

@@ -6,6 +6,9 @@ import { COMBAT_STATS, arenaLevel, formatNumber, parseFicha } from './utils';
 // ---------- Constantes ----------
 
 export const TEAM_SIZE = 5;
+export const HUNT_TEAM_SIZE = 1; // na hunt só o pokemon ativo luta
+export const DEFAULT_BAND_SIZE = 5; // estimativa: a wiki não diz quantos selvagens tem um bando
+export const MAX_BAND_SIZE = 30;
 export const ROLES: Role[] = ['tank', 'bruiser', 'carry'];
 export const MAX_SEARCH_LEVEL = 10_000_000;
 export const OUTLAND_FIRST_DEX = 2001; // variantes de Outland: #2001 em diante
@@ -25,7 +28,19 @@ export const STRONGEST_ROLE_COUNTS: RoleCounts = { tank: 0, bruiser: 0, carry: 0
 
 export const usedSlots = (counts: RoleCounts): number => ROLES.reduce((total, role) => total + counts[role], 0);
 
-export const freeSlots = (counts: RoleCounts): number => TEAM_SIZE - usedSlots(counts);
+export const freeSlots = (counts: RoleCounts, teamSize = TEAM_SIZE): number => teamSize - usedSlots(counts);
+
+export const clampBandSize = (value: number): number =>
+  Number.isFinite(value) ? Math.max(1, Math.min(Math.floor(value), MAX_BAND_SIZE)) : DEFAULT_BAND_SIZE;
+
+type TeamShape = {
+  counts: RoleCounts;
+  size: number;
+};
+
+// Na hunt o "time" é um só, o melhor; nas outras arenas, 5 pela composição.
+export const teamShape = (arena: Arena, counts: RoleCounts): TeamShape =>
+  arena === 'hunt' ? { counts: STRONGEST_ROLE_COUNTS, size: HUNT_TEAM_SIZE } : { counts, size: TEAM_SIZE };
 
 // Muda a quantidade de uma função sem deixar o total passar de 5.
 export const setRoleCount = (counts: RoleCounts, role: Role, value: number): RoleCounts => {
@@ -76,29 +91,46 @@ export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): string[]
   ...(entry.aoe ? ['TM AoE'] : []),
 ];
 
-export const makeCandidate = (entry: RosterEntry, arena: Arena, level = entry.level): TeamCandidate | null => {
+// Na hunt o AoE acerta o bando inteiro de uma vez (wiki: "o golpe em área limpa um bando"),
+// então o ⚔ conta multiplicado pelo tamanho do bando. Fora da hunt, vale só o ⚔.
+export const huntScore = (power: number, aoe: boolean, bandSize: number): number => (aoe ? power * bandSize : power);
+
+// Conta exibida quando o AoE multiplica o ⚔ na hunt; null quando a pontuação é o próprio ⚔.
+export const huntScoreDetail = (candidate: TeamCandidate, arena: Arena, bandSize: number): string | null => {
+  if (arena !== 'hunt' || !candidate.entry.aoe) return null;
+  return `⚔ ${formatNumber(candidate.power)} × ${bandSize} do bando (AoE) = ${formatNumber(candidate.score)}`;
+};
+
+export const makeCandidate = (
+  entry: RosterEntry,
+  arena: Arena,
+  level = entry.level,
+  bandSize = DEFAULT_BAND_SIZE,
+): TeamCandidate | null => {
   const pokemon = parseFicha(entry.text);
   if (!pokemon) return null;
+  const power = powerAt(pokemon, level, arena);
   return {
     entry,
     pokemon,
     level,
     role: entry.role ?? suggestRole(pokemon),
     range: rangeOf(pokemon.baseStats),
-    power: powerAt(pokemon, level, arena),
+    power,
+    score: arena === 'hunt' ? huntScore(power, entry.aoe, bandSize) : power,
     blockers: arena === 'showdown' ? showdownBlockers(pokemon, entry) : [],
   };
 };
 
-// Maior poder primeiro; no empate, Z-Move e depois AoE desempatam.
+// Maior pontuação primeiro; no empate, Z-Move e depois AoE desempatam.
 export const compareCandidates = (first: TeamCandidate, other: TeamCandidate): number =>
-  other.power - first.power
+  other.score - first.score
   || Number(other.entry.zMove) - Number(first.entry.zMove)
   || Number(other.entry.aoe) - Number(first.entry.aoe);
 
 // ---------- Montagem ----------
 
-export const buildTeam = (candidates: TeamCandidate[], counts: RoleCounts): TeamMember[] => {
+export const buildTeam = (candidates: TeamCandidate[], counts: RoleCounts, teamSize = TEAM_SIZE): TeamMember[] => {
   const pool = candidates.filter((candidate) => candidate.blockers.length === 0).sort(compareCandidates);
   const used = new Set<string>();
   const take = (accepts: (candidate: TeamCandidate) => boolean): TeamCandidate | undefined => {
@@ -116,7 +148,7 @@ export const buildTeam = (candidates: TeamCandidate[], counts: RoleCounts): Team
       else missingRoles.push(role);
     }
   });
-  for (let slot = 0; slot < freeSlots(counts); slot += 1) {
+  for (let slot = 0; slot < freeSlots(counts, teamSize); slot += 1) {
     const candidate = take(() => true);
     if (candidate) members.push({ candidate, slot: 'livre', outOfRole: false });
   }
@@ -136,15 +168,18 @@ export const adviseCandidate = (
   target: TeamCandidate,
   counts: RoleCounts,
   arena: Arena,
+  bandSize = DEFAULT_BAND_SIZE,
 ): Advice => {
   if (target.blockers.length > 0) return { kind: 'blocked', reasons: target.blockers };
-  const currentTeam = buildTeam(candidates, counts);
+  const shape = teamShape(arena, counts);
+  const currentTeam = buildTeam(candidates, shape.counts, shape.size);
   if (teamIds(currentTeam).has(target.entry.id)) return { kind: 'inTeam' };
 
   const teamAt = (level: number): TeamMember[] | null => {
-    const raised = makeCandidate(target.entry, arena, level);
+    const raised = makeCandidate(target.entry, arena, level, bandSize);
     if (!raised) return null;
-    return buildTeam(candidates.map((candidate) => (candidate === target ? raised : candidate)), counts);
+    const pool = candidates.map((candidate) => (candidate === target ? raised : candidate));
+    return buildTeam(pool, shape.counts, shape.size);
   };
   const entersAt = (level: number): boolean => teamIds(teamAt(level) ?? []).has(target.entry.id);
 
@@ -163,18 +198,25 @@ export const adviseCandidate = (
   return { kind: 'enters', level: high, replaces };
 };
 
-export const buildTeamPlan = (roster: RosterEntry[], counts: RoleCounts, arena: Arena): TeamPlan => {
+export const buildTeamPlan = (
+  roster: RosterEntry[],
+  counts: RoleCounts,
+  arena: Arena,
+  bandSize = DEFAULT_BAND_SIZE,
+): TeamPlan => {
   const candidates: TeamCandidate[] = [];
   const invalidIds: string[] = [];
   roster.forEach((entry) => {
-    const candidate = makeCandidate(entry, arena);
+    const candidate = makeCandidate(entry, arena, entry.level, bandSize);
     if (candidate) candidates.push(candidate);
     else invalidIds.push(entry.id);
   });
-  const advice = Object.fromEntries(
-    candidates.map((candidate) => [candidate.entry.id, adviseCandidate(candidates, candidate, counts, arena)]),
-  );
-  return { candidates, team: buildTeam(candidates, counts), advice, invalidIds };
+  const advice = Object.fromEntries(candidates.map((candidate) => [
+    candidate.entry.id,
+    adviseCandidate(candidates, candidate, counts, arena, bandSize),
+  ]));
+  const shape = teamShape(arena, counts);
+  return { candidates, team: buildTeam(candidates, shape.counts, shape.size), advice, invalidIds };
 };
 
 // ---------- Textos ----------
@@ -189,6 +231,11 @@ const joinNames = (labels: string[]): string =>
   labels.length <= 1 ? labels.join('') : `${labels.slice(0, -1).join(', ')} e ${labels[labels.length - 1]}`;
 
 export const adviceText = (advice: Advice, candidate: TeamCandidate, arena: Arena): string => {
+  if (arena === 'hunt' && advice.kind === 'inTeam') return 'Melhor para a hunt.';
+  if (arena === 'hunt' && advice.kind === 'enters') {
+    const names = joinNames(advice.replaces.map(candidateLabel));
+    return `Precisa de Nv ${formatNumber(advice.level)} para virar o melhor da hunt, no lugar de ${names}.`;
+  }
   if (advice.kind === 'inTeam') return 'No time.';
   if (advice.kind === 'blocked') return `Não pode lutar no Showdown: ${advice.reasons.join(', ')}.`;
   if (advice.kind === 'never') {

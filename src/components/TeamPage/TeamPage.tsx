@@ -5,6 +5,7 @@ import {
 } from '../../utils/team';
 import type { Arena, RemovedEntry, RoleCounts, RosterEntry, TeamState, ToastData } from '../../utils/types';
 import ArenaSelect from '../ArenaSelect/ArenaSelect';
+import BandSizeField from '../BandSizeField/BandSizeField';
 import CompositionEditor from '../CompositionEditor/CompositionEditor';
 import RosterForm from '../RosterForm/RosterForm';
 import RosterList from '../RosterList/RosterList';
@@ -22,8 +23,8 @@ const TeamPage = () => {
   useEffect(() => setSaved(saveTeam(state, browserStorage())), [state]);
 
   const plan = useMemo(
-    () => buildTeamPlan(state.roster, state.roleCounts, state.arena),
-    [state.roster, state.roleCounts, state.arena],
+    () => buildTeamPlan(state.roster, state.roleCounts, state.arena, state.bandSize),
+    [state.roster, state.roleCounts, state.arena, state.bandSize],
   );
 
   const addEntry = (text: string, tag: string): string | null => {
@@ -55,12 +56,15 @@ const TeamPage = () => {
   };
   const setArena = (arena: Arena) => setState((current) => ({ ...current, arena }));
   const setRoleCounts = (roleCounts: RoleCounts) => setState((current) => ({ ...current, roleCounts }));
+  const setBandSize = (bandSize: number) => setState((current) => ({ ...current, bandSize }));
+  const isHunt = state.arena === 'hunt';
 
   return (
     <>
       <p className={styles.intro}>
         Cadastre os seus pokemon colando a ficha de cada um. O site monta o time de 5 pela composição que você escolher
-        e diz que nível cada um precisa para entrar.
+        e diz que nível cada um precisa para entrar. Na hunt, onde só o pokemon ativo luta, ele aponta o melhor
+        caçador.
       </p>
       {!saved && (
         <p className={styles.warning}>
@@ -70,11 +74,13 @@ const TeamPage = () => {
       <RosterForm onAdd={addEntry} />
       <div className={styles.settings}>
         <ArenaSelect label="Onde o time vai lutar" arena={state.arena} onChange={setArena} />
-        <CompositionEditor counts={state.roleCounts} onChange={setRoleCounts} />
+        {isHunt
+          ? <BandSizeField bandSize={state.bandSize} onChange={setBandSize} />
+          : <CompositionEditor counts={state.roleCounts} onChange={setRoleCounts} />}
       </div>
-      <TeamResult plan={plan} arena={state.arena} />
+      <TeamResult plan={plan} arena={state.arena} bandSize={state.bandSize} />
       <RosterList
-        roster={state.roster} plan={plan} arena={state.arena}
+        roster={state.roster} plan={plan} arena={state.arena} bandSize={state.bandSize}
         onUpdate={updateEntry} onRemove={removeEntry}
       />
       <TeamNotes />

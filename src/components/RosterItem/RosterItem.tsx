@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ROLES, ROLE_LABELS, adviceText, candidateLabel, rangeLabel, suggestRole } from '../../utils/team';
+import { ROLES, ROLE_LABELS, adviceText, candidateLabel, huntScoreDetail, rangeLabel, suggestRole } from '../../utils/team';
 import type { Advice, Arena, Role, RosterEntry, TeamCandidate } from '../../utils/types';
 import { formatNumber } from '../../utils/utils';
 import { parseInteger } from '../../utils/xp';
@@ -13,6 +13,7 @@ type RosterItemProps = {
   candidate: TeamCandidate | null;
   advice: Advice | undefined;
   arena: Arena;
+  bandSize: number;
   onUpdate: (patch: Partial<RosterEntry>) => void;
   onRemove: () => void;
 };
@@ -24,7 +25,7 @@ const ADVICE_CLASSES: Record<Advice['kind'], string> = {
   never: styles.blocked,
 };
 
-const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: RosterItemProps) => {
+const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRemove }: RosterItemProps) => {
   // O campo guarda o que foi digitado; o nível só muda quando o número é válido.
   const [levelDraft, setLevelDraft] = useState(String(entry.level));
   const [confirmingRemoval, setConfirmingRemoval] = useState(false);
@@ -70,6 +71,7 @@ const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: Ros
     );
   }
 
+  const scoreDetail = huntScoreDetail(candidate, arena, bandSize);
   return (
     <li className={styles.item}>
       <div className={styles.header}>
@@ -77,7 +79,10 @@ const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: Ros
         <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
         {removeButton}
       </div>
-      <p className={styles.details}>{rangeLabel(candidate.range)}</p>
+      <p className={styles.details}>
+        {rangeLabel(candidate.range)}
+        {scoreDetail && ` · ${scoreDetail}`}
+      </p>
 
       <div className={styles.fields}>
         <label className={styles.field}>Nível

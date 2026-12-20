@@ -68,6 +68,13 @@
   white-space: nowrap;
 }
 
+.score {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
 .warning {
   margin: 8px 0 0;
   font-size: 0.85rem;

@@ -8,6 +8,7 @@ const state: TeamState = {
   roster: [{ id: 'a', text: 'ficha', tag: 'alt', level: 1273, zMove: true, aoe: false, role: 'tank' }],
   roleCounts: { tank: 2, bruiser: 1, carry: 1 },
   arena: 'guerra',
+  bandSize: 8,
 };
 
 const memoryStorage = () => {
@@ -33,7 +34,7 @@ describe('salvar e ler o time', () => {
 
   it('sem nada salvo, começa do padrão', () => {
     expect(deserializeTeam(null)).toEqual(defaultTeamState());
-    expect(defaultTeamState()).toEqual({ roster: [], roleCounts: { tank: 1, bruiser: 2, carry: 2 }, arena: 'pvp' });
+    expect(defaultTeamState()).toEqual({ roster: [], roleCounts: { tank: 1, bruiser: 2, carry: 2 }, arena: 'pvp', bandSize: 5 });
   });
 
   it('dado corrompido ou de outra versão volta ao padrão', () => {
@@ -52,6 +53,7 @@ describe('salvar e ler o time', () => {
       ],
       roleCounts: { tank: 9, bruiser: 9, carry: 9 },
       arena: 'lua',
+      bandSize: 500,
     });
     expect(deserializeTeam(raw)).toEqual({
       roster: [
@@ -60,7 +62,13 @@ describe('salvar e ler o time', () => {
       ],
       roleCounts: { tank: 1, bruiser: 2, carry: 2 },
       arena: 'pvp',
+      bandSize: 30,
     });
+  });
+
+  it('lista salva antes do campo do bando ganha o padrão', () => {
+    const raw = JSON.stringify({ version: 1, roster: [], roleCounts: { tank: 1, bruiser: 2, carry: 2 }, arena: 'hunt' });
+    expect(deserializeTeam(raw).bandSize).toBe(5);
   });
 
   it('não quebra se o navegador bloquear o armazenamento', () => {
