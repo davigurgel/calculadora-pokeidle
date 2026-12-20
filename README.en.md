@@ -53,6 +53,7 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 
 - **List:** each pokemon shows its pixel art sprite and its range next to the name (e.g. "Gengar - 4🏹").
 - **Remove and undo:** the trash can asks for confirmation, and then a notice lets you undo it for a few seconds.
+- **Spreadsheet:** **Export spreadsheet** downloads the list and the settings as an .xlsx file (it opens in Excel and Google Sheets). **Import spreadsheet** loads that file back, for example in another browser or after clearing the site's data. If there is already a list, the site asks whether to replace it or add the new sheets (repeated ones are left out). The notice after the import also lets you undo it. Don't edit the pokemon sheet column: that's where the site reads the pokemon from.
 - **Edit without pasting again:** for each pokemon you can change the level, role, label, Z-Move and AoE TM.
 - **Composition:** you choose how many Tank, Bruiser and Carry slots the team has; whatever is left up to 5 are free slots. There is a default (1 Tank, 2 Bruisers, 2 Carries) and the **Just the 5 strongest** shortcut. If a role has no pokemon left, the slot goes to the strongest one remaining, with an ⓘ icon that explains why.
 - **Suggested role:** Carry for ranged attackers (range from the PvP board, by base stats). In melee, Tank for whoever defends more than they hit and Bruiser for whoever hits harder.
@@ -87,6 +88,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── xp.ts        # XP curve, bonuses and time
         ├── team.ts      # roles, range, power and team building
         ├── storage.ts   # pokemon list saved in the browser
+        ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── language.ts  # the site's languages and picking the browser's language
         └── *.test.ts    # tests
 

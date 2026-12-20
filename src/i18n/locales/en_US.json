@@ -238,6 +238,58 @@
       "Range follows the PvP board rule: slack = SP.ATK − the higher of ATK and HP, from the species' base stats. Zero or negative slack is melee; 1 to 24, 2 squares; 25 to 49, 3; 50 or more, 4.",
       "The suggested role is Carry for ranged attackers. In melee, Tank is whoever defends more than they hit (average of HP, DEF and SP.DEF above their highest attack) and Bruiser is whoever hits harder. You can change any pokemon's role.",
       "The Showdown excludes shiny, P5, legendary and mythical, Outland variants, and pokemon with a Z-Move or AoE TM. The sheet doesn't say whether a pokemon is legendary, so that case isn't filtered."
-    ]
+    ],
+    "sheet": {
+      "export": "Export spreadsheet",
+      "import": "Import spreadsheet",
+      "exportHint": "Downloads the list and the settings as an .xlsx file (Excel or Google Sheets).",
+      "importHint": "Loads a spreadsheet exported by this site, for example in another browser.",
+      "fileName": "pokeidle-team",
+      "pokemonSheet": "Pokemon",
+      "settingsSheet": "Settings",
+      "columns": {
+        "name": "Name",
+        "shiny": "Shiny",
+        "tag": "Label",
+        "level": "Level",
+        "role": "Role",
+        "zMove": "Z-Move",
+        "aoe": "AoE TM",
+        "power": "Power (⚔)",
+        "ficha": "Pokemon sheet (don't edit)"
+      },
+      "automatic": "Automatic",
+      "yes": "yes",
+      "no": "no",
+      "settings": {
+        "setting": "Setting",
+        "value": "Value",
+        "arena": "Where the team will fight",
+        "tank": "Tank slots",
+        "bruiser": "Bruiser slots",
+        "carry": "Carry slots",
+        "band": "Wild pokemon per pack (hunt)",
+        "format": "Format"
+      },
+      "dialogTitle": "Import spreadsheet",
+      "dialogMessage_one": "The spreadsheet has {{count, integer}} pokemon, and your list already has {{current, integer}}. What should happen to your current list?",
+      "dialogMessage_other": "The spreadsheet has {{count, integer}} pokemon, and your list already has {{current, integer}}. What should happen to your current list?",
+      "replace": "Replace the list",
+      "merge": "Add to the ones I have",
+      "imported_one": "{{count, integer}} pokemon imported",
+      "imported_other": "{{count, integer}} pokemon imported",
+      "replaced": "The list and the settings now come from the spreadsheet.",
+      "merged": "They were added to the end of your list.",
+      "duplicates_one": "{{count, integer}} repeated pokemon sheet was left out.",
+      "duplicates_other": "{{count, integer}} repeated pokemon sheets were left out.",
+      "invalid_one": "{{count, integer}} row without a valid pokemon sheet was skipped.",
+      "invalid_other": "{{count, integer}} rows without a valid pokemon sheet were skipped.",
+      "errors": {
+        "unreadable": "Couldn't open that file. Use the .xlsx spreadsheet exported by this site.",
+        "notOurs": "That spreadsheet doesn't look like it was exported by this site.",
+        "empty": "The spreadsheet has no valid pokemon sheet.",
+        "export": "Couldn't create the spreadsheet. Please try again."
+      }
+    }
   }
 }

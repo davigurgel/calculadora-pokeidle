@@ -53,6 +53,7 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 
 - **Lista:** cada pokemon aparece con su sprite en pixel art y el alcance junto al nombre (ej.: "Gengar - 4🏹").
 - **Quitar y deshacer:** la papelera pide confirmación, y luego un aviso permite deshacerlo durante unos segundos.
+- **Hoja de cálculo:** **Exportar hoja de cálculo** descarga la lista y la configuración en un archivo .xlsx (se abre en Excel y en Google Sheets). **Importar hoja de cálculo** vuelve a cargar ese archivo, por ejemplo en otro navegador o después de borrar los datos del sitio. Si ya hay una lista, el sitio pregunta si quieres sustituirla o sumar las fichas nuevas (las repetidas quedan fuera). El aviso después de importar también permite deshacerlo. No edites la columna de la ficha: de ella el sitio saca el pokemon.
 - **Edición sin volver a pegar:** en cada pokemon puedes cambiar el nivel, la función, la identificación, el Z-Move y el TM AoE.
 - **Composición:** eliges cuántos puestos de Tank, Bruiser y Carry tiene el equipo; lo que sobra hasta 5 son puestos libres. Hay uno por defecto (1 Tank, 2 Bruisers, 2 Carries) y el atajo **Solo los 5 más fuertes**. Si falta pokemon de una función, el puesto va para el más fuerte que queda, con un icono ⓘ que explica el motivo.
 - **Función sugerida:** Carry para quien ataca a distancia (alcance del tablero del PvP, por los stats base). En cuerpo a cuerpo, Tank para quien defiende más de lo que pega y Bruiser para quien pega más.
@@ -87,6 +88,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── xp.ts        # curva de XP, bonos y tiempo
         ├── team.ts      # funciones, alcance, poder y armado del equipo
         ├── storage.ts   # lista de pokemon guardada en el navegador
+        ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
         ├── language.ts  # idiomas del sitio y elección del idioma del navegador
         └── *.test.ts    # pruebas
 

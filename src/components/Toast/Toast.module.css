@@ -32,9 +32,17 @@
   justify-content: center;
   width: 32px;
   height: 32px;
+  border-radius: 50%;
+}
+
+.danger {
   color: var(--loss);
   background: color-mix(in srgb, var(--loss) 12%, transparent);
-  border-radius: 50%;
+}
+
+.accent {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .text {

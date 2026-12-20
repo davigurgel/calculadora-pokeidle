@@ -241,6 +241,62 @@
       "O alcance segue a regra do tabuleiro do PvP: folga = SP.ATK − o maior entre ATK e HP, pelos stats base da espécie. Folga zero ou negativa é corpo a corpo; de 1 a 24, 2 casas; de 25 a 49, 3; 50 ou mais, 4.",
       "A função sugerida é Carry para quem ataca à distância. No corpo a corpo, é Tank quem defende mais do que bate (média de HP, DEF e SP.DEF acima do maior ataque) e Bruiser quem bate mais. Você pode trocar a função de qualquer pokemon.",
       "No Showdown não entram shiny, P5, lendário e mítico, variante de Outland, nem pokemon com Z-Move ou TM AoE. A ficha não diz se o pokemon é lendário, então esse caso não é filtrado."
-    ]
+    ],
+    "sheet": {
+      "export": "Exportar planilha",
+      "import": "Importar planilha",
+      "exportHint": "Baixa a lista e as configurações num arquivo .xlsx (Excel ou Google Sheets).",
+      "importHint": "Carrega uma planilha exportada por este site, por exemplo em outro navegador.",
+      "fileName": "time-pokeidle",
+      "pokemonSheet": "Pokemon",
+      "settingsSheet": "Configurações",
+      "columns": {
+        "name": "Nome",
+        "shiny": "Shiny",
+        "tag": "Identificação",
+        "level": "Nível",
+        "role": "Função",
+        "zMove": "Z-Move",
+        "aoe": "TM AoE",
+        "power": "Poder (⚔)",
+        "ficha": "Ficha (não edite)"
+      },
+      "automatic": "Automática",
+      "yes": "sim",
+      "no": "não",
+      "settings": {
+        "setting": "Configuração",
+        "value": "Valor",
+        "arena": "Onde o time vai lutar",
+        "tank": "Vagas de Tank",
+        "bruiser": "Vagas de Bruiser",
+        "carry": "Vagas de Carry",
+        "band": "Selvagens por bando (hunt)",
+        "format": "Formato"
+      },
+      "dialogTitle": "Importar planilha",
+      "dialogMessage_one": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
+      "dialogMessage_many": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
+      "dialogMessage_other": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
+      "replace": "Substituir a lista",
+      "merge": "Juntar às que já tenho",
+      "imported_one": "{{count, integer}} pokemon importado",
+      "imported_many": "{{count, integer}} pokemon importados",
+      "imported_other": "{{count, integer}} pokemon importados",
+      "replaced": "A lista e as configurações agora são as da planilha.",
+      "merged": "Entraram no fim da sua lista.",
+      "duplicates_one": "{{count, integer}} ficha repetida ficou de fora.",
+      "duplicates_many": "{{count, integer}} fichas repetidas ficaram de fora.",
+      "duplicates_other": "{{count, integer}} fichas repetidas ficaram de fora.",
+      "invalid_one": "{{count, integer}} linha sem ficha válida foi ignorada.",
+      "invalid_many": "{{count, integer}} linhas sem ficha válida foram ignoradas.",
+      "invalid_other": "{{count, integer}} linhas sem ficha válida foram ignoradas.",
+      "errors": {
+        "unreadable": "Não consegui abrir esse arquivo. Use a planilha .xlsx exportada por este site.",
+        "notOurs": "Essa planilha não parece ter sido exportada por este site.",
+        "empty": "A planilha não tem nenhuma ficha válida.",
+        "export": "Não consegui gerar a planilha. Tente de novo."
+      }
+    }
   }
 }

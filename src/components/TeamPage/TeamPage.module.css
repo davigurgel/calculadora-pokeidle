@@ -23,14 +23,19 @@
   border-bottom: 1px solid var(--line);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
 .addButton {
   display: flex;
   align-items: center;
-  width: fit-content;
-  margin-left: auto;
   gap: 6px;
   padding: 8px 14px;
-  margin-bottom: 20px;
   font-weight: 600;
   color: var(--accent);
   border-color: var(--accent);

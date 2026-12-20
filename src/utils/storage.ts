@@ -18,9 +18,9 @@ export const defaultTeamState = (): TeamState => ({
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-const isRole = (value: unknown): value is Role => ROLES.includes(value as Role);
+export const isRole = (value: unknown): value is Role => ROLES.includes(value as Role);
 
-const isArena = (value: unknown): value is Arena => typeof value === 'string' && (ARENA_IDS as unknown[]).includes(value);
+export const isArena = (value: unknown): value is Arena => typeof value === 'string' && (ARENA_IDS as unknown[]).includes(value);
 
 const readEntry = (value: unknown): RosterEntry | null => {
   if (!isRecord(value)) return null;
@@ -37,7 +37,7 @@ const readEntry = (value: unknown): RosterEntry | null => {
   };
 };
 
-const readRoleCounts = (value: unknown): RoleCounts => {
+export const readRoleCounts = (value: unknown): RoleCounts => {
   if (!isRecord(value)) return { ...DEFAULT_ROLE_COUNTS };
   const counts = Object.fromEntries(ROLES.map((role) => {
     const count = value[role];
