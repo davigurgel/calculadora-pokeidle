@@ -12,6 +12,7 @@ export const MAX_BAND_SIZE = 30;
 export const ROLES: Role[] = ['tank', 'bruiser', 'carry'];
 export const MAX_SEARCH_LEVEL = 10_000_000;
 export const OUTLAND_FIRST_DEX = 2001; // variantes de Outland: #2001 em diante
+export const SPRITE_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 
 export const ROLE_LABELS: Record<Role, string> = {
   tank: 'Tank',
@@ -90,6 +91,12 @@ export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): string[]
   ...(entry.zMove ? ['Z-Move'] : []),
   ...(entry.aoe ? ['TM AoE'] : []),
 ];
+
+// Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá.
+export const spriteUrl = (dexNumber: number | null, shiny: boolean): string | null => {
+  if (dexNumber === null || dexNumber < 1 || dexNumber >= OUTLAND_FIRST_DEX) return null;
+  return `${SPRITE_BASE_URL}/${shiny ? 'shiny/' : ''}${dexNumber}.png`;
+};
 
 // Na hunt o AoE acerta o bando inteiro de uma vez (wiki: "o golpe em área limpa um bando"),
 // então o ⚔ conta multiplicado pelo tamanho do bando. Fora da hunt, vale só o ⚔.

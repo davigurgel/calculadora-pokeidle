@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import gengar from './fixtures/gengar.txt?raw';
 import {
-  DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
+  DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, spriteUrl, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
   freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, restoreRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
 } from './team';
 import type { Arena, RoleCounts, RosterEntry, Stat, TeamCandidate } from './types';
@@ -392,6 +392,21 @@ describe('textos', () => {
   it('lista mais de um que sai', () => {
     expect(adviceText({ kind: 'enters', level: 10, replaces: [titular, reserva, titular] }, reserva, 'guerra'))
       .toBe('Precisa de Nv 10 para entrar no lugar de Gengar ✨ (P3), Alakazam e Gengar ✨ (P3).');
+  });
+});
+
+describe('sprite', () => {
+  const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+
+  it('usa o número da Pokédex, com a versão shiny quando é shiny', () => {
+    expect(spriteUrl(94, false)).toBe(`${base}/94.png`);
+    expect(spriteUrl(94, true)).toBe(`${base}/shiny/94.png`);
+  });
+
+  it('sem número ou variante de Outland não tem sprite', () => {
+    expect(spriteUrl(null, false)).toBeNull();
+    expect(spriteUrl(0, false)).toBeNull();
+    expect(spriteUrl(2001, true)).toBeNull();
   });
 });
 

@@ -4,6 +4,7 @@ import type { Advice, Arena, Role, RosterEntry, TeamCandidate } from '../../util
 import { formatNumber } from '../../utils/utils';
 import { parseInteger } from '../../utils/xp';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
+import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import TrashIcon from '../TrashIcon/TrashIcon';
 import styles from './RosterItem.module.css';
@@ -74,47 +75,52 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
   const scoreDetail = huntScoreDetail(candidate, arena, bandSize);
   return (
     <li className={styles.item}>
-      <div className={styles.header}>
-        <TeamPokemonName candidate={candidate} detail={rangeLabel(candidate.range)} />
-        <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
-        {removeButton}
-      </div>
-      {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
+      <div className={styles.withSprite}>
+        <PokemonSprite pokemon={candidate.pokemon} />
+        <div className={styles.body}>
+          <div className={styles.header}>
+            <TeamPokemonName candidate={candidate} detail={rangeLabel(candidate.range)} />
+            <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
+            {removeButton}
+          </div>
+          {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
 
-      <div className={styles.fields}>
-        <label className={styles.field}>Nível
-          <input
-            className={styles.level} type="text" inputMode="numeric" value={levelDraft}
-            onChange={(event) => changeLevel(event.target.value)}
-            onBlur={() => setLevelDraft(String(entry.level))}
-          />
-        </label>
-        <label className={styles.field}>Função
-          <select
-            className={styles.select} value={entry.role ?? ''}
-            onChange={(event) => onUpdate({ role: (event.target.value || null) as Role | null })}
-          >
-            <option value="">Automática ({ROLE_LABELS[suggestRole(candidate.pokemon)]})</option>
-            {ROLES.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
-          </select>
-        </label>
-        <label className={styles.field}>Identificação
-          <input
-            className={styles.tag} type="text" maxLength={24} value={entry.tag}
-            onChange={(event) => onUpdate({ tag: event.target.value })}
-          />
-        </label>
-        <label className={styles.check}>
-          <input type="checkbox" checked={entry.zMove} onChange={(event) => onUpdate({ zMove: event.target.checked })} />
-          Z-Move
-        </label>
-        <label className={styles.check}>
-          <input type="checkbox" checked={entry.aoe} onChange={(event) => onUpdate({ aoe: event.target.checked })} />
-          TM AoE
-        </label>
-      </div>
+          <div className={styles.fields}>
+            <label className={styles.field}>Nível
+              <input
+                className={styles.level} type="text" inputMode="numeric" value={levelDraft}
+                onChange={(event) => changeLevel(event.target.value)}
+                onBlur={() => setLevelDraft(String(entry.level))}
+              />
+            </label>
+            <label className={styles.field}>Função
+              <select
+                className={styles.select} value={entry.role ?? ''}
+                onChange={(event) => onUpdate({ role: (event.target.value || null) as Role | null })}
+              >
+                <option value="">Automática ({ROLE_LABELS[suggestRole(candidate.pokemon)]})</option>
+                {ROLES.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
+              </select>
+            </label>
+            <label className={styles.field}>Identificação
+              <input
+                className={styles.tag} type="text" maxLength={24} value={entry.tag}
+                onChange={(event) => onUpdate({ tag: event.target.value })}
+              />
+            </label>
+            <label className={styles.check}>
+              <input type="checkbox" checked={entry.zMove} onChange={(event) => onUpdate({ zMove: event.target.checked })} />
+              Z-Move
+            </label>
+            <label className={styles.check}>
+              <input type="checkbox" checked={entry.aoe} onChange={(event) => onUpdate({ aoe: event.target.checked })} />
+              TM AoE
+            </label>
+          </div>
 
-      {advice && <p className={`${styles.advice} ${ADVICE_CLASSES[advice.kind]}`}>{adviceText(advice, candidate, arena)}</p>}
+          {advice && <p className={`${styles.advice} ${ADVICE_CLASSES[advice.kind]}`}>{adviceText(advice, candidate, arena)}</p>}
+        </div>
+      </div>
     </li>
   );
 };

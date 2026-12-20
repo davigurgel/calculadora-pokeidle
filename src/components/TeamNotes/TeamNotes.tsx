@@ -7,6 +7,10 @@ const TeamNotes = () => (
       aparelhos.
     </p>
     <p>
+      As imagens dos pokemon vêm do projeto PokeAPI, pelo número da Pokédex da ficha. Variantes de Outland não têm
+      imagem lá e aparecem com um "?".
+    </p>
+    <p>
       O poder é o ⚔ da ficha. Como ⚔ = nível × 10 × score, ele cresce com o nível e segue a régua de cada arena. Ficha
       sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.
     </p>
