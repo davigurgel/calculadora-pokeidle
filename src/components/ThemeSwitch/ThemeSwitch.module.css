@@ -52,3 +52,11 @@
     transition: none;
   }
 }
+
+/* Celular (até 600px, a mesma quebra do Toast): ocupa a sua parte da linha, com o switch na ponta. */
+@media (max-width: 600px) {
+  .switch {
+    flex: 1 1 140px;
+    justify-content: space-between;
+  }
+}

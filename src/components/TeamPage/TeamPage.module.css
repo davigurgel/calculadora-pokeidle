@@ -47,3 +47,15 @@
   color: var(--panel);
   background: var(--accent);
 }
+
+/* Celular (até 600px, a mesma quebra do Toast): um botão por linha, na largura inteira. */
+@media (max-width: 600px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .addButton {
+    justify-content: center;
+  }
+}

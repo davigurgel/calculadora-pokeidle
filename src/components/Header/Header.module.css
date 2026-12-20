@@ -29,3 +29,10 @@
   font-weight: 600;
   color: var(--accent);
 }
+
+/* Celular (até 600px, a mesma quebra do Toast): o tema e o idioma dividem a linha inteira. */
+@media (max-width: 600px) {
+  .controls {
+    width: 100%;
+  }
+}

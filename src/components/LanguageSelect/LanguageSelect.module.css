@@ -57,3 +57,18 @@
   font-weight: 700;
   color: var(--accent);
 }
+
+/* Celular (até 600px, a mesma quebra do Toast): ocupa a sua parte da linha, com a seta na ponta. */
+@media (max-width: 600px) {
+  .root {
+    flex: 1 1 140px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .chevron {
+    margin-left: auto;
+  }
+}

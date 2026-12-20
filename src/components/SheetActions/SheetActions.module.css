@@ -22,3 +22,10 @@
 .input {
   display: none;
 }
+
+/* Celular (até 600px, a mesma quebra do Toast): o botão ocupa a linha inteira (TeamPage empilha os botões). */
+@media (max-width: 600px) {
+  .button {
+    justify-content: center;
+  }
+}
