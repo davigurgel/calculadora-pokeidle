@@ -18,7 +18,7 @@ import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
-const RAW_KEY = /\b(app|language|theme|tabs|arenas|common|compare|xp|team)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
+const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
 
 const textOf = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 

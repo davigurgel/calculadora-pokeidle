@@ -2,8 +2,16 @@
   "app": {
     "title": "Calculadora PokeIdle",
     "subtitle": "Compara pokemon, calcula el XP y arma tu equipo en <game>PokeIdle (pokeidle.io)</game>.",
+    "description": "Compara pokemon, calcula el XP hasta el nivel que quieres y arma el equipo de PvP y de hunt en PokeIdle.",
     "toolsLabel": "Herramientas",
     "rootMissing": "No se encontró el elemento #root en index.html"
+  },
+  "share": {
+    "label": "Compartir",
+    "title": "Compartir el enlace de la calculadora",
+    "copied": "¡Enlace copiado!",
+    "failed": "No se pudo copiar",
+    "text": "Calculadora PokeIdle: compara pokemon, calcula el XP y arma tu equipo."
   },
   "language": {
     "label": "Idioma"
