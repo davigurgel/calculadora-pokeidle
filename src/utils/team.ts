@@ -92,6 +92,14 @@ export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): string[]
   ...(entry.aoe ? ['TM AoE'] : []),
 ];
 
+// Explica por que um pokemon ocupa a vaga de outra função.
+export const outOfRoleText = (member: TeamMember): string => {
+  if (member.slot === 'livre') return '';
+  const slot = ROLE_LABELS[member.slot];
+  const own = ROLE_LABELS[member.candidate.role];
+  return `Fora da função: não sobrou nenhum ${slot} na lista, então a vaga de ${slot} ficou com o mais forte que sobrou, um ${own}.`;
+};
+
 // Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá.
 export const spriteUrl = (dexNumber: number | null, shiny: boolean): string | null => {
   if (dexNumber === null || dexNumber < 1 || dexNumber >= OUTLAND_FIRST_DEX) return null;

@@ -43,6 +43,9 @@
 }
 
 .slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-width: 9em;
   font-size: 0.8rem;
   font-weight: 700;

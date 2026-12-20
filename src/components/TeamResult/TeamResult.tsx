@@ -1,6 +1,7 @@
-import { FREE_SLOT_LABEL, ROLE_LABELS, TEAM_SIZE, huntScoreDetail, rangeLabel } from '../../utils/team';
+import { FREE_SLOT_LABEL, ROLE_LABELS, TEAM_SIZE, huntScoreDetail, outOfRoleText, rangeLabel } from '../../utils/team';
 import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
 import { ARENAS, arenaLevel, formatNumber } from '../../utils/utils';
+import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import styles from './TeamResult.module.css';
@@ -17,11 +18,8 @@ type MemberRowProps = {
   bandSize: number;
 };
 
-const slotLabel = (member: TeamMember): string => {
-  if (member.slot === 'livre') return FREE_SLOT_LABEL;
-  const label = ROLE_LABELS[member.slot];
-  return member.outOfRole ? `${label} (fora da função)` : label;
-};
+const slotLabel = (member: TeamMember): string =>
+  member.slot === 'livre' ? FREE_SLOT_LABEL : ROLE_LABELS[member.slot];
 
 const levelText = (level: number, arena: Arena): string => {
   const fighting = arenaLevel(arena, level);
@@ -34,7 +32,10 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
   const scoreDetail = huntScoreDetail(candidate, arena, bandSize);
   return (
     <li className={member.outOfRole ? `${styles.member} ${styles.outOfRole}` : styles.member}>
-      <span className={styles.slot}>{arena === 'hunt' ? 'Caçador' : slotLabel(member)}</span>
+      <span className={styles.slot}>
+        {arena === 'hunt' ? 'Caçador' : slotLabel(member)}
+        {member.outOfRole && <InfoTooltip label="Por que fora da função?" text={outOfRoleText(member)} />}
+      </span>
       <PokemonSprite pokemon={candidate.pokemon} />
       <div className={styles.body}>
         <TeamPokemonName candidate={candidate} />

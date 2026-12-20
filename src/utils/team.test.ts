@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import gengar from './fixtures/gengar.txt?raw';
 import {
-  DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, spriteUrl, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
+  DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, outOfRoleText, spriteUrl, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
   freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, restoreRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
 } from './team';
 import type { Arena, RoleCounts, RosterEntry, Stat, TeamCandidate } from './types';
@@ -167,6 +167,9 @@ describe('buildTeam', () => {
     const filler = team.find((member) => member.outOfRole);
     expect(filler?.slot).toBe('tank');
     expect(filler?.candidate.pokemon.name).toBe('Bruiser A');
+    expect(filler && outOfRoleText(filler)).toBe(
+      'Fora da função: não sobrou nenhum Tank na lista, então a vaga de Tank ficou com o mais forte que sobrou, um Bruiser.',
+    );
   });
 
   it('a função escolhida na mão vale mais que a sugerida', () => {
