@@ -3,6 +3,7 @@
     "title": "PokeIdle Calculator",
     "subtitle": "Compare pokemon, work out your XP and build your team in <game>PokeIdle (pokeidle.io)</game>.",
     "description": "Compare pokemon, work out the XP to the level you want and build your PvP and hunt team in PokeIdle.",
+    "imageAlt": "PokeIdle Calculator: compare pokemon, work out XP and build a team.",
     "toolsLabel": "Tools",
     "rootMissing": "Element #root not found in index.html"
   },

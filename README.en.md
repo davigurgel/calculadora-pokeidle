@@ -16,7 +16,9 @@ The **Dark mode** switch in the header toggles between the light and the dark th
 
 ## Share
 
-The **Share** button in the header sends the link to the site's home page. On mobile it opens the system share sheet; on desktop, it copies the link. Pasted into WhatsApp, Discord or a social network, the link turns into a preview with an image, title and description.
+The **Share** button in the header sends the link to the home page in the open language. On mobile it opens the system share sheet; on desktop, it copies the link. Pasted into WhatsApp, Discord or a social network, the link turns into a preview with an image, title and description in that language.
+
+Each language has its own address: `/` in Portuguese, `/en/` in English and `/es/` in Spanish. Whoever opens one of them sees the site in that language, and switching the language in the selector switches the address too. The build generates one page per language, because the bots that build the preview don't run JavaScript.
 
 ## Compare pokemon
 
@@ -108,9 +110,10 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── positioning.ts # PvP board and where each team member goes
         ├── board.ts     # free setup on the board: move, evaluate and save
-        ├── language.ts  # the site's languages and picking the browser's language
+        ├── language.ts  # the site's languages, each one's address and picking the browser's language
+        ├── meta.ts      # title, description and link preview for each language (vite.config.ts generates en/ and es/)
         ├── theme.ts     # site themes, saved choice and the system theme
-        ├── share.ts     # link to share and the route: system share sheet or copy
+        ├── share.ts     # home link in the open language and the route: system share sheet or copy
         └── *.test.ts    # tests
 
 The game rules (formulas, level scales and XP curve) follow the PokeIdle wiki at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). The tests check that wiki's numbers. The game's names in each language (Late Joiner Boost, Boost de los Rezagados…) also come from that language's wiki.

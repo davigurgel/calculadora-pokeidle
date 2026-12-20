@@ -1,3 +1,6 @@
+import { LANGUAGE_PATHS } from './language';
+import type { Language } from './language';
+
 // ---------- Compartilhar o site ----------
 
 export type ShareResult = 'shared' | 'copied' | 'cancelled' | 'failed';
@@ -14,12 +17,8 @@ export type ShareTools = {
   copy?: (text: string) => Promise<void>;
 };
 
-type PageAddress = {
-  origin: string;
-};
-
-// O link é sempre o da home do site, qualquer que seja a aba ou o caminho aberto.
-export const shareLink = (address: PageAddress): string => `${address.origin}/`;
+// O link é o da home no idioma aberto (/, /en/, /es/), para a prévia sair nesse idioma.
+export const shareLink = (origin: string, language: Language): string => `${origin}${LANGUAGE_PATHS[language]}`;
 
 const isCancel = (error: unknown): boolean => error instanceof Error && error.name === 'AbortError';
 

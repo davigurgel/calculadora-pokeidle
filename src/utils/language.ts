@@ -22,3 +22,19 @@ export const toSupportedLanguage = (value: string | null | undefined): Language 
   const prefix = value.toLowerCase().split(/[-_]/)[0];
   return LANGUAGES.find((language) => language.toLowerCase().startsWith(`${prefix}-`)) ?? DEFAULT_LANGUAGE;
 };
+
+// ---------- Endereço de cada idioma ----------
+
+// Cada idioma tem a sua home, com a prévia do link (título, descrição e imagem) naquele idioma.
+export const LANGUAGE_PATHS: Record<Language, string> = {
+  'pt-BR': '/',
+  'en-US': '/en/',
+  'es-ES': '/es/',
+};
+
+// O idioma que o endereço pede; null na raiz ou num caminho desconhecido, que seguem a escolha salva.
+export const languageFromPath = (pathname: string): Language | null => {
+  const segment = pathname.split('/').find(Boolean)?.toLowerCase();
+  if (!segment) return null;
+  return LANGUAGES.find((language) => LANGUAGE_PATHS[language] === `/${segment}/`) ?? null;
+};
