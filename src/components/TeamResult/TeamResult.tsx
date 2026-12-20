@@ -41,7 +41,7 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
         {arena === 'hunt' ? t('team.hunter') : slotLabel(member, t)}
         {member.outOfRole && <InfoTooltip label={t('team.result.outOfRoleLabel')} text={outOfRoleText(member, t)} />}
       </span>
-      <PokemonSprite pokemon={candidate.pokemon} />
+      <span className={styles.sprite}><PokemonSprite pokemon={candidate.pokemon} /></span>
       <div className={styles.body}>
         <TeamPokemonName candidate={candidate} />
         <p className={styles.details}>
