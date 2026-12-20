@@ -208,6 +208,25 @@
       "outOfRole": "Fora da função: não sobrou nenhum {{slot}} na lista, então a vaga de {{slot}} ficou com o mais forte que sobrou, um {{own}}.",
       "huntScore": "⚔ {{power, integer}} × {{band}} do bando (AoE) = {{score, integer}}"
     },
+    "positioning": {
+      "heading": "Posicionamento",
+      "caption": "Uma casa para cada um no tabuleiro do PvP. Todo pokemon ataca o inimigo mais perto, então quem fica mais à frente apanha primeiro: na frente vai quem mais aguenta.",
+      "enemySide": "Lado do adversário",
+      "entrance": "Entrada",
+      "boardLabel": "Tabuleiro com o posicionamento sugerido",
+      "cell": "{{name}}, {{row}}ª fileira",
+      "reasons": {
+        "anchor": "{{row}}ª fileira, no centro: é quem mais aguenta, então vira o primeiro alvo e segura os inimigos.",
+        "front": "{{row}}ª fileira, ao lado do {{guard}}: aguenta quase tanto quanto ele e divide a linha de frente.",
+        "flank": "{{row}}ª fileira, na diagonal atrás do {{guard}}: aguenta menos, então fica fora do primeiro alvo. O inimigo encosta no {{guard}}, e ele bate pelo lado.",
+        "ranged": "{{row}}ª fileira, atrás do {{guard}}: com alcance de {{range}}, chega ao inimigo sem ficar na frente.",
+        "rangedAlone": "{{row}}ª fileira: com alcance de {{range}}, chega ao inimigo de longe."
+      },
+      "warnings": {
+        "noFrontline": "Nenhum corpo a corpo no time: o atirador mais à frente vai ser o primeiro alvo."
+      },
+      "note": "A sugestão não conhece o time do adversário, as vantagens de tipo nem as passivas. Para usar, monte igual no jogo, em Sua equipe de PvP."
+    },
     "list": {
       "heading": "Sua lista ({{count}})",
       "caption": "Mude o nível, a função, o Z-Move ou o AoE quando quiser: o time e as sugestões se refazem na hora.",
