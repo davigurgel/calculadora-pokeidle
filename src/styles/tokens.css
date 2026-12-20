@@ -1,0 +1,26 @@
+/*
+ * Tokens que não mudam com o tema: tipografia, cantos e tempos.
+ *
+ * As cores ficam em styles/themes/, um arquivo por tema. Todo tema define as
+ * mesmas variáveis, e os componentes só usam essas variáveis, nunca uma cor fixa.
+ *
+ *   --background     fundo da página
+ *   --panel          fundo de cartões, campos, botões e janelas
+ *   --ink            texto principal
+ *   --muted          texto secundário e ícones discretos
+ *   --line           bordas e divisórias
+ *   --accent         destaque: links, botão principal, foco, seleção
+ *   --gain           o que é melhor (verde)
+ *   --loss           o que é pior, erro ou ação destrutiva (laranja)
+ *   --backdrop       fundo escurecido atrás das janelas
+ *   --shadow-tiny    sombra da bolinha do switch
+ *   --shadow-small   sombra de menus e dicas
+ *   --shadow-large   sombra de janelas e avisos
+ *   --flag-outline   contorno fino das bandeiras
+ *   color-scheme     light ou dark: barras de rolagem e campos nativos do navegador
+ */
+:root {
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --radius-small: 4px;
+  --theme-transition: 0.2s ease;
+}

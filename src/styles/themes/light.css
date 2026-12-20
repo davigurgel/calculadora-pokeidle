@@ -1,0 +1,20 @@
+/* Tema claro. Também vale sem data-theme: é o padrão se o JavaScript não rodar. */
+:root,
+:root[data-theme="light"] {
+  --background: #eef1f4;
+  --panel: #f9fbfc;
+  --ink: #16212c;
+  --muted: #566879;
+  --line: #c9d3dc;
+  --accent: #3a49d6;
+  --gain: #0b7a5c;
+  --loss: #b3411a;
+  --backdrop: rgb(0 0 0 / 45%);
+  --shadow-tiny: 0 1px 3px rgb(0 0 0 / 25%);
+  --shadow-small: 0 8px 24px rgb(0 0 0 / 20%);
+  --shadow-large:
+    0 12px 32px rgb(0 0 0 / 16%),
+    0 2px 6px rgb(0 0 0 / 8%);
+  --flag-outline: rgb(0 0 0 / 15%);
+  color-scheme: light;
+}

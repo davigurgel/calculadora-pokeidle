@@ -1,0 +1,19 @@
+/* Tema escuro: sombras mais fortes, porque no fundo escuro uma sombra leve some. */
+:root[data-theme="dark"] {
+  --background: #0e1620;
+  --panel: #142030;
+  --ink: #e4ebf2;
+  --muted: #93a4b5;
+  --line: #243444;
+  --accent: #8d9bff;
+  --gain: #4ed1a4;
+  --loss: #ff9a72;
+  --backdrop: rgb(0 0 0 / 60%);
+  --shadow-tiny: 0 1px 3px rgb(0 0 0 / 50%);
+  --shadow-small: 0 8px 24px rgb(0 0 0 / 45%);
+  --shadow-large:
+    0 12px 32px rgb(0 0 0 / 50%),
+    0 2px 6px rgb(0 0 0 / 30%);
+  --flag-outline: rgb(255 255 255 / 20%);
+  color-scheme: dark;
+}

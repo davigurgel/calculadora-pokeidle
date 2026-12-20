@@ -10,7 +10,7 @@ import type { TabItem } from './components/Tabs/Tabs';
 import XpPage from './components/XpPage/XpPage';
 import type { TabId } from './utils/types';
 import { TAB_IDS, tabFromHash } from './utils/utils';
-import './global.css';
+import './styles/index.css';
 import styles from './index.module.css';
 
 const PAGES: Record<TabId, JSX.Element> = {

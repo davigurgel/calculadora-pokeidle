@@ -38,7 +38,7 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+  box-shadow: var(--shadow-small);
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.15s, visibility 0.15s;

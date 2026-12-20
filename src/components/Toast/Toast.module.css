@@ -19,9 +19,7 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow:
-    0 12px 32px rgb(0 0 0 / 16%),
-    0 2px 6px rgb(0 0 0 / 8%);
+  box-shadow: var(--shadow-large);
   animation: enter 0.2s ease-out;
 }
 

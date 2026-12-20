@@ -8,6 +8,11 @@
   "language": {
     "label": "Language"
   },
+  "theme": {
+    "dark": "Dark mode",
+    "toDark": "Switch to the dark theme",
+    "toLight": "Switch to the light theme"
+  },
   "tabs": {
     "comparar": "Compare pokemon",
     "xp": "XP calculator",
