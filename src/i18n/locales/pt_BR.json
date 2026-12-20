@@ -227,6 +227,47 @@
       },
       "note": "A sugestão não conhece o time do adversário, as vantagens de tipo nem as passivas. Para usar, monte igual no jogo, em Sua equipe de PvP."
     },
+    "board": {
+      "open": "Montar no tabuleiro",
+      "intro": "Arraste cada pokemon da lista para uma casa, até 5. Soltar em cima de outro troca os dois; arrastar de volta para a lista tira do tabuleiro. No celular, toque no pokemon e depois na casa.",
+      "bench": "Seus pokemon",
+      "benchDrop": "Solte aqui para tirar do tabuleiro",
+      "inTeam": "no time sugerido",
+      "blocked": "não luta no Showdown",
+      "useSuggestion": "Usar a sugestão",
+      "clear": "Limpar",
+      "remove": "Tirar {{name}} do tabuleiro",
+      "emptyCell": "Casa vazia, {{row}}ª fileira",
+      "row": "{{row}}ª fileira",
+      "selected": "{{name}} escolhido: toque numa casa.",
+      "evaluation": "Avaliação",
+      "firstTarget": "Primeiro alvo do inimigo: {{names, list}}.",
+      "verdicts": {
+        "good": "Boa posição",
+        "warning": "Dá para melhorar",
+        "bad": "Posição ruim"
+      },
+      "warnings": {
+        "empty": "Coloque um pokemon no tabuleiro para ver a avaliação.",
+        "notFull": "Ainda há vaga: cabem até 5 no tabuleiro.",
+        "noMelee": "Nenhum corpo a corpo: o atirador mais à frente vai ser o primeiro alvo."
+      },
+      "notes": {
+        "holdsFront": "Aguenta bem: segura os inimigos como primeiro alvo.",
+        "fragileFront": "Aguenta pouco para ficar na frente: vai ser o primeiro alvo e cair rápido. Melhor atrás do {{other}}.",
+        "fragileFrontAlone": "Aguenta pouco para ficar na frente: vai ser o primeiro alvo e cair rápido.",
+        "tankBehind": "É quem mais aguenta, mas não está na frente: outro vira alvo antes dele.",
+        "covered": "Protegido: o inimigo encontra o {{other}} antes.",
+        "farBehind_one": "Longe da briga: anda {{count}} casa a mais até o inimigo.",
+        "farBehind_many": "Longe da briga: anda {{count}} casas a mais até o inimigo.",
+        "farBehind_other": "Longe da briga: anda {{count}} casas a mais até o inimigo.",
+        "inRange": "O alcance de {{range}} chega à frente do inimigo sem andar.",
+        "outOfRange_one": "Longe demais para o alcance de {{range}}: anda {{count}} casa antes do primeiro golpe.",
+        "outOfRange_many": "Longe demais para o alcance de {{range}}: anda {{count}} casas antes do primeiro golpe.",
+        "outOfRange_other": "Longe demais para o alcance de {{range}}: anda {{count}} casas antes do primeiro golpe.",
+        "rangedFirstTarget": "Está na linha de frente, então vira um dos primeiros alvos; atirador ataca de longe e não precisa estar ali."
+      }
+    },
     "list": {
       "heading": "Sua lista ({{count}})",
       "caption": "Mude o nível, a função, o Z-Move ou o AoE quando quiser: o time e as sugestões se refazem na hora.",

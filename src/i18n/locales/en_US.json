@@ -224,6 +224,45 @@
       },
       "note": "The suggestion doesn't know the opponent's team, type matchups or passives. To use it, set it up the same way in the game, in Your PvP team."
     },
+    "board": {
+      "open": "Set up on the board",
+      "intro": "Drag each pokemon from the list to a square, up to 5. Dropping on another one swaps them; dragging back to the list takes it off the board. On mobile, tap the pokemon and then the square.",
+      "bench": "Your pokemon",
+      "benchDrop": "Drop here to take it off the board",
+      "inTeam": "in the suggested team",
+      "blocked": "can't fight in the Showdown",
+      "useSuggestion": "Use the suggestion",
+      "clear": "Clear",
+      "remove": "Take {{name}} off the board",
+      "emptyCell": "Empty square, row {{row}}",
+      "row": "Row {{row}}",
+      "selected": "{{name}} picked: tap a square.",
+      "evaluation": "Evaluation",
+      "firstTarget": "The enemy's first target: {{names, list}}.",
+      "verdicts": {
+        "good": "Good spot",
+        "warning": "Could be better",
+        "bad": "Bad spot"
+      },
+      "warnings": {
+        "empty": "Put a pokemon on the board to see the evaluation.",
+        "notFull": "There's still room: up to 5 fit on the board.",
+        "noMelee": "No melee pokemon: the ranged one furthest forward will be the first target."
+      },
+      "notes": {
+        "holdsFront": "Sturdy: it holds the enemies as the first target.",
+        "fragileFront": "Too fragile for the front: it'll be the first target and fall quickly. Better behind {{other}}.",
+        "fragileFrontAlone": "Too fragile for the front: it'll be the first target and fall quickly.",
+        "tankBehind": "It's the sturdiest, but it isn't in front: another one becomes the target first.",
+        "covered": "Covered: the enemy reaches {{other}} first.",
+        "farBehind_one": "Far from the fight: it walks {{count}} extra square to the enemy.",
+        "farBehind_other": "Far from the fight: it walks {{count}} extra squares to the enemy.",
+        "inRange": "Its range of {{range}} reaches the enemy's front without walking.",
+        "outOfRange_one": "Too far for its range of {{range}}: it walks {{count}} square before the first hit.",
+        "outOfRange_other": "Too far for its range of {{range}}: it walks {{count}} squares before the first hit.",
+        "rangedFirstTarget": "It's on the front line, so it becomes one of the first targets; a ranged pokemon attacks from afar and doesn't need to be there."
+      }
+    },
     "list": {
       "heading": "Your list ({{count}})",
       "caption": "Change the level, role, Z-Move or AoE whenever you like: the team and the suggestions update right away.",

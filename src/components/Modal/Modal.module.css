@@ -8,6 +8,10 @@
   box-shadow: var(--shadow-large);
 }
 
+.wide {
+  width: min(1000px, calc(100vw - 32px));
+}
+
 .dialog::backdrop {
   background: var(--backdrop);
 }

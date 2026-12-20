@@ -2,6 +2,29 @@
   margin-bottom: 24px;
 }
 
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.open {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: var(--accent);
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+.open:hover,
+.open:focus-visible {
+  color: var(--panel);
+  background: var(--accent);
+}
+
 .heading {
   margin: 0;
   font-size: 1.1rem;
@@ -23,52 +46,6 @@
 .boardWrap {
   flex: 0 1 400px;
   min-width: 0;
-}
-
-.side,
-.entrance {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--muted);
-}
-
-.side {
-  margin-bottom: 6px;
-}
-
-.entrance {
-  margin-top: 6px;
-}
-
-/* 8 colunas × 5 fileiras: as casas que não existem (as pontas da frente e do corredor) ficam vazias. */
-.board {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.void,
-.cell {
-  aspect-ratio: 1;
-}
-
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px;
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-
-.taken {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border-color: var(--accent);
 }
 
 .reasons {
@@ -119,4 +96,11 @@
   margin: 10px 0 0;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* Celular (até 600px, a mesma quebra do Toast): o botão ocupa a linha inteira. */
+@media (max-width: 600px) {
+  .open {
+    width: 100%;
+  }
 }

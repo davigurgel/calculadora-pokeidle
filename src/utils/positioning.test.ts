@@ -4,27 +4,10 @@ import {
   BOARD_ROWS, CENTER_OUT_COLUMNS, isBoardArena, isOnBoard, planPositions, placementText,
 } from './positioning';
 import type { Placement } from './positioning';
-import type { Range, Stat, TeamCandidate } from './types';
+import { makeCandidate } from './fixtures/candidate';
+import type { Range } from './types';
 
-type Stats = Record<Stat, number>;
-
-// Candidato de teste: stats da ficha num nível só, alcance escolhido à mão.
-const candidate = (name: string, range: Range, stats: Partial<Stats>, level = 100): TeamCandidate => {
-  const full: Stats = { HP: 100, ATK: 100, DEF: 100, 'SP.ATK': 100, 'SP.DEF': 100, SPD: 100, ...stats };
-  return {
-    entry: { id: name, text: name, tag: '', level, zMove: false, aoe: false, role: null },
-    pokemon: {
-      level, stats: full, baseStats: full, name, dexNumber: null, types: [], shiny: false,
-      potency: null, power: null, zMove: false, aoe: false,
-    },
-    level,
-    role: range === 0 ? 'tank' : 'carry',
-    range,
-    power: 1000,
-    score: 1000,
-    blockers: [],
-  };
-};
+const candidate = makeCandidate;
 
 const tank = candidate('Tank', 0, { HP: 300, DEF: 300, 'SP.DEF': 300, ATK: 100 });
 const glassMelee = candidate('Glass', 0, { HP: 120, DEF: 80, 'SP.DEF': 80, ATK: 400 });

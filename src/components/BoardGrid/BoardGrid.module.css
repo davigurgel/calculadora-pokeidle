@@ -1,0 +1,68 @@
+.wrap {
+  min-width: 0;
+}
+
+.side,
+.entrance {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.side {
+  margin-bottom: 6px;
+}
+
+.entrance {
+  margin-top: 6px;
+}
+
+/* 8 colunas × 5 fileiras. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.void,
+.cell {
+  aspect-ratio: 1;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.taken {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: var(--accent);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  border-color: var(--accent);
+}
+
+.taken.interactive {
+  cursor: grab;
+}
+
+/* O pokemon escolhido para mover (no toque, antes de escolher a casa). */
+.highlighted {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
