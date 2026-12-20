@@ -4,48 +4,41 @@ import styles from './RosterForm.module.css';
 
 type RosterFormProps = {
   onAdd: (text: string, tag: string) => string | null;
+  onCancel: () => void;
 };
 
-type FormMessage = {
-  ok: boolean;
-  text: string;
-};
-
-const RosterForm = ({ onAdd }: RosterFormProps) => {
+const RosterForm = ({ onAdd, onCancel }: RosterFormProps) => {
   const [text, setText] = useState('');
   const [tag, setTag] = useState('');
-  const [message, setMessage] = useState<FormMessage | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
+  // Deu certo: quem abriu a janela fecha. Deu errado: a mensagem aparece e o texto fica.
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const error = onAdd(text, tag);
-    if (error) {
-      setMessage({ ok: false, text: error });
-      return;
-    }
-    setText('');
-    setTag('');
-    setMessage({ ok: true, text: 'Pokemon adicionado à lista.' });
+    setError(onAdd(text, tag));
   };
 
   return (
-    <form className={styles.form} onSubmit={submit}>
-      <textarea
-        className={styles.text} rows={5} spellCheck={false} aria-label="Ficha do pokemon"
-        placeholder="Cole aqui a ficha do pokemon (botão Copiar p/ ChatGPT)"
-        value={text} onChange={(event) => setText(event.target.value)}
-      />
-      <div className={styles.row}>
+    <form onSubmit={submit}>
+      <label className={styles.field}>Ficha do pokemon
+        <textarea
+          className={styles.text} rows={10} spellCheck={false} data-autofocus
+          placeholder="Cole aqui a ficha do pokemon (botão Copiar p/ ChatGPT do jogo)"
+          value={text} onChange={(event) => setText(event.target.value)}
+        />
+      </label>
+      <label className={styles.field}>Identificação (opcional)
         <input
-          className={styles.tag} type="text" maxLength={24} aria-label="Identificação"
-          placeholder="Identificação (opcional)"
+          className={styles.tag} type="text" maxLength={24}
+          placeholder="Ex.: P3, time da guerra"
           value={tag} onChange={(event) => setTag(event.target.value)}
         />
+      </label>
+      {error && <p role="alert" className={styles.error}>{error}</p>}
+      <div className={styles.actions}>
+        <button type="button" className={styles.cancel} onClick={onCancel}>Cancelar</button>
         <button type="submit" className={styles.add} disabled={!text.trim()}>Adicionar à lista</button>
       </div>
-      {message && (
-        <p role="status" className={message.ok ? styles.ok : styles.error}>{message.text}</p>
-      )}
     </form>
   );
 };

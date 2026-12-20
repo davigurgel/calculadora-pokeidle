@@ -7,6 +7,8 @@ import type { Arena, RemovedEntry, RoleCounts, RosterEntry, TeamState, ToastData
 import ArenaSelect from '../ArenaSelect/ArenaSelect';
 import BandSizeField from '../BandSizeField/BandSizeField';
 import CompositionEditor from '../CompositionEditor/CompositionEditor';
+import Modal from '../Modal/Modal';
+import PlusIcon from '../PlusIcon/PlusIcon';
 import RosterForm from '../RosterForm/RosterForm';
 import RosterList from '../RosterList/RosterList';
 import TeamNotes from '../TeamNotes/TeamNotes';
@@ -20,6 +22,7 @@ const TeamPage = () => {
   // Só a última remoção pode ser desfeita: uma nova remoção troca o aviso.
   const [removed, setRemoved] = useState<RemovedEntry | null>(null);
   const [toast, setToast] = useState<ToastData | null>(null);
+  const [adding, setAdding] = useState(false);
   useEffect(() => setSaved(saveTeam(state, browserStorage())), [state]);
 
   const plan = useMemo(
@@ -31,6 +34,7 @@ const TeamPage = () => {
     const result = createRosterEntry(text, tag, state.roster);
     if (!result.ok) return result.message;
     setState((current) => ({ ...current, roster: [...current.roster, result.entry] }));
+    setAdding(false);
     return null;
   };
   const updateEntry = (id: string, patch: Partial<RosterEntry>) =>
@@ -71,7 +75,13 @@ const TeamPage = () => {
           Este navegador não deixou salvar: a lista vale só enquanto a página estiver aberta.
         </p>
       )}
-      <RosterForm onAdd={addEntry} />
+      <button type="button" className={styles.addButton} onClick={() => setAdding(true)}>
+        <PlusIcon size={18} />
+        Adicionar pokemon
+      </button>
+      <Modal open={adding} title="Adicionar pokemon" onClose={() => setAdding(false)}>
+        <RosterForm onAdd={addEntry} onCancel={() => setAdding(false)} />
+      </Modal>
       <div className={styles.settings}>
         <ArenaSelect label="Onde o time vai lutar" arena={state.arena} onChange={setArena} />
         {isHunt
