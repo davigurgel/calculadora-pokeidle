@@ -1,26 +1,34 @@
-import type { Entry, RankingItem } from '../../utils/types';
-import { buildRanking, formatDifference, formatNumber } from '../../utils/utils';
+import type { Arena, Entry, RankingItem } from '../../utils/types';
+import { ARENAS, buildRanking, formatDifference, formatNumber } from '../../utils/utils';
 import PokemonName from '../PokemonName/PokemonName';
 import styles from './Ranking.module.css';
 
 type RankingProps = {
   entries: Entry[];
   bestIndex: number;
-  usePvp: boolean;
+  arena: Arena;
 };
 
 type RankingRowProps = {
   item: RankingItem;
+  arena: Arena;
   compared: boolean;
 };
 
-const levelText = (item: RankingItem): string => {
+const levelText = (item: RankingItem, arena: Arena): string => {
   const level = `Nv ${formatNumber(item.entry.shownLevel)}`;
-  return item.countsAs === null ? level : `${level} (conta como ${formatNumber(item.countsAs)} no PvP)`;
+  if (item.countsAs === null) return level;
+  return `${level} (luta como ${formatNumber(item.countsAs)} ${ARENAS[arena].short})`;
 };
 
-const RankingRow = ({ item, compared }: RankingRowProps) => {
-  const { entry, position, isBest, percentOfBest, behindPercent, levelToMatch, leads } = item;
+const matchText = (item: RankingItem): string => {
+  if (item.matchUnreachable) return ' · não alcança o 1º, nem no teto do nível 150';
+  if (item.levelToMatch === null) return '';
+  return ` · empataria com o 1º no Nv ${formatNumber(item.levelToMatch)}`;
+};
+
+const RankingRow = ({ item, arena, compared }: RankingRowProps) => {
+  const { entry, position, isBest, percentOfBest, behindPercent, leads } = item;
   return (
     <li className={isBest ? `${styles.item} ${styles.best}` : styles.item}>
       <span className={styles.position}>{position}º</span>
@@ -33,9 +41,9 @@ const RankingRow = ({ item, compared }: RankingRowProps) => {
           <div className={styles.fill} style={{ width: `${percentOfBest}%` }} />
         </div>
         <p className={styles.details}>
-          {levelText(item)}
+          {levelText(item, arena)}
           {behindPercent !== null && ` · ${formatDifference(behindPercent)}% abaixo do 1º`}
-          {levelToMatch !== null && ` · empataria com o 1º no Nv ${formatNumber(levelToMatch)}`}
+          {matchText(item)}
         </p>
         {compared && (
           leads.length > 0 ? (
@@ -52,13 +60,13 @@ const RankingRow = ({ item, compared }: RankingRowProps) => {
   );
 };
 
-const Ranking = ({ entries, bestIndex, usePvp }: RankingProps) => (
+const Ranking = ({ entries, bestIndex, arena }: RankingProps) => (
   <section className={styles.ranking}>
     <h2 className={styles.heading}>Ranking</h2>
     <p className={styles.caption}>Poder total é a soma de HP, ATK, DEF, SP.ATK e SP.DEF.</p>
     <ol className={styles.list}>
-      {buildRanking(entries, bestIndex, usePvp).map((item) => (
-        <RankingRow key={item.entry.pokemon.number} item={item} compared={entries.length > 1} />
+      {buildRanking(entries, bestIndex, arena).map((item) => (
+        <RankingRow key={item.entry.pokemon.number} item={item} arena={arena} compared={entries.length > 1} />
       ))}
     </ol>
   </section>

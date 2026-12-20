@@ -1,21 +1,21 @@
-import type { Entry, Mode } from '../../utils/types';
-import { WHERE, buildVerdict, formatDifference } from '../../utils/utils';
+import type { Arena, Entry } from '../../utils/types';
+import { ARENAS, buildVerdict, formatDifference } from '../../utils/utils';
 import PokemonName from '../PokemonName/PokemonName';
 import styles from './Verdict.module.css';
 
 type VerdictProps = {
   entries: Entry[];
   bestIndex: number;
-  mode: Mode;
+  arena: Arena;
 };
 
-const Verdict = ({ entries, bestIndex, mode }: VerdictProps) => {
+const Verdict = ({ entries, bestIndex, arena }: VerdictProps) => {
   const verdict = buildVerdict(entries, bestIndex);
   if (!verdict) return null;
   const { best, second, gap, tie } = verdict;
   return (
     <section className={styles.verdict}>
-      <p className={styles.label}>Melhor {WHERE[mode]}</p>
+      <p className={styles.label}>Melhor {ARENAS[arena].where}</p>
       <h2 className={styles.winner}>
         <span aria-hidden="true">🏆 </span>
         <PokemonName pokemon={best.pokemon} />
