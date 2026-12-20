@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import {
   buildTeamSheets, mergeRoster, parseTeamSheets, replaceTeam, sheetFileName,
 } from '../../utils/spreadsheet';
-import { isBoardArena } from '../../utils/positioning';
+import { cleanLayout, layoutFromPlan, loadBoard, saveBoard } from '../../utils/board';
+import type { BoardLayout } from '../../utils/board';
+import { isBoardArena, planPositions } from '../../utils/positioning';
 import { browserStorage, loadTeam, saveTeam } from '../../utils/storage';
 import {
   buildTeamPlan, candidateLabel, createRosterEntry, removeRosterEntry, restoreRosterEntry, updateRosterEntry,
@@ -12,6 +14,7 @@ import type {
   Arena, RoleCounts, RosterEntry, SheetImport, TeamState, ToastData, UndoAction,
 } from '../../utils/types';
 import ArenaSelect from '../ArenaSelect/ArenaSelect';
+import BoardPlayground from '../BoardPlayground/BoardPlayground';
 import BandSizeField from '../BandSizeField/BandSizeField';
 import CompositionEditor from '../CompositionEditor/CompositionEditor';
 import ImportDialog from '../ImportDialog/ImportDialog';
@@ -41,7 +44,13 @@ const TeamPage = () => {
   const [pendingImport, setPendingImport] = useState<ValidImport | null>(null);
   const [sheetError, setSheetError] = useState<string | null>(null);
   const [sheetBusy, setSheetBusy] = useState(false);
+  // A montagem livre do tabuleiro fica salva à parte: ela não entra na planilha nem no time.
+  const [board, setBoard] = useState<BoardLayout>(() => loadBoard(browserStorage()));
+  const [boardOpen, setBoardOpen] = useState(false);
   useEffect(() => setSaved(saveTeam(state, browserStorage())), [state]);
+  useEffect(() => {
+    saveBoard(board, browserStorage());
+  }, [board]);
 
   const plan = useMemo(
     () => buildTeamPlan(state.roster, state.roleCounts, state.arena, state.bandSize),
@@ -49,6 +58,16 @@ const TeamPage = () => {
   );
 
   const teamCandidates = useMemo(() => plan.team.map((member) => member.candidate), [plan.team]);
+  // Só quem pode lutar nesta arena fica no tabuleiro (no Showdown, a regra do torneio barra alguns).
+  const boardLayout = useMemo(() => cleanLayout(
+    board,
+    plan.candidates.filter((candidate) => candidate.blockers.length === 0).map((candidate) => candidate.entry.id),
+  ), [board, plan.candidates]);
+  // Na primeira vez, o tabuleiro começa pela sugestão; depois, abre como foi deixado.
+  const openBoard = () => {
+    if (Object.keys(boardLayout).length === 0) setBoard(layoutFromPlan(planPositions(teamCandidates, state.arena)));
+    setBoardOpen(true);
+  };
 
   const addEntry = (text: string, tag: string): string | null => {
     const result = createRosterEntry(text, tag, state.roster);
@@ -155,6 +174,12 @@ const TeamPage = () => {
       <Modal open={adding} title={t('team.add')} onClose={() => setAdding(false)}>
         <RosterForm onAdd={addEntry} onCancel={() => setAdding(false)} />
       </Modal>
+      <Modal open={boardOpen} title={t('team.board.open')} onClose={() => setBoardOpen(false)} wide>
+        <BoardPlayground
+          candidates={plan.candidates} team={teamCandidates} arena={state.arena}
+          layout={boardLayout} onChange={setBoard}
+        />
+      </Modal>
       <ImportDialog
         open={pendingImport !== null}
         count={pendingImport?.entries.length ?? 0}
@@ -171,7 +196,7 @@ const TeamPage = () => {
       </div>
       <TeamResult plan={plan} arena={state.arena} bandSize={state.bandSize} />
       {isBoardArena(state.arena) && teamCandidates.length > 0 && (
-        <PositionBoard team={teamCandidates} arena={state.arena} />
+        <PositionBoard team={teamCandidates} arena={state.arena} onOpenBoard={openBoard} />
       )}
       <RosterList
         roster={state.roster} plan={plan} arena={state.arena} bandSize={state.bandSize}

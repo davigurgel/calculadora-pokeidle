@@ -2,6 +2,24 @@
   box-sizing: border-box;
 }
 
+/*
+ * Reserva o espaço da barra de rolagem: quando ela some (janela aberta, abaixo),
+ * a página não pula para o lado.
+ */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Com uma janela aberta, a página de trás não rola: só o conteúdo da janela. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Rolar até o fim da janela não passa a rolagem para a página de trás. */
+dialog {
+  overscroll-behavior: contain;
+}
+
 body {
   margin: 0;
   background: var(--background);

@@ -227,6 +227,48 @@
       },
       "note": "La sugerencia no conoce el equipo del rival, las ventajas de tipo ni las pasivas. Para usarla, móntala igual en el juego, en Tu equipo de PvP."
     },
+    "board": {
+      "open": "Armar en el tablero",
+      "intro": "Arrastra cada pokemon de la lista a una casilla, hasta 5. Soltar encima de otro los intercambia; arrastrar de vuelta a la lista lo quita del tablero. Doble clic quita al que está en el tablero y pone al que está fuera en la mejor casilla libre. En el celular, toca el pokemon y luego la casilla.",
+      "bench": "Tus pokemon",
+      "benchDrop": "Suelta aquí para quitarlo del tablero",
+      "inTeam": "en el equipo sugerido",
+      "blocked": "no lucha en el Showdown",
+      "useSuggestion": "Usar la sugerencia",
+      "clear": "Limpiar",
+      "remove": "Quitar a {{name}} del tablero",
+      "emptyCell": "Casilla vacía, fila {{row}}",
+      "row": "Fila {{row}}",
+      "selected": "{{name}} elegido: toca una casilla.",
+      "full": "El tablero ya tiene 5: quita a alguien antes.",
+      "evaluation": "Evaluación",
+      "firstTarget": "Primer objetivo del enemigo: {{names, list}}.",
+      "verdicts": {
+        "good": "Buena posición",
+        "warning": "Se puede mejorar",
+        "bad": "Mala posición"
+      },
+      "warnings": {
+        "empty": "Pon un pokemon en el tablero para ver la evaluación.",
+        "notFull": "Aún hay lugar: caben hasta 5 en el tablero.",
+        "noMelee": "Ningún cuerpo a cuerpo: el tirador más adelantado será el primer objetivo."
+      },
+      "notes": {
+        "holdsFront": "Aguanta bien: frena a los enemigos como primer objetivo.",
+        "fragileFront": "Aguanta poco para ir delante: será el primer objetivo y caerá rápido. Mejor detrás de {{other}}.",
+        "fragileFrontAlone": "Aguanta poco para ir delante: será el primer objetivo y caerá rápido.",
+        "tankBehind": "Es el que más aguanta, pero no está delante: otro es el objetivo antes que él.",
+        "covered": "Protegido: el enemigo encuentra a {{other}} antes.",
+        "farBehind_one": "Lejos de la pelea: camina {{count}} casilla de más hasta el enemigo.",
+        "farBehind_many": "Lejos de la pelea: camina {{count}} casillas de más hasta el enemigo.",
+        "farBehind_other": "Lejos de la pelea: camina {{count}} casillas de más hasta el enemigo.",
+        "inRange": "Su alcance de {{range}} llega al frente del enemigo sin caminar.",
+        "outOfRange_one": "Demasiado lejos para su alcance de {{range}}: camina {{count}} casilla antes del primer golpe.",
+        "outOfRange_many": "Demasiado lejos para su alcance de {{range}}: camina {{count}} casillas antes del primer golpe.",
+        "outOfRange_other": "Demasiado lejos para su alcance de {{range}}: camina {{count}} casillas antes del primer golpe.",
+        "rangedFirstTarget": "Está en la primera línea, así que es uno de los primeros objetivos; el tirador ataca de lejos y no necesita estar ahí."
+      }
+    },
     "list": {
       "heading": "Tu lista ({{count}})",
       "caption": "Cambia el nivel, la función, el Z-Move o el AoE cuando quieras: el equipo y las sugerencias se rehacen al instante.",

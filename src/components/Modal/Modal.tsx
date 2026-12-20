@@ -9,11 +9,12 @@ type ModalProps = {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  wide?: boolean; // janela larga, para conteúdo com duas colunas (ex.: o tabuleiro)
 };
 
 // Janela com o <dialog> nativo: prende o foco, fecha com Esc, com o X ou com um clique no fundo.
 // O conteúdo só existe enquanto ela está aberta, então cada abertura começa do zero.
-const Modal = ({ open, title, onClose, children }: ModalProps) => {
+const Modal = ({ open, title, onClose, children, wide = false }: ModalProps) => {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressedBackdrop = useRef(false);
@@ -47,7 +48,7 @@ const Modal = ({ open, title, onClose, children }: ModalProps) => {
 
   return (
     <dialog
-      ref={dialogRef} className={styles.dialog} aria-labelledby={titleId}
+      ref={dialogRef} className={wide ? `${styles.dialog} ${styles.wide}` : styles.dialog} aria-labelledby={titleId}
       onCancel={handleCancel} onMouseDown={handleMouseDown} onClick={handleClick}
     >
       {open && (
