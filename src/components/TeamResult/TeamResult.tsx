@@ -1,6 +1,7 @@
 import { FREE_SLOT_LABEL, ROLE_LABELS, TEAM_SIZE, huntScoreDetail, rangeLabel } from '../../utils/team';
 import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
 import { ARENAS, arenaLevel, formatNumber } from '../../utils/utils';
+import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import styles from './TeamResult.module.css';
 
@@ -34,6 +35,7 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
   return (
     <li className={member.outOfRole ? `${styles.member} ${styles.outOfRole}` : styles.member}>
       <span className={styles.slot}>{arena === 'hunt' ? 'Caçador' : slotLabel(member)}</span>
+      <PokemonSprite pokemon={candidate.pokemon} />
       <div className={styles.body}>
         <TeamPokemonName candidate={candidate} />
         <p className={styles.details}>
