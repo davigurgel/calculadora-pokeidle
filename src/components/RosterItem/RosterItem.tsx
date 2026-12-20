@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ROLES, ROLE_LABELS, adviceText, rangeLabel, suggestRole } from '../../utils/team';
+import { ROLES, ROLE_LABELS, adviceText, candidateLabel, rangeLabel, suggestRole } from '../../utils/team';
 import type { Advice, Arena, Role, RosterEntry, TeamCandidate } from '../../utils/types';
 import { formatNumber } from '../../utils/utils';
 import { parseInteger } from '../../utils/xp';
+import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
+import TrashIcon from '../TrashIcon/TrashIcon';
 import styles from './RosterItem.module.css';
 
 type RosterItemProps = {
@@ -25,6 +27,7 @@ const ADVICE_CLASSES: Record<Advice['kind'], string> = {
 const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: RosterItemProps) => {
   // O campo guarda o que foi digitado; o nível só muda quando o número é válido.
   const [levelDraft, setLevelDraft] = useState(String(entry.level));
+  const [confirmingRemoval, setConfirmingRemoval] = useState(false);
   useEffect(() => setLevelDraft(String(entry.level)), [entry.level]);
 
   const changeLevel = (value: string) => {
@@ -33,8 +36,27 @@ const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: Ros
     if (level >= 1) onUpdate({ level });
   };
 
+  const label = candidate ? candidateLabel(candidate) : 'esta ficha';
   const removeButton = (
-    <button type="button" className={styles.remove} aria-label="Remover da lista" onClick={onRemove}>×</button>
+    <>
+      <button
+        type="button" className={styles.remove} aria-label={`Remover ${label} da lista`} title="Remover da lista"
+        onClick={() => setConfirmingRemoval(true)}
+      >
+        <TrashIcon />
+      </button>
+      <ConfirmDialog
+        open={confirmingRemoval}
+        title="Remover da lista?"
+        message={`${label} sai da sua lista. Para trazer de volta, vai ser preciso colar a ficha de novo.`}
+        confirmLabel="Remover"
+        onConfirm={() => {
+          setConfirmingRemoval(false);
+          onRemove();
+        }}
+        onCancel={() => setConfirmingRemoval(false)}
+      />
+    </>
   );
 
   if (!candidate) {
