@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import gengar from './fixtures/gengar.txt?raw';
 import {
   DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
-  freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
+  freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, restoreRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
 } from './team';
 import type { Arena, RoleCounts, RosterEntry, Stat, TeamCandidate } from './types';
 import { arenaLevel, parseFicha } from './utils';
@@ -330,5 +330,17 @@ describe('lista de pokemon', () => {
     const updated = updateRosterEntry([first], first.id, { level: 2000, zMove: true });
     expect(updated[0]).toMatchObject({ level: 2000, zMove: true });
     expect(removeRosterEntry(updated, first.id)).toEqual([]);
+  });
+
+  it('desfazer devolve o pokemon à posição em que estava', () => {
+    const [first, second, third] = [entry(gengar), entry(gengar), entry(gengar)];
+    const without = removeRosterEntry([first, second, third], second.id);
+    expect(restoreRosterEntry(without, second, 1)).toEqual([first, second, third]);
+  });
+
+  it('desfazer vai para o fim se a lista encolheu, e não duplica', () => {
+    const [first, second] = [entry(gengar), entry(gengar)];
+    expect(restoreRosterEntry([first], second, 5)).toEqual([first, second]);
+    expect(restoreRosterEntry([first, second], second, 0)).toEqual([first, second]);
   });
 });

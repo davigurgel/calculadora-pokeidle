@@ -231,3 +231,10 @@ export const updateRosterEntry = (roster: RosterEntry[], id: string, patch: Part
 
 export const removeRosterEntry = (roster: RosterEntry[], id: string): RosterEntry[] =>
   roster.filter((entry) => entry.id !== id);
+
+// Desfazer a remoção: devolve o pokemon à posição em que estava (ou ao fim, se a lista encolheu).
+export const restoreRosterEntry = (roster: RosterEntry[], entry: RosterEntry, index: number): RosterEntry[] => {
+  if (roster.some((item) => item.id === entry.id)) return roster;
+  const position = Math.max(0, Math.min(index, roster.length));
+  return [...roster.slice(0, position), entry, ...roster.slice(position)];
+};

@@ -48,7 +48,7 @@ const RosterItem = ({ entry, candidate, advice, arena, onUpdate, onRemove }: Ros
       <ConfirmDialog
         open={confirmingRemoval}
         title="Remover da lista?"
-        message={`${label} sai da sua lista. Para trazer de volta, vai ser preciso colar a ficha de novo.`}
+        message={`${label} sai da sua lista. Logo depois, um aviso deixa desfazer por alguns segundos.`}
         confirmLabel="Remover"
         onConfirm={() => {
           setConfirmingRemoval(false);

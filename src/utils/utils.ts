@@ -46,6 +46,8 @@ export const LEVEL_MODES: { value: LevelMode; label: string }[] = [
 
 export const emptyCard = (): Card => ({ text: '', tag: '' });
 
+export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
+
 // ---------- Abas ----------
 
 export const TABS: { id: TabId; label: string }[] = [

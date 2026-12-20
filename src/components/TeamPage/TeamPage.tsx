@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { browserStorage, loadTeam, saveTeam } from '../../utils/storage';
-import { buildTeamPlan, createRosterEntry, removeRosterEntry, updateRosterEntry } from '../../utils/team';
-import type { Arena, RoleCounts, RosterEntry, TeamState } from '../../utils/types';
+import {
+  buildTeamPlan, candidateLabel, createRosterEntry, removeRosterEntry, restoreRosterEntry, updateRosterEntry,
+} from '../../utils/team';
+import type { Arena, RemovedEntry, RoleCounts, RosterEntry, TeamState, ToastData } from '../../utils/types';
 import ArenaSelect from '../ArenaSelect/ArenaSelect';
 import CompositionEditor from '../CompositionEditor/CompositionEditor';
 import RosterForm from '../RosterForm/RosterForm';
 import RosterList from '../RosterList/RosterList';
 import TeamNotes from '../TeamNotes/TeamNotes';
 import TeamResult from '../TeamResult/TeamResult';
+import Toast from '../Toast/Toast';
 import styles from './TeamPage.module.css';
 
 const TeamPage = () => {
   const [state, setState] = useState<TeamState>(() => loadTeam(browserStorage()));
   const [saved, setSaved] = useState(true);
+  // Só a última remoção pode ser desfeita: uma nova remoção troca o aviso.
+  const [removed, setRemoved] = useState<RemovedEntry | null>(null);
+  const [toast, setToast] = useState<ToastData | null>(null);
   useEffect(() => setSaved(saveTeam(state, browserStorage())), [state]);
 
   const plan = useMemo(
@@ -28,8 +34,25 @@ const TeamPage = () => {
   };
   const updateEntry = (id: string, patch: Partial<RosterEntry>) =>
     setState((current) => ({ ...current, roster: updateRosterEntry(current.roster, id, patch) }));
-  const removeEntry = (id: string) =>
+  const removeEntry = (id: string) => {
+    const index = state.roster.findIndex((entry) => entry.id === id);
+    if (index < 0) return;
+    const candidate = plan.candidates.find((item) => item.entry.id === id);
+    const label = candidate ? candidateLabel(candidate) : 'A ficha';
+    setRemoved({ entry: state.roster[index], index, label });
+    setToast({ id: Date.now(), message: `${label} saiu da lista.` });
     setState((current) => ({ ...current, roster: removeRosterEntry(current.roster, id) }));
+  };
+  const closeToast = () => {
+    setToast(null);
+    setRemoved(null);
+  };
+  const undoRemoval = () => {
+    if (removed) {
+      setState((current) => ({ ...current, roster: restoreRosterEntry(current.roster, removed.entry, removed.index) }));
+    }
+    closeToast();
+  };
   const setArena = (arena: Arena) => setState((current) => ({ ...current, arena }));
   const setRoleCounts = (roleCounts: RoleCounts) => setState((current) => ({ ...current, roleCounts }));
 
@@ -55,6 +78,7 @@ const TeamPage = () => {
         onUpdate={updateEntry} onRemove={removeEntry}
       />
       <TeamNotes />
+      <Toast toast={toast} actionLabel="Desfazer" onAction={undoRemoval} onClose={closeToast} />
     </>
   );
 };

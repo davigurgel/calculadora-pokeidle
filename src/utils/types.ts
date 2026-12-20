@@ -205,6 +205,17 @@ export type TeamPlan = {
   invalidIds: string[];
 };
 
+export type RemovedEntry = {
+  entry: RosterEntry;
+  index: number;
+  label: string;
+};
+
+export type ToastData = {
+  id: number;
+  message: string;
+};
+
 export type AddResult =
   | { ok: true; entry: RosterEntry }
   | { ok: false; message: string };
