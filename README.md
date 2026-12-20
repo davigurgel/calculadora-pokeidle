@@ -61,7 +61,7 @@ Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela 
 - **Edição sem colar de novo:** em cada pokemon dá para mudar o nível, a função, a identificação, o Z-Move e o TM AoE.
 - **Composição:** você escolhe quantas vagas de Tank, Bruiser e Carry o time tem; o que sobra até 5 são vagas livres. Há um padrão (1 Tank, 2 Bruisers, 2 Carries) e o atalho **Só os 5 mais fortes**. Se faltar pokemon de uma função, a vaga vai para o mais forte que sobrou, com um ícone ⓘ que explica o motivo.
 - **Função sugerida:** Carry para quem ataca à distância (alcance do tabuleiro do PvP, pelos stats base). No corpo a corpo, Tank para quem defende mais do que bate e Bruiser para quem bate mais.
-- **Poder:** é o ⚔ da ficha, convertido pela régua de nível da arena escolhida. Z-Move e AoE desempatam.
+- **⚔ estimado:** é o ⚔ da ficha (o do ranking "Pokemon Forte"), convertido pela régua de nível da arena escolhida. Serve para comparar os seus pokemon entre si: não é o Poder no PvP nem o Poder no PvE do card do jogo, que usam outra conta, que a wiki não publica. Z-Move e AoE desempatam.
 - **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
 - **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
 - **Hunt:** só o pokemon ativo luta, então o site aponta um único melhor caçador, sem composição. Quem tem TM AoE limpa o bando de uma vez, por isso o ⚔ dele conta multiplicado pelo número de selvagens por bando (campo editável, padrão 5, porque a wiki não diz o tamanho). Os outros veem o nível que precisam para virar o melhor da hunt.

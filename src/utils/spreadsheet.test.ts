@@ -63,7 +63,7 @@ describe('montar a planilha', () => {
     expect(pokemonSheet.sheet).toBe('Pokemon');
     expect(pokemonSheet.data).toHaveLength(4);
     expect(pokemonSheet.data[0].map(plainValue)).toEqual([
-      'Nome', 'Shiny', 'Identificação', 'Nível', 'Função', 'Z-Move', 'TM AoE', 'Poder (⚔)', 'Ficha (não edite)',
+      'Nome', 'Shiny', 'Identificação', 'Nível', 'Função', 'Z-Move', 'TM AoE', '⚔ estimado', 'Ficha (não edite)',
     ]);
     const first = pokemonSheet.data[1].map(plainValue);
     expect(first.slice(0, 7)).toEqual(['Gengar', 'sim', 'principal', 1273, 'Carry', 'sim', 'não']);

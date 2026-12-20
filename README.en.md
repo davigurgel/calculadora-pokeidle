@@ -61,7 +61,7 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 - **Edit without pasting again:** for each pokemon you can change the level, role, label, Z-Move and AoE TM.
 - **Composition:** you choose how many Tank, Bruiser and Carry slots the team has; whatever is left up to 5 are free slots. There is a default (1 Tank, 2 Bruisers, 2 Carries) and the **Just the 5 strongest** shortcut. If a role has no pokemon left, the slot goes to the strongest one remaining, with an ⓘ icon that explains why.
 - **Suggested role:** Carry for ranged attackers (range from the PvP board, by base stats). In melee, Tank for whoever defends more than they hit and Bruiser for whoever hits harder.
-- **Power:** the sheet's ⚔, converted by the level scale of the chosen arena. Z-Move and AoE break ties.
+- **Estimated ⚔:** the sheet's ⚔ (the one from the "Strongest Pokemon" ranking), converted by the level scale of the chosen arena. Use it to compare your pokemon with each other: it isn't the PvP Power or the PvE Power on the game's card, which use a different formula that the wiki doesn't publish. Z-Move and AoE break ties.
 - **For those outside the team:** the site tells you the level each one needs to get in and who leaves to make room.
 - **Showdown:** whoever the tournament rules ban (shiny, P5, Outland variant, Z-Move or AoE TM) is left out, with the reason.
 - **Hunt:** only the active pokemon fights, so the site points out a single best hunter, with no composition. Whoever has the AoE TM clears the pack in one go, so their ⚔ counts multiplied by the number of wild pokemon per pack (an editable field, default 5, because the wiki doesn't give the size). The others see the level they need to become the best for the hunt.

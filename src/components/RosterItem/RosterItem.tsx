@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ROLES, ROLE_LABELS, adviceText, candidateLabel, huntScoreDetail, rangeLabel, suggestRole } from '../../utils/team';
 import type { Advice, Arena, Role, RosterEntry, TeamCandidate } from '../../utils/types';
-import { useLocale } from '../../i18n/useLocale';
-import { formatNumber } from '../../utils/utils';
 import { parseInteger } from '../../utils/xp';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
@@ -30,7 +28,6 @@ const ADVICE_CLASSES: Record<Advice['kind'], string> = {
 
 const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRemove }: RosterItemProps) => {
   const { t } = useTranslation();
-  const locale = useLocale();
   // O campo guarda o que foi digitado; o nível só muda quando o número é válido.
   const [levelDraft, setLevelDraft] = useState(String(entry.level));
   const [confirmingRemoval, setConfirmingRemoval] = useState(false);
@@ -84,7 +81,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
         <div className={styles.body}>
           <div className={styles.header}>
             <TeamPokemonName candidate={candidate} detail={rangeLabel(candidate.range, t)} />
-            <span className={styles.power}>⚔ {formatNumber(candidate.power, locale)}</span>
+            <span className={styles.power} title={t('team.estimatedPowerHint')}>{t('team.estimatedPower', { power: candidate.power })}</span>
             {removeButton}
           </div>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}

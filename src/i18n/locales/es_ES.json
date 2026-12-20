@@ -172,6 +172,8 @@
     "freeSlot": "Libre",
     "hunter": "Cazador",
     "melee": "🗡️ cuerpo a cuerpo",
+    "estimatedPower": "⚔ estimado {{power, integer}}",
+    "estimatedPowerHint": "Estimación del sitio: el ⚔ del ranking en el nivel con el que lucha en esta arena. No es el Poder en PvP ni el Poder en PvE de la tarjeta del juego, que usan otra cuenta.",
     "form": {
       "ficha": "Ficha del pokemon",
       "tag": "Identificación (opcional)",
@@ -199,7 +201,7 @@
       "huntHeading": "Mejor para la hunt",
       "heading": "Equipo sugerido {{where}}",
       "huntCaption": "En la hunt solo lucha el pokemon activo. Quien tiene AoE limpia el grupo de una vez, así que su ⚔ cuenta por el grupo entero.",
-      "caption": "Poder (⚔) en el nivel con el que lucha cada uno en esta arena.",
+      "caption": "⚔ estimado: el ⚔ del ranking en el nivel con el que lucha cada uno en esta arena. Sirve para comparar tus pokemon entre sí; no es el Poder en PvP de la tarjeta del juego.",
       "fightsAs": "{{level}}, lucha como {{fighting, integer}}",
       "missing_one": "Falta {{count}} pokemon para completar el equipo de {{size}}.",
       "missing_many": "Faltan {{count}} pokemon para completar el equipo de {{size}}.",
@@ -302,7 +304,7 @@
     "notes": [
       "La lista se guarda en este navegador. No va a tu cuenta del juego ni a otros dispositivos.",
       "Las imágenes de los pokemon vienen del proyecto PokeAPI, por el número de la Pokédex de la ficha. Las variantes de Outland no tienen imagen allí y aparecen con un \"?\".",
-      "El poder es el ⚔ de la ficha. Como ⚔ = nivel × 10 × score, crece con el nivel y sigue la escala de cada arena. Una ficha sin ⚔ usa la suma de HP, ATK, DEF, SP.ATK y SP.DEF. Z-Move y AoE desempatan poderes iguales.",
+      "El ⚔ estimado parte del ⚔ de la ficha, el del ranking \"Pokemon Fuerte\". Como ⚔ = nivel × 10 × score, el sitio cambia el nivel real por el nivel con el que el pokemon lucha en cada arena. Es una estimación para comparar tus pokemon entre sí: el Poder en PvP y el Poder en PvE de la tarjeta del juego usan otra cuenta, que la wiki no publica y la ficha copiada no trae. Una ficha sin ⚔ usa la suma de HP, ATK, DEF, SP.ATK y SP.DEF. Z-Move y AoE desempatan poderes iguales.",
       "En la hunt solo lucha el pokemon activo, así que el sitio señala a un único cazador. La wiki dice que el TM AoE golpea todo en un área de 11×11 y que el golpe en área limpia un grupo, por eso quien tiene AoE puntúa su ⚔ por el número de salvajes por grupo. La wiki no dice el tamaño del grupo: el valor por defecto es 5 y lo ajustas en el campo. La composición no vale en la hunt.",
       "El alcance sigue la regla del tablero del PvP: holgura = SP.ATK − el mayor entre ATK y HP, con los stats base de la especie. Holgura cero o negativa es cuerpo a cuerpo; de 1 a 24, 2 casillas; de 25 a 49, 3; 50 o más, 4.",
       "La función sugerida es Carry para quien ataca a distancia. En cuerpo a cuerpo, es Tank quien defiende más de lo que pega (media de HP, DEF y SP.DEF por encima de su mayor ataque) y Bruiser quien pega más. Puedes cambiar la función de cualquier pokemon.",
@@ -324,7 +326,7 @@
         "role": "Función",
         "zMove": "Z-Move",
         "aoe": "TM AoE",
-        "power": "Poder (⚔)",
+        "power": "⚔ estimado",
         "ficha": "Ficha (no editar)"
       },
       "automatic": "Automática",

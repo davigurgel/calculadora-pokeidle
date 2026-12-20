@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocale } from '../../i18n/useLocale';
 import {
   MAX_ON_BOARD, autoPlace, evaluateBoard, layoutFromPlan, noteText, occupantOf, placeOnBoard, removeFromBoard,
 } from '../../utils/board';
@@ -10,7 +9,6 @@ import { planPositions } from '../../utils/positioning';
 import type { BoardCell } from '../../utils/positioning';
 import { rangeLabel } from '../../utils/team';
 import type { Arena, TeamCandidate } from '../../utils/types';
-import { formatNumber } from '../../utils/utils';
 import BoardGrid from '../BoardGrid/BoardGrid';
 import CloseIcon from '../CloseIcon/CloseIcon';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
@@ -36,7 +34,6 @@ const VERDICT_CLASSES: Record<Verdict, string> = {
 // avalia cada posição na hora, com as mesmas regras da sugestão.
 const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPlaygroundProps) => {
   const { t } = useTranslation();
-  const locale = useLocale();
   const [selected, setSelected] = useState<string | null>(null);
   const [full, setFull] = useState(false);
   const byId = useMemo(() => new Map(candidates.map((candidate) => [candidate.entry.id, candidate])), [candidates]);
@@ -168,7 +165,7 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
                     <span className={styles.benchText}>
                       <strong className={styles.benchName}>{candidate.pokemon.name}</strong>
                       <span className={styles.benchDetail}>
-                        {rangeLabel(candidate.range, t)} · ⚔ {formatNumber(candidate.power, locale)}
+                        {rangeLabel(candidate.range, t)} · {t('team.estimatedPower', { power: candidate.power })}
                       </span>
                       {!allowed && <span className={styles.benchTag}>{t('team.board.blocked')}</span>}
                       {allowed && teamIds.has(id) && <span className={styles.benchTag}>{t('team.board.inTeam')}</span>}
