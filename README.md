@@ -1,6 +1,6 @@
 # Calculadora PokeIdle
 
-Ferramentas para jogadores do [PokeIdle](https://pokeidle.io), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io), em duas abas.
+Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em duas abas.
 
 ## Comparar pokemon
 
@@ -59,4 +59,4 @@ O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando voc
         ├── xp.ts        # curva de XP, bônus e tempo
         └── *.test.ts    # testes
 
-As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io). Os testes conferem os números dessa wiki.
+As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki.
