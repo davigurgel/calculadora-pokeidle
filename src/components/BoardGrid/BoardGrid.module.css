@@ -51,6 +51,8 @@
 
 .interactive {
   cursor: pointer;
+  /* Toque duplo no celular vira duplo clique, sem dar zoom na página. */
+  touch-action: manipulation;
 }
 
 .interactive:hover {

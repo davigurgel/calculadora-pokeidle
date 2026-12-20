@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import { FRONT_BULK_SHARE, bulkOf, isOnBoard } from './positioning';
+import { BOARD_COLUMNS, BOARD_ROWS, CENTER_OUT_COLUMNS, FRONT_BULK_SHARE, bulkOf, isOnBoard, planPositions } from './positioning';
 import type { BoardCell, PositionPlan } from './positioning';
 import { rangeLabel } from './team';
 import type { Arena, TeamCandidate } from './types';
@@ -158,6 +158,68 @@ export const evaluateBoard = (layout: BoardLayout, candidates: TeamCandidate[], 
     firstTargets: placed.filter((item) => item.cell.row === frontRow).map((item) => item.candidate),
     warnings,
   };
+};
+
+// ---------- Colocar sozinho (duplo clique) ----------
+
+// A nota do tabuleiro inteiro: cada pró soma, cada contra tira, e o contra grave (frágil virando
+// o primeiro alvo) tira mais. Vale o time todo, porque uma casa pode piorar a de outro pokemon.
+const SERIOUS_WEIGHT = 3;
+
+export const boardScore = (evaluation: BoardEvaluation): number =>
+  evaluation.pieces.reduce((total, piece) => total + piece.notes.reduce((sum, boardNote) => {
+    if (boardNote.kind === 'pro') return sum + 1;
+    return sum - (SERIOUS.includes(boardNote.code) ? SERIOUS_WEIGHT : 1);
+  }, 0), 0);
+
+const ALL_CELLS: BoardCell[] = BOARD_ROWS.flatMap((_row, row) =>
+  Array.from({ length: BOARD_COLUMNS }, (_value, column) => ({ row, column })).filter(isOnBoard));
+
+const chebyshev = (first: BoardCell, other: BoardCell): number =>
+  Math.max(Math.abs(first.row - other.row), Math.abs(first.column - other.column));
+
+// A casa que a sugestão daria a ele junto com quem já está no tabuleiro (sozinho, pelos stats dele).
+const suggestedCell = (layout: BoardLayout, candidate: TeamCandidate, candidates: TeamCandidate[], arena: Arena) => {
+  const team = [...candidates.filter((item) => layout[item.entry.id]), candidate];
+  const placement = planPositions(team, arena).placements.find((item) => item.candidate === candidate);
+  return placement ? { row: placement.row, column: placement.column } : { row: 0, column: 3 };
+};
+
+// Testa cada casa livre e fica com a que deixa o tabuleiro mais bem avaliado; no empate, a mais
+// perto da casa sugerida, e depois a mais perto do centro. Tabuleiro vazio: a casa sugerida.
+// Tabuleiro cheio, ou quem já está nele: não muda nada.
+export const bestCellFor = (
+  layout: BoardLayout,
+  candidate: TeamCandidate,
+  candidates: TeamCandidate[],
+  arena: Arena,
+): BoardCell | null => {
+  const id = candidate.entry.id;
+  if (layout[id] || Object.keys(layout).length >= MAX_ON_BOARD) return null;
+  const suggested = suggestedCell(layout, candidate, candidates, arena);
+  if (Object.keys(layout).length === 0) return suggested;
+  const pool = candidates.includes(candidate) ? candidates : [...candidates, candidate];
+  const options = ALL_CELLS
+    .filter((cell) => !occupantOf(layout, cell))
+    .map((cell) => ({
+      cell,
+      score: boardScore(evaluateBoard({ ...layout, [id]: cell }, pool, arena)),
+      distance: chebyshev(cell, suggested),
+      centrality: CENTER_OUT_COLUMNS.indexOf(cell.column),
+    }))
+    .sort((first, other) =>
+      other.score - first.score || first.distance - other.distance || first.centrality - other.centrality);
+  return options[0]?.cell ?? null;
+};
+
+export const autoPlace = (
+  layout: BoardLayout,
+  candidate: TeamCandidate,
+  candidates: TeamCandidate[],
+  arena: Arena,
+): BoardLayout => {
+  const cell = bestCellFor(layout, candidate, candidates, arena);
+  return cell ? placeOnBoard(layout, candidate.entry.id, cell) : layout;
 };
 
 // ---------- Textos ----------

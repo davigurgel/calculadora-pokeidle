@@ -229,7 +229,7 @@
     },
     "board": {
       "open": "Armar en el tablero",
-      "intro": "Arrastra cada pokemon de la lista a una casilla, hasta 5. Soltar encima de otro los intercambia; arrastrar de vuelta a la lista lo quita del tablero. En el celular, toca el pokemon y luego la casilla.",
+      "intro": "Arrastra cada pokemon de la lista a una casilla, hasta 5. Soltar encima de otro los intercambia; arrastrar de vuelta a la lista lo quita del tablero. Doble clic quita al que está en el tablero y pone al que está fuera en la mejor casilla libre. En el celular, toca el pokemon y luego la casilla.",
       "bench": "Tus pokemon",
       "benchDrop": "Suelta aquí para quitarlo del tablero",
       "inTeam": "en el equipo sugerido",
@@ -240,6 +240,7 @@
       "emptyCell": "Casilla vacía, fila {{row}}",
       "row": "Fila {{row}}",
       "selected": "{{name}} elegido: toca una casilla.",
+      "full": "El tablero ya tiene 5: quita a alguien antes.",
       "evaluation": "Evaluación",
       "firstTarget": "Primer objetivo del enemigo: {{names, list}}.",
       "verdicts": {

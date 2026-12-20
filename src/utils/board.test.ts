@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '../i18n/i18n';
 import {
-  BOARD_STORAGE_KEY, MAX_ON_BOARD, cleanLayout, deserializeBoard, evaluateBoard, layoutFromPlan, loadBoard,
+  autoPlace, bestCellFor, boardScore, BOARD_STORAGE_KEY, MAX_ON_BOARD, cleanLayout, deserializeBoard, evaluateBoard, layoutFromPlan, loadBoard,
   noteText, occupantOf, placeOnBoard, removeFromBoard, saveBoard,
 } from './board';
 import type { BoardLayout, NoteCode, PieceEvaluation } from './board';
@@ -180,5 +180,52 @@ describe('salvar a montagem', () => {
       .toEqual({ Glass: { row: 1, column: 2 } });
     expect(loadBoard(null)).toEqual({});
     expect(saveBoard({}, null)).toBe(false);
+  });
+});
+
+describe('colocar sozinho (duplo clique)', () => {
+  it('tabuleiro vazio: o corpo a corpo resistente vai na frente, no centro', () => {
+    expect(bestCellFor({}, tank, all, 'pvp')).toEqual({ row: 0, column: 3 });
+  });
+
+  it('tabuleiro vazio: o atirador vai na fileira do alcance', () => {
+    expect(bestCellFor({}, sniper, all, 'pvp')).toEqual({ row: 3, column: 3 });
+  });
+
+  it('com o tanque na frente, o corpo a corpo frágil vai para trás dele, não para a frente', () => {
+    const cell = bestCellFor({ Tank: { row: 0, column: 3 } }, glass, all, 'pvp');
+    expect(cell?.row).toBe(1);
+    expect(Math.abs((cell?.column ?? 0) - 3)).toBeLessThanOrEqual(1);
+  });
+
+  it('com o frágil na frente, o tanque vai para a frente também', () => {
+    expect(bestCellFor({ Glass: { row: 0, column: 3 } }, tank, all, 'pvp')?.row).toBe(0);
+  });
+
+  it('o atirador fica atrás de quem já está na frente, onde o alcance chega', () => {
+    const cell = bestCellFor({ Tank: { row: 0, column: 3 }, Glass: { row: 1, column: 2 } }, archer, all, 'pvp');
+    expect(cell).not.toBeNull();
+    const evaluation = evaluateBoard({ Tank: { row: 0, column: 3 }, Glass: { row: 1, column: 2 }, Archer: cell as { row: number; column: number } }, all, 'pvp');
+    expect(piece(evaluation.pieces, 'Archer').verdict).toBe('good');
+  });
+
+  it('a casa escolhida é a de melhor nota entre as livres', () => {
+    const layout = { Tank: { row: 0, column: 3 } };
+    const chosen = bestCellFor(layout, glass, all, 'pvp') as { row: number; column: number };
+    const chosenScore = boardScore(evaluateBoard({ ...layout, Glass: chosen }, all, 'pvp'));
+    const frontScore = boardScore(evaluateBoard({ ...layout, Glass: { row: 0, column: 4 } }, all, 'pvp'));
+    expect(chosenScore).toBeGreaterThan(frontScore);
+  });
+
+  it('tabuleiro cheio ou quem já está nele: não muda nada', () => {
+    const full: BoardLayout = Object.fromEntries([1, 2, 3, 4, 5].map((column) => [`p${column}`, { row: 0, column }]));
+    expect(bestCellFor(full, tank, all, 'pvp')).toBeNull();
+    expect(autoPlace(full, tank, all, 'pvp')).toBe(full);
+    const layout = { Tank: { row: 0, column: 3 } };
+    expect(autoPlace(layout, tank, all, 'pvp')).toBe(layout);
+  });
+
+  it('autoPlace põe na casa escolhida', () => {
+    expect(autoPlace({}, tank, all, 'pvp')).toEqual({ Tank: { row: 0, column: 3 } });
   });
 });

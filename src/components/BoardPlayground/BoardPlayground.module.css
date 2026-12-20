@@ -76,6 +76,7 @@
 }
 
 .benchItem {
+  touch-action: manipulation;
   display: flex;
   align-items: center;
   gap: 8px;

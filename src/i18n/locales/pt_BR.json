@@ -229,7 +229,7 @@
     },
     "board": {
       "open": "Montar no tabuleiro",
-      "intro": "Arraste cada pokemon da lista para uma casa, até 5. Soltar em cima de outro troca os dois; arrastar de volta para a lista tira do tabuleiro. No celular, toque no pokemon e depois na casa.",
+      "intro": "Arraste cada pokemon da lista para uma casa, até 5. Soltar em cima de outro troca os dois; arrastar de volta para a lista tira do tabuleiro. Duplo clique tira quem está no tabuleiro e põe quem está fora na melhor casa livre. No celular, toque no pokemon e depois na casa.",
       "bench": "Seus pokemon",
       "benchDrop": "Solte aqui para tirar do tabuleiro",
       "inTeam": "no time sugerido",
@@ -240,6 +240,7 @@
       "emptyCell": "Casa vazia, {{row}}ª fileira",
       "row": "{{row}}ª fileira",
       "selected": "{{name}} escolhido: toque numa casa.",
+      "full": "O tabuleiro já tem 5: tire alguém antes.",
       "evaluation": "Avaliação",
       "firstTarget": "Primeiro alvo do inimigo: {{names, list}}.",
       "verdicts": {

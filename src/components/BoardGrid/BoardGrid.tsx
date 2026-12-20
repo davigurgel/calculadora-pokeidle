@@ -8,6 +8,7 @@ import styles from './BoardGrid.module.css';
 export type BoardInteraction = {
   label: (cell: BoardCell) => string;
   onClick: (cell: BoardCell) => void;
+  onDoubleClick?: (cell: BoardCell) => void;
   onDrop: (cell: BoardCell, event: DragEvent<HTMLElement>) => void;
   onDragStart?: (cell: BoardCell, event: DragEvent<HTMLElement>) => void;
 };
@@ -44,6 +45,7 @@ const BoardGrid = ({ label, content, occupied, highlighted, interaction }: Board
         key={key} type="button" className={classesOf(cell)} aria-label={interaction.label(cell)}
         draggable={occupied(cell)}
         onClick={() => interaction.onClick(cell)}
+        onDoubleClick={() => interaction.onDoubleClick?.(cell)}
         onDragStart={(event) => interaction.onDragStart?.(cell, event)}
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {

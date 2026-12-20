@@ -3,7 +3,7 @@ import type { DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../i18n/useLocale';
 import {
-  evaluateBoard, layoutFromPlan, noteText, occupantOf, placeOnBoard, removeFromBoard,
+  MAX_ON_BOARD, autoPlace, evaluateBoard, layoutFromPlan, noteText, occupantOf, placeOnBoard, removeFromBoard,
 } from '../../utils/board';
 import type { BoardLayout, Verdict } from '../../utils/board';
 import { planPositions } from '../../utils/positioning';
@@ -38,6 +38,7 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
   const { t } = useTranslation();
   const locale = useLocale();
   const [selected, setSelected] = useState<string | null>(null);
+  const [full, setFull] = useState(false);
   const byId = useMemo(() => new Map(candidates.map((candidate) => [candidate.entry.id, candidate])), [candidates]);
   const teamIds = useMemo(() => new Set(team.map((candidate) => candidate.entry.id)), [team]);
   const evaluation = useMemo(() => evaluateBoard(layout, candidates, arena), [layout, candidates, arena]);
@@ -47,10 +48,28 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
   const place = (id: string, cell: BoardCell) => {
     onChange(placeOnBoard(layout, id, cell));
     setSelected(null);
+    setFull(false);
   };
   const remove = (id: string) => {
     onChange(removeFromBoard(layout, id));
     setSelected(null);
+    setFull(false);
+  };
+
+  // Duplo clique: quem está no tabuleiro sai; quem está fora vai sozinho para a melhor casa livre.
+  const toggle = (id: string) => {
+    const candidate = byId.get(id);
+    if (!candidate) return;
+    if (id in layout) {
+      remove(id);
+      return;
+    }
+    setSelected(null);
+    if (Object.keys(layout).length >= MAX_ON_BOARD) {
+      setFull(true);
+      return;
+    }
+    onChange(autoPlace(layout, candidate, candidates, arena));
   };
 
   // Tocar: com alguém escolhido, a casa recebe ele; sem ninguém, escolhe quem está na casa.
@@ -92,7 +111,8 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
         <button type="button" className={styles.tool} onClick={() => onChange({})}>{t('team.board.clear')}</button>
       </div>
       <p className={styles.selected} aria-live="polite">
-        {selected ? t('team.board.selected', { name: nameOf(selected) }) : ''}
+        {selected && t('team.board.selected', { name: nameOf(selected) })}
+        {!selected && full && t('team.board.full')}
       </p>
 
       <div className={styles.columns}>
@@ -107,6 +127,10 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
           interaction={{
             label: cellLabel,
             onClick: clickCell,
+            onDoubleClick: (cell) => {
+              const occupant = occupantOf(layout, cell);
+              if (occupant) remove(occupant);
+            },
             onDrop: dropOnCell,
             onDragStart: (cell, event) => {
               const occupant = occupantOf(layout, cell);
@@ -138,6 +162,7 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
                     aria-pressed={selected === id}
                     onDragStart={(event) => startDrag(id, event)}
                     onClick={() => setSelected(selected === id ? null : id)}
+                    onDoubleClick={() => toggle(id)}
                   >
                     <PokemonSprite pokemon={candidate.pokemon} />
                     <span className={styles.benchText}>

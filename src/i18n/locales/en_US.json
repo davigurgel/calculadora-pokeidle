@@ -226,7 +226,7 @@
     },
     "board": {
       "open": "Set up on the board",
-      "intro": "Drag each pokemon from the list to a square, up to 5. Dropping on another one swaps them; dragging back to the list takes it off the board. On mobile, tap the pokemon and then the square.",
+      "intro": "Drag each pokemon from the list to a square, up to 5. Dropping on another one swaps them; dragging back to the list takes it off the board. A double click takes off whoever is on the board and puts whoever is off it on the best free square. On mobile, tap the pokemon and then the square.",
       "bench": "Your pokemon",
       "benchDrop": "Drop here to take it off the board",
       "inTeam": "in the suggested team",
@@ -237,6 +237,7 @@
       "emptyCell": "Empty square, row {{row}}",
       "row": "Row {{row}}",
       "selected": "{{name}} picked: tap a square.",
+      "full": "The board already has 5: take one off first.",
       "evaluation": "Evaluation",
       "firstTarget": "The enemy's first target: {{names, list}}.",
       "verdicts": {
