@@ -23,9 +23,18 @@
   display: none;
 }
 
-/* Celular (até 600px, a mesma quebra do Toast): o botão ocupa a linha inteira (TeamPage empilha os botões). */
+/* Celular (até 600px, a mesma quebra do Toast): metade da linha cada (ver TeamPage).
+   Texto longo (ex.: "Exportar hoja de cálculo") quebra em duas linhas, centralizado. */
 @media (max-width: 600px) {
   .button {
     justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .button svg {
+    flex-shrink: 0;
   }
 }

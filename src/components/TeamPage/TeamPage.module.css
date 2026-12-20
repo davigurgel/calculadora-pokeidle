@@ -48,14 +48,16 @@
   background: var(--accent);
 }
 
-/* Celular (até 600px, a mesma quebra do Toast): um botão por linha, na largura inteira. */
+/* Celular (até 600px, a mesma quebra do Toast): Importar e Exportar lado a lado,
+   e Adicionar pokemon na linha de baixo, na largura inteira. */
 @media (max-width: 600px) {
   .actions {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .addButton {
+    grid-column: 1 / -1;
     justify-content: center;
   }
 }
