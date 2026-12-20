@@ -3,7 +3,7 @@ import styles from './TeamNotes.module.css';
 const TeamNotes = () => (
   <div className={styles.notes}>
     <p>
-      A lista fica salva neste navegador (localStorage). Ela não vai para a sua conta do jogo nem para outros
+      A lista fica salva neste navegador. Ela não vai para a sua conta do jogo nem para outros
       aparelhos.
     </p>
     <p>
