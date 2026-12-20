@@ -2,8 +2,6 @@
 
 Ferramentas para jogadores do [PokeIdle](https://pokeidle.io), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io), em duas abas.
 
-> Existe outro jogo com o mesmo nome, em outro site. Esta calculadora é só para o de [pokeidle.io](https://pokeidle.io): as fórmulas e os números dela não valem para o outro.
-
 ## Comparar pokemon
 
 Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e veja qual é o melhor e em quê.
