@@ -2,8 +2,16 @@
   "app": {
     "title": "PokeIdle Calculator",
     "subtitle": "Compare pokemon, work out your XP and build your team in <game>PokeIdle (pokeidle.io)</game>.",
+    "description": "Compare pokemon, work out the XP to the level you want and build your PvP and hunt team in PokeIdle.",
     "toolsLabel": "Tools",
     "rootMissing": "Element #root not found in index.html"
+  },
+  "share": {
+    "label": "Share",
+    "title": "Share the calculator's link",
+    "copied": "Link copied!",
+    "failed": "Couldn't copy",
+    "text": "PokeIdle Calculator: compare pokemon, work out your XP and build your team."
   },
   "language": {
     "label": "Language"

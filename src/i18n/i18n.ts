@@ -39,11 +39,12 @@ i18n.services.formatter?.add('integer', (value: number, language?: string) => fo
 
 export const currentLanguage = (): Language => toSupportedLanguage(i18n.resolvedLanguage ?? i18n.language);
 
-// A página acompanha o idioma: o atributo lang (leitores de tela, hifenização) e o título da aba.
+// A página acompanha o idioma: o atributo lang (leitores de tela, hifenização), o título da aba e a descrição.
 const syncDocument = () => {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = currentLanguage();
   document.title = i18n.t('app.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('app.description'));
 };
 syncDocument();
 i18n.on('languageChanged', syncDocument);

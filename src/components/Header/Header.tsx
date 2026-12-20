@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSelect from '../LanguageSelect/LanguageSelect';
+import ShareButton from '../ShareButton/ShareButton';
 import ThemeSwitch from '../ThemeSwitch/ThemeSwitch';
 import styles from './Header.module.css';
 
@@ -19,6 +20,7 @@ const Header = () => {
         </p>
       </div>
       <div className={styles.controls}>
+        <ShareButton />
         <ThemeSwitch />
         <LanguageSelect />
       </div>

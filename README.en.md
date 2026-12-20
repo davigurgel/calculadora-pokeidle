@@ -14,6 +14,10 @@ The sheet can be pasted in any of the three languages: the site reads the sheet 
 
 The **Dark mode** switch in the header toggles between the light and the dark theme, and the choice is saved in the browser. Until you choose, the site follows the system theme, even if it changes while the page is open.
 
+## Share
+
+The **Share** button in the header sends the link to the open tab. On mobile it opens the system share sheet; on desktop, it copies the link. Pasted into WhatsApp, Discord or a social network, the link turns into a preview with an image, title and description.
+
 ## Compare pokemon
 
 Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the game) and see which one is best, and at what.
@@ -80,6 +84,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
 ### Structure
 
+    public/              # favicon, home screen icons, manifest and the link preview image (og-image.png)
     src/
     ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time)
     ├── styles/
@@ -105,6 +110,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── board.ts     # free setup on the board: move, evaluate and save
         ├── language.ts  # the site's languages and picking the browser's language
         ├── theme.ts     # site themes, saved choice and the system theme
+        ├── share.ts     # link to share and the route: system share sheet or copy
         └── *.test.ts    # tests
 
 The game rules (formulas, level scales and XP curve) follow the PokeIdle wiki at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). The tests check that wiki's numbers. The game's names in each language (Late Joiner Boost, Boost de los Rezagados…) also come from that language's wiki.

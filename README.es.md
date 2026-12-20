@@ -14,6 +14,10 @@ La ficha se puede pegar en cualquiera de los tres idiomas: el sitio lee la ficha
 
 El interruptor **Modo oscuro**, en la cabecera, alterna entre el tema claro y el oscuro, y la elección se guarda en el navegador. Mientras no eliges, el sitio sigue el tema del sistema, incluso si cambia con la página abierta.
 
+## Compartir
+
+El botón **Compartir**, en la cabecera, envía el enlace de la pestaña abierta. En el celular abre la ventana de compartir del sistema; en la computadora, copia el enlace. Pegado en WhatsApp, Discord o una red social, el enlace se convierte en una vista previa con imagen, título y descripción.
+
 ## Comparar pokemon
 
 Pega la ficha de cada pokemon (botón **Copiar p/ ChatGPT** de la ficha en el juego) y mira cuál es el mejor y en qué.
@@ -80,6 +84,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
 
 ### Estructura
 
+    public/              # favicon, íconos de la pantalla de inicio, manifiesto y la imagen de la vista previa del enlace (og-image.png)
     src/
     ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time)
     ├── styles/
@@ -105,6 +110,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── board.ts     # armado libre en el tablero: mover, evaluar y guardar
         ├── language.ts  # idiomas del sitio y elección del idioma del navegador
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
+        ├── share.ts     # enlace para compartir y el camino: ventana del sistema o copiar
         └── *.test.ts    # pruebas
 
 Las reglas del juego (fórmulas, escalas de nivel y curva de XP) siguen la wiki de PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Las pruebas comprueban los números de esa wiki. Los nombres del juego en cada idioma (Late Joiner Boost, Boost de los Rezagados…) también vienen de la wiki de ese idioma.

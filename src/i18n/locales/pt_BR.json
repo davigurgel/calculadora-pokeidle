@@ -2,8 +2,16 @@
   "app": {
     "title": "Calculadora PokeIdle",
     "subtitle": "Compare pokemon, calcule o XP e monte o seu time no <game>PokeIdle (pokeidle.io)</game>.",
+    "description": "Compare pokemon, calcule o XP até o nível que você quer e monte o time do PvP e da hunt no PokeIdle.",
     "toolsLabel": "Ferramentas",
     "rootMissing": "Elemento #root não encontrado no index.html"
+  },
+  "share": {
+    "label": "Compartilhar",
+    "title": "Compartilhar o link da calculadora",
+    "copied": "Link copiado!",
+    "failed": "Não deu para copiar",
+    "text": "Calculadora PokeIdle: compare pokemon, calcule o XP e monte o seu time."
   },
   "language": {
     "label": "Idioma"
