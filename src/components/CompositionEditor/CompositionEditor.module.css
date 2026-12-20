@@ -63,3 +63,53 @@
   font-size: 0.85rem;
   cursor: pointer;
 }
+
+/*
+ * Celular (até 600px, a mesma quebra do Toast): grade de duas colunas na largura inteira.
+ *   Tank    − 1 +  |  Bruiser − 2 +
+ *   Carry   − 2 +  |  Livre     0
+ *                  |  qualquer função
+ *   [Padrão]       |  [Só os 5 mais fortes]
+ * O nome fica à esquerda e os botões à direita, para os números alinharem.
+ */
+@media (max-width: 600px) {
+  .editor {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slots {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 16px;
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .slot {
+    flex-wrap: wrap;
+  }
+
+  /* Sem os botões, o número do Livre recua o espaço do "+" e fica na coluna dos outros números. */
+  .free .count {
+    margin-right: 34px;
+  }
+
+  .hint {
+    flex-basis: 100%;
+    margin-top: -4px;
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .preset {
+    padding: 6px 8px;
+    text-align: center;
+  }
+}

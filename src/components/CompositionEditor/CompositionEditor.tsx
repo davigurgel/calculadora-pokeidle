@@ -35,7 +35,7 @@ const CompositionEditor = ({ counts, onChange }: CompositionEditorProps) => {
             </button>
           </div>
         ))}
-        <div className={styles.slot}>
+        <div className={`${styles.slot} ${styles.free}`}>
           <span className={styles.name}>{t('team.freeSlot')}</span>
           <output className={styles.count}>{free}</output>
           <span className={styles.hint}>{t('team.composition.anyRole')}</span>
