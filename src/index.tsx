@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import ComparePage from './components/ComparePage/ComparePage';
 import Header from './components/Header/Header';
 import Tabs from './components/Tabs/Tabs';
+import TeamPage from './components/TeamPage/TeamPage';
 import type { TabItem } from './components/Tabs/Tabs';
 import XpPage from './components/XpPage/XpPage';
 import type { TabId } from './utils/types';
@@ -13,6 +14,7 @@ import styles from './index.module.css';
 const PAGES: Record<TabId, JSX.Element> = {
   comparar: <ComparePage />,
   xp: <XpPage />,
+  time: <TeamPage />,
 };
 
 const TAB_ITEMS: TabItem<TabId>[] = TABS.map((tab) => ({ ...tab, content: PAGES[tab.id] }));

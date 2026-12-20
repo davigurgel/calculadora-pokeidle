@@ -1,0 +1,22 @@
+.name {
+  font-weight: 600;
+}
+
+.tag,
+.badge {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.badge {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}

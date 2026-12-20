@@ -1,6 +1,6 @@
 # Calculadora PokeIdle
 
-Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em duas abas.
+Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em três abas.
 
 ## Comparar pokemon
 
@@ -39,6 +39,17 @@ Veja quanto XP falta até um nível e quanto tempo leva no seu ritmo de agora.
 
 O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando você troca para hunts mais altas, o tempo real tende a ser menor.
 
+## Montar time
+
+Cadastre os seus pokemon colando a ficha de cada um. A lista fica salva no navegador.
+
+- **Edição sem colar de novo:** em cada pokemon dá para mudar o nível, a função, a identificação, o Z-Move e o TM AoE.
+- **Composição:** você escolhe quantas vagas de Tank, Bruiser e Carry o time tem; o que sobra até 5 são vagas livres. Há um padrão (1 Tank, 2 Bruisers, 2 Carries) e o atalho **Só os 5 mais fortes**.
+- **Função sugerida:** Carry para quem ataca à distância (alcance do tabuleiro do PvP, pelos stats base). No corpo a corpo, Tank para quem defende mais do que bate e Bruiser para quem bate mais.
+- **Poder:** é o ⚔ da ficha, convertido pela régua de nível da arena escolhida. Z-Move e AoE desempatam.
+- **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
+- **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
+
 ## Desenvolvimento
 
     npm install
@@ -57,6 +68,8 @@ O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando voc
         ├── types.ts     # tipos compartilhados
         ├── utils.ts     # leitura da ficha, réguas de nível e comparação
         ├── xp.ts        # curva de XP, bônus e tempo
+        ├── team.ts      # funções, alcance, poder e montagem do time
+        ├── storage.ts   # lista de pokemon salva no navegador
         └── *.test.ts    # testes
 
 As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki.

@@ -1,0 +1,68 @@
+import { FREE_SLOT_LABEL, ROLE_LABELS, TEAM_SIZE, rangeLabel } from '../../utils/team';
+import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
+import { ARENAS, arenaLevel, formatNumber } from '../../utils/utils';
+import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
+import styles from './TeamResult.module.css';
+
+type TeamResultProps = {
+  plan: TeamPlan;
+  arena: Arena;
+};
+
+type MemberRowProps = {
+  member: TeamMember;
+  arena: Arena;
+};
+
+const slotLabel = (member: TeamMember): string => {
+  if (member.slot === 'livre') return FREE_SLOT_LABEL;
+  const label = ROLE_LABELS[member.slot];
+  return member.outOfRole ? `${label} (fora da função)` : label;
+};
+
+const levelText = (level: number, arena: Arena): string => {
+  const fighting = arenaLevel(arena, level);
+  const base = `Nv ${formatNumber(level)}`;
+  return Math.round(fighting) === Math.round(level) ? base : `${base}, luta como ${formatNumber(fighting)}`;
+};
+
+const MemberRow = ({ member, arena }: MemberRowProps) => {
+  const { candidate } = member;
+  return (
+    <li className={member.outOfRole ? `${styles.member} ${styles.outOfRole}` : styles.member}>
+      <span className={styles.slot}>{slotLabel(member)}</span>
+      <div className={styles.body}>
+        <TeamPokemonName candidate={candidate} />
+        <p className={styles.details}>
+          {ROLE_LABELS[candidate.role]} · {rangeLabel(candidate.range)} · {levelText(candidate.level, arena)}
+        </p>
+      </div>
+      <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
+    </li>
+  );
+};
+
+const TeamResult = ({ plan, arena }: TeamResultProps) => {
+  if (plan.candidates.length === 0) {
+    return <p className={styles.hint}>Adicione pokemon à lista para montar o time.</p>;
+  }
+  const missing = TEAM_SIZE - plan.team.length;
+  return (
+    <section className={styles.result}>
+      <h2 className={styles.heading}>Time sugerido {ARENAS[arena].where}</h2>
+      <p className={styles.caption}>Poder (⚔) no nível com que cada um luta nesta arena.</p>
+      <ol className={styles.list}>
+        {plan.team.map((member) => (
+          <MemberRow key={member.candidate.entry.id} member={member} arena={arena} />
+        ))}
+      </ol>
+      {missing > 0 && (
+        <p className={styles.warning}>
+          Faltam {missing} pokemon para fechar o time de {TEAM_SIZE}.
+        </p>
+      )}
+    </section>
+  );
+};
+
+export default TeamResult;

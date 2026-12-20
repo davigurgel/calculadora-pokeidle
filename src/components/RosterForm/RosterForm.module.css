@@ -1,0 +1,49 @@
+.form {
+  margin-bottom: 20px;
+}
+
+.text {
+  width: 100%;
+  padding: 6px;
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tag {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 8px;
+}
+
+.add {
+  padding: 7px 12px;
+  border-color: var(--accent);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ok,
+.error {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+
+.ok {
+  color: var(--gain);
+}
+
+.error {
+  color: var(--loss);
+}
