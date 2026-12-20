@@ -40,26 +40,34 @@ export type Comparison = {
   usePvp: boolean;
 };
 
-export type StatDiff = {
-  stat: CombatStat;
-  diff: number;
-};
-
 export type Verdict = {
   best: Entry;
   second: Entry;
   gap: number;
   tie: boolean;
-  win: StatDiff[];
-  lose: StatDiff[];
+};
+
+export type RankingItem = {
+  entry: Entry;
+  position: number;
+  isBest: boolean;
+  percentOfBest: number;
+  behindPercent: number | null;
+  levelToMatch: number | null;
+  countsAs: number | null;
+  leads: CombatStat[];
+};
+
+export type StatCell = {
+  value: number;
+  isTop: boolean;
+  behindPercent: number | null;
 };
 
 export type Row = {
   entry: Entry;
-  isBest: boolean;
   position: number;
-  countsAs: number | null;
-  isTop: Record<CombatStat, boolean>;
-  diffPercent: number | null;
-  levelToMatch: number | null;
+  isBest: boolean;
+  cells: Record<CombatStat, StatCell>;
+  total: StatCell;
 };

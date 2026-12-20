@@ -1,4 +1,5 @@
 import type { Entry, Mode } from '../../utils/types';
+import Ranking from '../Ranking/Ranking';
 import ResultsTable from '../ResultsTable/ResultsTable';
 import Verdict from '../Verdict/Verdict';
 import styles from './Results.module.css';
@@ -17,7 +18,8 @@ const Results = ({ entries, bestIndex, usePvp, mode, level }: ResultsProps) => {
   return (
     <>
       <Verdict entries={entries} bestIndex={bestIndex} mode={mode} />
-      <ResultsTable entries={entries} bestIndex={bestIndex} usePvp={usePvp} />
+      <Ranking entries={entries} bestIndex={bestIndex} usePvp={usePvp} />
+      <ResultsTable entries={entries} bestIndex={bestIndex} />
     </>
   );
 };

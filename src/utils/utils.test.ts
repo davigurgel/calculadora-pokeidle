@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COMBAT_STATS, MAX_CARDS, buildRows, buildVerdict, cardStatus, compare, emptyCard,
-  formatNumber, formatPercent, formatSigned, parseCard, parseFicha, pvpLevel, realLevelFromPvp, topByStat,
+  COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard,
+  formatDifference, formatNumber, formatPercent, parseCard, parseFicha, pvpLevel, realLevelFromPvp, statsLed,
+  topByStat,
 } from './utils';
 import type { Card, Stat } from './types';
 
@@ -42,9 +43,10 @@ describe('formatação', () => {
     expect(formatNumber(12)).toBe('12');
   });
   it('formatPercent usa vírgula', () => expect(formatPercent(2.345, 1)).toBe('2,3'));
-  it('formatSigned põe sinal', () => {
-    expect(formatSigned(10)).toBe('+10');
-    expect(formatSigned(-10)).toBe('-10');
+  it('formatDifference usa uma casa decimal abaixo de 10%', () => {
+    expect(formatDifference(0.44)).toBe('0,4');
+    expect(formatDifference(9.96)).toBe('10,0');
+    expect(formatDifference(23.6)).toBe('24');
   });
 });
 
@@ -135,22 +137,28 @@ describe('compare', () => {
   });
 });
 
+// A: base. B: mais HP e menos DEF. C: mais ATK, mas menor no total.
+const trio = () => compare(
+  [
+    card({ name: 'A', level: '100' }),
+    card({ name: 'B', level: '100', stats: { HP: 3000, DEF: 1000 } }),
+    card({ name: 'C', level: '100', stats: { HP: 500, ATK: 2500, DEF: 1200 } }),
+  ],
+  'pve', 0, false,
+);
+
 describe('buildVerdict', () => {
   it('precisa de ao menos dois', () => {
     const { entries, bestIndex } = compare([card()], 'pve', 0, false);
     expect(buildVerdict(entries, bestIndex)).toBeNull();
   });
 
-  it('aponta vantagens e desvantagens', () => {
-    const { entries, bestIndex } = compare(
-      [card({ name: 'A' }), card({ name: 'B', stats: { HP: 3000, DEF: 1000 } })],
-      'pve', 0, false,
-    );
+  it('compara o melhor com o 2º colocado', () => {
+    const { entries, bestIndex } = trio();
     const verdict = buildVerdict(entries, bestIndex);
     expect(verdict?.best.pokemon.name).toBe('B');
     expect(verdict?.second.pokemon.name).toBe('A');
-    expect(verdict?.win).toEqual([{ stat: 'HP', diff: 2000 }]);
-    expect(verdict?.lose).toEqual([{ stat: 'DEF', diff: -500 }]);
+    expect(verdict?.gap).toBeCloseTo((8500 / 7000 - 1) * 100);
     expect(verdict?.tie).toBe(false);
   });
 
@@ -160,29 +168,74 @@ describe('buildVerdict', () => {
   });
 });
 
-describe('buildRows', () => {
-  it('calcula posição, destaques e nível para igualar', () => {
-    const { entries, bestIndex, usePvp } = compare(
-      [card({ name: 'A', level: '100' }), card({ name: 'B', level: '100', stats: { HP: 3000 } })],
-      'pve', 0, false,
-    );
-    const rows = buildRows(entries, bestIndex, usePvp);
-    expect(rows.map((row) => row.position)).toEqual([2, 1]);
-    expect(rows[1].isBest).toBe(true);
-    expect(rows[1].diffPercent).toBeNull();
-    expect(rows[1].isTop.HP).toBe(true);
-    expect(rows[0].isTop.HP).toBe(false);
-    expect(rows[0].diffPercent).toBeCloseTo((7000 / 9000 - 1) * 100);
-    expect(rows[0].levelToMatch).toBeCloseTo((9000 * 100) / 7000);
+describe('statsLed', () => {
+  it('lista os stats em que o pokemon é o maior de todos', () => {
+    const { entries } = trio();
+    expect(statsLed(entries[0], entries)).toEqual(['DEF', 'SP.ATK', 'SP.DEF']);
+    expect(statsLed(entries[1], entries)).toEqual(['HP', 'SP.ATK', 'SP.DEF']);
+    expect(statsLed(entries[2], entries)).toEqual(['ATK', 'SP.ATK', 'SP.DEF']);
+  });
+
+  it('fica vazio quando só há um pokemon', () => {
+    const { entries } = compare([card()], 'pve', 0, false);
+    expect(statsLed(entries[0], entries)).toEqual([]);
+  });
+
+  it('topByStat pega o máximo de cada stat', () => {
+    const { entries } = trio();
+    expect(topByStat(entries)).toMatchObject({ HP: 3000, ATK: 2500, DEF: 1500 });
+  });
+});
+
+describe('buildRanking', () => {
+  it('ordena do maior para o menor poder total', () => {
+    const { entries, bestIndex, usePvp } = trio();
+    const ranking = buildRanking(entries, bestIndex, usePvp);
+    expect(ranking.map((item) => item.entry.pokemon.name)).toEqual(['B', 'A', 'C']);
+    expect(ranking.map((item) => item.position)).toEqual([1, 2, 3]);
+    expect(ranking[0].isBest).toBe(true);
+  });
+
+  it('mostra quanto cada um fica abaixo do 1º e em que nível o alcançaria', () => {
+    const { entries, bestIndex, usePvp } = trio();
+    const [first, second] = buildRanking(entries, bestIndex, usePvp);
+    expect(first.percentOfBest).toBe(100);
+    expect(first.behindPercent).toBeNull();
+    expect(first.levelToMatch).toBeNull();
+    expect(second.percentOfBest).toBeCloseTo((7000 / 8500) * 100);
+    expect(second.behindPercent).toBeCloseTo((1 - 7000 / 8500) * 100);
+    expect(second.levelToMatch).toBeCloseTo((8500 * 100) / 7000);
+  });
+
+  it('dá a mesma posição a quem empata', () => {
+    const { entries, bestIndex, usePvp } = compare([card(), card()], 'pve', 0, false);
+    const ranking = buildRanking(entries, bestIndex, usePvp);
+    expect(ranking.map((item) => item.position)).toEqual([1, 1]);
+    expect(ranking[1].behindPercent).toBeNull();
+    expect(ranking[1].levelToMatch).toBeNull();
   });
 
   it('mostra o nível que conta no PvP', () => {
     const { entries, bestIndex, usePvp } = compare([card({ level: '1.000' })], 'pvp', 0, false);
-    expect(buildRows(entries, bestIndex, usePvp)[0].countsAs).toBeCloseTo(pvpLevel(1000));
+    expect(buildRanking(entries, bestIndex, usePvp)[0].countsAs).toBeCloseTo(pvpLevel(1000));
   });
 
-  it('topByStat pega o máximo de cada stat', () => {
-    const { entries } = compare([card(), card({ stats: { ATK: 5000 } })], 'pve', 0, false);
-    expect(topByStat(entries).ATK).toBe(5000);
+  it('não mostra o nível que conta fora do PvP', () => {
+    const { entries, bestIndex, usePvp } = compare([card({ level: '1.000' })], 'pve', 0, false);
+    expect(buildRanking(entries, bestIndex, usePvp)[0].countsAs).toBeNull();
+  });
+});
+
+describe('buildRows', () => {
+  it('marca o maior de cada stat e quanto os outros ficam abaixo', () => {
+    const { entries, bestIndex } = trio();
+    const [rowB, rowA, rowC] = buildRows(entries, bestIndex);
+    expect(rowB.entry.pokemon.name).toBe('B');
+    expect(rowB.cells.HP).toEqual({ value: 3000, isTop: true, behindPercent: null });
+    expect(rowA.cells.HP.isTop).toBe(false);
+    expect(rowA.cells.HP.behindPercent).toBeCloseTo((1 - 1000 / 3000) * 100);
+    expect(rowC.cells.ATK.isTop).toBe(true);
+    expect(rowB.total.isTop).toBe(true);
+    expect(rowC.total.behindPercent).toBeCloseTo((1 - 6700 / 8500) * 100);
   });
 });

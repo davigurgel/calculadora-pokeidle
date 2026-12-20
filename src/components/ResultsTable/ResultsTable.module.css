@@ -1,10 +1,21 @@
+.heading {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.caption {
+  margin: 2px 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .scroll {
   overflow-x: auto;
 }
 
 .table {
   width: 100%;
-  min-width: 760px;
+  min-width: 720px;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
@@ -13,6 +24,7 @@
 .table td {
   padding: 8px 10px;
   text-align: right;
+  vertical-align: top;
   white-space: nowrap;
   border-bottom: 1px solid var(--line);
 }
@@ -49,10 +61,9 @@
   color: var(--accent);
 }
 
-.gain {
-  color: var(--gain);
-}
-
-.loss {
+.behind {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--loss);
 }

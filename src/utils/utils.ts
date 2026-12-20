@@ -1,5 +1,5 @@
 import type {
-  Card, CardStatus, CombatStat, Comparison, Entry, Mode, Pokemon, Row, Stat, StatDiff, Verdict,
+  Card, CardStatus, CombatStat, Comparison, Entry, Mode, Pokemon, RankingItem, Row, Stat, StatCell, Verdict,
 } from './types';
 
 // ---------- Constantes ----------
@@ -31,7 +31,8 @@ export const formatNumber = (value: number): string => Math.round(value).toLocal
 
 export const formatPercent = (value: number, digits = 0): string => value.toFixed(digits).replace('.', ',');
 
-export const formatSigned = (value: number): string => `${value >= 0 ? '+' : ''}${formatNumber(value)}`;
+// Diferenças pequenas ganham uma casa decimal para não aparecerem como "0%".
+export const formatDifference = (value: number): string => formatPercent(value, value < 10 ? 1 : 0);
 
 const parseNumber = (text: string): number => parseInt(text.replace(/[^\d]/g, ''), 10);
 
@@ -117,43 +118,67 @@ export const compare = (cards: Card[], mode: Mode, targetLevel: number, compress
   return { entries, bestIndex, usePvp };
 };
 
-export const buildVerdict = (entries: Entry[], bestIndex: number): Verdict | null => {
-  if (entries.length < 2) return null;
-  const best = entries[bestIndex];
-  const second = entries
-    .filter((_, index) => index !== bestIndex)
-    .sort((first, other) => other.sum - first.sum)[0];
-  const gap = (best.sum / second.sum - 1) * 100;
-  const diffs: StatDiff[] = COMBAT_STATS.map((stat) => ({ stat, diff: best.scaled[stat] - second.scaled[stat] }));
-  return {
-    best,
-    second,
-    gap,
-    tie: gap < TIE_GAP,
-    win: diffs.filter((item) => item.diff > 0).sort((first, other) => other.diff - first.diff),
-    lose: diffs.filter((item) => item.diff < 0).sort((first, other) => first.diff - other.diff),
-  };
-};
+// Ordem do ranking: maior poder total primeiro; em empate, mantém a ordem das fichas.
+const rankOrder = (entries: Entry[]): { entry: Entry; index: number }[] =>
+  entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((first, other) => other.entry.sum - first.entry.sum);
+
+const positionOf = (entries: Entry[], entry: Entry): number =>
+  entries.filter((other) => other.sum > entry.sum).length + 1;
+
+const behind = (value: number, reference: number): number | null =>
+  value >= reference ? null : (1 - value / reference) * 100;
 
 export const topByStat = (entries: Entry[]): Record<CombatStat, number> =>
   statRecord((stat) => Math.max(...entries.map((entry) => entry.scaled[stat])));
 
-export const buildRows = (entries: Entry[], bestIndex: number, usePvp: boolean): Row[] => {
-  const bestSum = entries[bestIndex].sum;
-  const sortedSums = entries.map((entry) => entry.sum).sort((first, other) => other - first);
+export const statsLed = (entry: Entry, entries: Entry[]): CombatStat[] => {
+  if (entries.length < 2) return [];
   const top = topByStat(entries);
-  return entries.map((entry, index) => {
+  return COMBAT_STATS.filter((stat) => entry.scaled[stat] >= top[stat]);
+};
+
+export const buildVerdict = (entries: Entry[], bestIndex: number): Verdict | null => {
+  if (entries.length < 2) return null;
+  const best = entries[bestIndex];
+  const second = rankOrder(entries).filter((item) => item.index !== bestIndex)[0].entry;
+  const gap = (best.sum / second.sum - 1) * 100;
+  return { best, second, gap, tie: gap < TIE_GAP };
+};
+
+export const buildRanking = (entries: Entry[], bestIndex: number, usePvp: boolean): RankingItem[] => {
+  const bestSum = entries[bestIndex].sum;
+  return rankOrder(entries).map(({ entry, index }) => {
     const isBest = index === bestIndex;
     const requiredLevel = (bestSum * 100) / entry.sumAt100;
     const compressed = usePvp && Math.round(entry.effectiveLevel) !== Math.round(entry.shownLevel);
     return {
       entry,
+      position: positionOf(entries, entry),
       isBest,
-      position: sortedSums.indexOf(entry.sum) + 1,
+      percentOfBest: (entry.sum / bestSum) * 100,
+      behindPercent: isBest ? null : behind(entry.sum, bestSum),
+      levelToMatch: isBest || entry.sum >= bestSum ? null : usePvp ? realLevelFromPvp(requiredLevel) : requiredLevel,
       countsAs: compressed ? entry.effectiveLevel : null,
-      isTop: statRecord((stat) => entry.scaled[stat] >= top[stat]),
-      diffPercent: isBest ? null : (entry.sum / bestSum - 1) * 100,
-      levelToMatch: isBest ? null : usePvp ? realLevelFromPvp(requiredLevel) : requiredLevel,
+      leads: statsLed(entry, entries),
     };
   });
+};
+
+export const buildRows = (entries: Entry[], bestIndex: number): Row[] => {
+  const top = topByStat(entries);
+  const bestSum = entries[bestIndex].sum;
+  const cell = (value: number, reference: number): StatCell => ({
+    value,
+    isTop: value >= reference,
+    behindPercent: behind(value, reference),
+  });
+  return rankOrder(entries).map(({ entry, index }) => ({
+    entry,
+    position: positionOf(entries, entry),
+    isBest: index === bestIndex,
+    cells: statRecord((stat) => cell(entry.scaled[stat], top[stat])),
+    total: cell(entry.sum, bestSum),
+  }));
 };
