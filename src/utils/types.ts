@@ -213,6 +213,7 @@ export type RemovedEntry = {
 
 export type ToastData = {
   id: number;
+  title: string;
   message: string;
 };
 

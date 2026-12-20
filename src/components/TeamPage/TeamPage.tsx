@@ -40,7 +40,7 @@ const TeamPage = () => {
     const candidate = plan.candidates.find((item) => item.entry.id === id);
     const label = candidate ? candidateLabel(candidate) : 'A ficha';
     setRemoved({ entry: state.roster[index], index, label });
-    setToast({ id: Date.now(), message: `${label} saiu da lista.` });
+    setToast({ id: Date.now(), title: label, message: 'saiu da lista.' });
     setState((current) => ({ ...current, roster: removeRosterEntry(current.roster, id) }));
   };
   const closeToast = () => {
