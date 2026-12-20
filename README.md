@@ -1,5 +1,7 @@
 # Calculadora PokeIdle
 
+**Português** · [English](README.en.md) · [Español](README.es.md)
+
 Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em três abas.
 
 ## Idiomas
@@ -93,3 +95,5 @@ As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do 
 ### Textos e traduções
 
 Todo texto da tela fica em `src/i18n/locales`. Para mudar ou adicionar um texto, edite os três arquivos com a mesma chave: o `npm run typecheck` acusa chave que não existe, e o `npm test` acusa chave, variável ou forma de plural que falte em algum idioma.
+
+Este README também existe em [inglês](README.en.md) e [espanhol](README.es.md): ao mudar um, atualize os outros dois.

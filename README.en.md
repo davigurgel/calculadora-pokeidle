@@ -1,0 +1,99 @@
+# PokeIdle Calculator
+
+[Português](README.md) · **English** · [Español](README.es.md)
+
+Tools for players of [PokeIdle](https://pokeidle.io/?ref=82DYDX7), the idle pokemon MMO played at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), in three tabs.
+
+## Languages
+
+The site is available in **Portuguese**, **English** and **Spanish**. The flag selector in the corner of the header switches the language right away, and the choice is saved in the browser. On the first visit, the site uses the browser's language (or Portuguese, if it isn't one of the three). Numbers follow each language's format (1.273 / 1,273).
+
+The sheet can be pasted in any of the three languages: the site reads the sheet copied with the game in Portuguese, English or Spanish.
+
+## Compare pokemon
+
+Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the game) and see which one is best, and at what.
+
+- **Where it will fight:** each place in the game has its own level scale. They all count the full level up to 150; above that:
+
+  | Arena | Above 150 | Example |
+  | --- | --- | --- |
+  | Hunt | full | — |
+  | Ranked PvP, Gym and World Championship | compressed, exponent 0.45 | Lv 1,000 fights as 352 |
+  | Guild War | compresses more, exponent 0.2 | Lv 1,000 fights as 219 |
+  | Showdown | capped at 150 | Lv 1,000 fights as 150 |
+
+- **Level used:** each sheet's own level, or the same level for everyone.
+- **Result:**
+  - the winner and how far ahead of the runner-up it is;
+  - a ranking with a total power bar, tags for the stats where each one is best, and the level at which each one would tie with #1;
+  - a side-by-side stats table, where ★ marks the highest value in each column.
+
+Total power is the sum of HP, ATK, DEF, SP.ATK and SP.DEF. SPD is left out because it doesn't enter combat. The comparison doesn't take types, moves, range or passives into account.
+
+## XP calculator
+
+See how much XP is left until a level and how long it takes at your current pace.
+
+- **Inputs:**
+  - who is leveling up (trainer or pokemon);
+  - current level and the XP already earned in it;
+  - target level;
+  - XP per hour (from the game's **Session** panel);
+  - the bonuses that are already on.
+- **Result:** the time until the target level, the XP left, how much is left for the next level, and the **"What if I turn on one more bonus?"** table.
+- **Bonuses:** they multiply, as in the game. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon.
+- **Late Joiner Boost:** calculated in stretches, ×500 up to level 3,000 and ×10 up to the target level.
+
+The time assumes your XP per hour stays the same until the end. Since it goes up when you move to higher hunts, the real time tends to be shorter.
+
+## Build a team
+
+Add your pokemon with the **Add pokemon** button, which opens a window to paste the sheet. The list is saved in this browser.
+
+- **List:** each pokemon shows its pixel art sprite and its range next to the name (e.g. "Gengar - 4🏹").
+- **Remove and undo:** the trash can asks for confirmation, and then a notice lets you undo it for a few seconds.
+- **Edit without pasting again:** for each pokemon you can change the level, role, label, Z-Move and AoE TM.
+- **Composition:** you choose how many Tank, Bruiser and Carry slots the team has; whatever is left up to 5 are free slots. There is a default (1 Tank, 2 Bruisers, 2 Carries) and the **Just the 5 strongest** shortcut. If a role has no pokemon left, the slot goes to the strongest one remaining, with an ⓘ icon that explains why.
+- **Suggested role:** Carry for ranged attackers (range from the PvP board, by base stats). In melee, Tank for whoever defends more than they hit and Bruiser for whoever hits harder.
+- **Power:** the sheet's ⚔, converted by the level scale of the chosen arena. Z-Move and AoE break ties.
+- **For those outside the team:** the site tells you the level each one needs to get in and who leaves to make room.
+- **Showdown:** whoever the tournament rules ban (shiny, P5, Outland variant, Z-Move or AoE TM) is left out, with the reason.
+- **Hunt:** only the active pokemon fights, so the site points out a single best hunter, with no composition. Whoever has the AoE TM clears the pack in one go, so their ⚔ counts multiplied by the number of wild pokemon per pack (an editable field, default 5, because the wiki doesn't give the size). The others see the level they need to become the best for the hunt.
+
+The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and show a "?".
+
+## Development
+
+    npm install
+    npm run dev        # local server
+    npm test           # tests (Vitest)
+    npm run typecheck  # type checking (TypeScript)
+    npm run build      # production build in dist/
+
+### Structure
+
+    src/
+    ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time)
+    ├── global.css       # colors, dark mode and base field styles
+    ├── components/      # one component per folder, each with its own .module.css
+    ├── i18n/
+    │   ├── i18n.ts      # i18next setup: languages, detection and number format
+    │   ├── locales/     # each language's texts: pt_BR.json, en_US.json and es_ES.json
+    │   └── *.test.ts(x) # the three languages have the same keys, and no screen is left untranslated
+    └── utils/
+        ├── types.ts     # shared types
+        ├── utils.ts     # sheet parsing, level scales and comparison
+        ├── xp.ts        # XP curve, bonuses and time
+        ├── team.ts      # roles, range, power and team building
+        ├── storage.ts   # pokemon list saved in the browser
+        ├── language.ts  # the site's languages and picking the browser's language
+        └── *.test.ts    # tests
+
+The game rules (formulas, level scales and XP curve) follow the PokeIdle wiki at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). The tests check that wiki's numbers. The game's names in each language (Late Joiner Boost, Boost de los Rezagados…) also come from that language's wiki.
+
+### Texts and translations
+
+Every text on screen lives in `src/i18n/locales`. To change or add a text, edit all three files with the same key: `npm run typecheck` flags a key that doesn't exist, and `npm test` flags a key, variable or plural form missing in any language.
+
+This README also exists in [Portuguese](README.md) and [Spanish](README.es.md): when you change one, update the other two.
