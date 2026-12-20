@@ -16,12 +16,10 @@ export type ShareTools = {
 
 type PageAddress = {
   origin: string;
-  pathname: string;
-  hash: string;
 };
 
-// O link leva à aba aberta agora (#time, #xp…), sem parâmetros de busca.
-export const shareLink = (address: PageAddress): string => `${address.origin}${address.pathname}${address.hash}`;
+// O link é sempre o da home do site, qualquer que seja a aba ou o caminho aberto.
+export const shareLink = (address: PageAddress): string => `${address.origin}/`;
 
 const isCancel = (error: unknown): boolean => error instanceof Error && error.name === 'AbortError';
 

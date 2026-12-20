@@ -9,6 +9,7 @@ const FEEDBACK_MS = 2500;
 
 // No celular abre a janela de compartilhar do sistema; no computador, copia o link,
 // porque lá a janela do sistema costuma ser mais trabalhosa do que colar o link.
+// O link é o da home, não o da aba aberta.
 const browserTools = (): ShareTools => {
   const touch = window.matchMedia('(pointer: coarse)').matches;
   return {

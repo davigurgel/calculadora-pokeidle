@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { shareLink, shareSite } from './share';
 
-const content = { title: 'Calculadora', text: 'Venha ver', url: 'https://site.app/#time' };
+const content = { title: 'Calculadora', text: 'Venha ver', url: 'https://site.app/' };
 
 const abortError = () => Object.assign(new Error('fechou'), { name: 'AbortError' });
 
 describe('compartilhar', () => {
-  it('o link leva à aba aberta, sem parâmetros de busca', () => {
-    expect(shareLink({ origin: 'https://site.app', pathname: '/', hash: '#time' })).toBe('https://site.app/#time');
-    expect(shareLink({ origin: 'https://site.app', pathname: '/', hash: '' })).toBe('https://site.app/');
+  it('o link é sempre o da home do site', () => {
+    expect(shareLink({ origin: 'https://site.app' })).toBe('https://site.app/');
   });
 
   it('usa a janela do sistema quando ela existe', async () => {

@@ -16,7 +16,7 @@ The **Dark mode** switch in the header toggles between the light and the dark th
 
 ## Share
 
-The **Share** button in the header sends the link to the open tab. On mobile it opens the system share sheet; on desktop, it copies the link. Pasted into WhatsApp, Discord or a social network, the link turns into a preview with an image, title and description.
+The **Share** button in the header sends the link to the site's home page. On mobile it opens the system share sheet; on desktop, it copies the link. Pasted into WhatsApp, Discord or a social network, the link turns into a preview with an image, title and description.
 
 ## Compare pokemon
 

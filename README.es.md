@@ -16,7 +16,7 @@ El interruptor **Modo oscuro**, en la cabecera, alterna entre el tema claro y el
 
 ## Compartir
 
-El botón **Compartir**, en la cabecera, envía el enlace de la pestaña abierta. En el celular abre la ventana de compartir del sistema; en la computadora, copia el enlace. Pegado en WhatsApp, Discord o una red social, el enlace se convierte en una vista previa con imagen, título y descripción.
+El botón **Compartir**, en la cabecera, envía el enlace de la página de inicio del sitio. En el celular abre la ventana de compartir del sistema; en la computadora, copia el enlace. Pegado en WhatsApp, Discord o una red social, el enlace se convierte en una vista previa con imagen, título y descripción.
 
 ## Comparar pokemon
 

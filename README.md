@@ -16,7 +16,7 @@ O switch **Modo escuro**, no cabeçalho, alterna entre o tema claro e o escuro, 
 
 ## Compartilhar
 
-O botão **Compartilhar**, no cabeçalho, manda o link da aba aberta. No celular ele abre a janela de compartilhar do sistema; no computador, copia o link. Colado no WhatsApp, no Discord ou numa rede social, o link vira uma prévia com imagem, título e descrição.
+O botão **Compartilhar**, no cabeçalho, manda o link da home do site. No celular ele abre a janela de compartilhar do sistema; no computador, copia o link. Colado no WhatsApp, no Discord ou numa rede social, o link vira uma prévia com imagem, título e descrição.
 
 ## Comparar pokemon
 
