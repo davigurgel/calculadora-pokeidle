@@ -208,6 +208,25 @@
       "outOfRole": "Fuera de su función: no quedó ningún {{slot}} en la lista, así que el puesto de {{slot}} fue para el más fuerte que quedaba, un {{own}}.",
       "huntScore": "⚔ {{power, integer}} × {{band}} del grupo (AoE) = {{score, integer}}"
     },
+    "positioning": {
+      "heading": "Posicionamiento",
+      "caption": "Una casilla para cada uno en el tablero del PvP. Todo pokemon ataca al enemigo más cercano, así que el que está más adelante recibe primero: delante va el que más aguanta.",
+      "enemySide": "Lado del rival",
+      "entrance": "Entrada",
+      "boardLabel": "Tablero con el posicionamiento sugerido",
+      "cell": "{{name}}, fila {{row}}",
+      "reasons": {
+        "anchor": "Fila {{row}}, en el centro: es el que más aguanta, así que es el primer objetivo y frena a los enemigos.",
+        "front": "Fila {{row}}, al lado de {{guard}}: aguanta casi tanto como él y comparte la primera línea.",
+        "flank": "Fila {{row}}, en diagonal detrás de {{guard}}: aguanta menos, así que no es el primer objetivo. El enemigo llega primero a {{guard}}, y él golpea por el costado.",
+        "ranged": "Fila {{row}}, detrás de {{guard}}: con alcance de {{range}}, llega al enemigo sin ponerse delante.",
+        "rangedAlone": "Fila {{row}}: con alcance de {{range}}, llega al enemigo de lejos."
+      },
+      "warnings": {
+        "noFrontline": "Ningún pokemon cuerpo a cuerpo en el equipo: el tirador más adelantado será el primer objetivo."
+      },
+      "note": "La sugerencia no conoce el equipo del rival, las ventajas de tipo ni las pasivas. Para usarla, móntala igual en el juego, en Tu equipo de PvP."
+    },
     "list": {
       "heading": "Tu lista ({{count}})",
       "caption": "Cambia el nivel, la función, el Z-Move o el AoE cuando quieras: el equipo y las sugerencias se rehacen al instante.",

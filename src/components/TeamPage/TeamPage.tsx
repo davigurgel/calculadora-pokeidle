@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   buildTeamSheets, mergeRoster, parseTeamSheets, replaceTeam, sheetFileName,
 } from '../../utils/spreadsheet';
+import { isBoardArena } from '../../utils/positioning';
 import { browserStorage, loadTeam, saveTeam } from '../../utils/storage';
 import {
   buildTeamPlan, candidateLabel, createRosterEntry, removeRosterEntry, restoreRosterEntry, updateRosterEntry,
@@ -15,6 +16,7 @@ import BandSizeField from '../BandSizeField/BandSizeField';
 import CompositionEditor from '../CompositionEditor/CompositionEditor';
 import ImportDialog from '../ImportDialog/ImportDialog';
 import Modal from '../Modal/Modal';
+import PositionBoard from '../PositionBoard/PositionBoard';
 import PlusIcon from '../PlusIcon/PlusIcon';
 import RosterForm from '../RosterForm/RosterForm';
 import RosterList from '../RosterList/RosterList';
@@ -45,6 +47,8 @@ const TeamPage = () => {
     () => buildTeamPlan(state.roster, state.roleCounts, state.arena, state.bandSize),
     [state.roster, state.roleCounts, state.arena, state.bandSize],
   );
+
+  const teamCandidates = useMemo(() => plan.team.map((member) => member.candidate), [plan.team]);
 
   const addEntry = (text: string, tag: string): string | null => {
     const result = createRosterEntry(text, tag, state.roster);
@@ -166,6 +170,9 @@ const TeamPage = () => {
           : <CompositionEditor counts={state.roleCounts} onChange={setRoleCounts} />}
       </div>
       <TeamResult plan={plan} arena={state.arena} bandSize={state.bandSize} />
+      {isBoardArena(state.arena) && teamCandidates.length > 0 && (
+        <PositionBoard team={teamCandidates} arena={state.arena} />
+      )}
       <RosterList
         roster={state.roster} plan={plan} arena={state.arena} bandSize={state.bandSize}
         onUpdate={updateEntry} onRemove={removeEntry}

@@ -65,6 +65,7 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 - **For those outside the team:** the site tells you the level each one needs to get in and who leaves to make room.
 - **Showdown:** whoever the tournament rules ban (shiny, P5, Outland variant, Z-Move or AoE TM) is left out, with the reason.
 - **Hunt:** only the active pokemon fights, so the site points out a single best hunter, with no composition. Whoever has the AoE TM clears the pack in one go, so their ⚔ counts multiplied by the number of wild pokemon per pack (an editable field, default 5, because the wiki doesn't give the size). The others see the level they need to become the best for the hunt.
+- **Positioning:** in PvP, Gym, World Championship and Showdown, the site draws your half of the board (the 30 squares: 6, 8, 8, 4 and 4) with a square for each team member, and explains why. Every pokemon attacks the nearest enemy, so whoever stands furthest forward gets hit first: the sturdiest one (HP × defense, at the level it fights at) goes in front, in the center. A melee pokemon that takes much less stands diagonally behind it, out of the first target but one square from the fight, and each ranged one goes on the row from which its range reaches the enemy's front. It doesn't account for the opponent's team, types or passives.
 
 The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and show a "?".
 
@@ -99,6 +100,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── team.ts      # roles, range, power and team building
         ├── storage.ts   # pokemon list saved in the browser
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
+        ├── positioning.ts # PvP board and where each team member goes
         ├── language.ts  # the site's languages and picking the browser's language
         ├── theme.ts     # site themes, saved choice and the system theme
         └── *.test.ts    # tests

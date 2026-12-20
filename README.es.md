@@ -65,6 +65,7 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 - **Para quien está fuera del equipo:** el sitio dice el nivel que necesita para entrar y quién sale en su lugar.
 - **Showdown:** quien las reglas del torneo prohíben (shiny, P5, variante de Outland, Z-Move o TM AoE) queda fuera, con el motivo.
 - **Hunt:** solo lucha el pokemon activo, así que el sitio señala a un único mejor cazador, sin composición. Quien tiene TM AoE limpia el grupo de una vez, por eso su ⚔ cuenta multiplicado por el número de salvajes por grupo (campo editable, 5 por defecto, porque la wiki no dice el tamaño). Los demás ven el nivel que necesitan para ser el mejor de la hunt.
+- **Posicionamiento:** en el PvP, el Gimnasio, el Mundial y el Showdown, el sitio dibuja tu mitad del tablero (las 30 casillas: 6, 8, 8, 4 y 4) con una casilla para cada uno del equipo, y explica el motivo. Todo pokemon ataca al enemigo más cercano, así que el que está más adelante recibe primero: delante, en el centro, va el que más aguanta (HP × defensa, en el nivel con que lucha). El cuerpo a cuerpo que aguanta mucho menos queda en diagonal detrás de él, fuera del primer objetivo pero a una casilla de la pelea, y cada tirador va en la fila desde la que su alcance llega al frente del enemigo. No tiene en cuenta el equipo del rival, los tipos ni las pasivas.
 
 Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
 
@@ -99,6 +100,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── team.ts      # funciones, alcance, poder y armado del equipo
         ├── storage.ts   # lista de pokemon guardada en el navegador
         ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
+        ├── positioning.ts # tablero del PvP y dónde va cada uno del equipo
         ├── language.ts  # idiomas del sitio y elección del idioma del navegador
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
         └── *.test.ts    # pruebas

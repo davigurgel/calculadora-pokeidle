@@ -65,6 +65,7 @@ Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela 
 - **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
 - **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
 - **Hunt:** só o pokemon ativo luta, então o site aponta um único melhor caçador, sem composição. Quem tem TM AoE limpa o bando de uma vez, por isso o ⚔ dele conta multiplicado pelo número de selvagens por bando (campo editável, padrão 5, porque a wiki não diz o tamanho). Os outros veem o nível que precisam para virar o melhor da hunt.
+- **Posicionamento:** no PvP, no Ginásio, no Mundial e no Showdown, o site desenha a sua metade do tabuleiro (as 30 casas: 6, 8, 8, 4 e 4) com uma casa para cada um do time, e explica o motivo. Todo pokemon ataca o inimigo mais perto, então quem fica mais à frente apanha primeiro: na frente, no centro, vai quem mais aguenta (HP × defesa, no nível com que luta). O corpo a corpo que aguenta bem menos fica na diagonal atrás dele, fora do primeiro alvo mas a uma casa da briga, e cada atirador vai na fileira de onde o alcance chega à frente do inimigo. Não leva em conta o time do adversário, os tipos nem as passivas.
 
 As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um "?".
 
@@ -99,6 +100,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── team.ts      # funções, alcance, poder e montagem do time
         ├── storage.ts   # lista de pokemon salva no navegador
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
+        ├── positioning.ts # tabuleiro do PvP e onde cada um do time fica
         ├── language.ts  # idiomas do site e escolha do idioma do navegador
         ├── theme.ts     # temas do site, escolha salva e o tema do sistema
         └── *.test.ts    # testes
