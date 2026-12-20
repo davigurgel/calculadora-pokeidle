@@ -1,0 +1,58 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Colunas de posição e nome alinhadas à esquerda */
+.table th:first-child,
+.table td:first-child,
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  text-align: left;
+}
+
+.best {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.best td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.table td.sum {
+  font-weight: 700;
+}
+
+.table td.top {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.loss {
+  color: var(--loss);
+}

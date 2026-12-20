@@ -1,0 +1,10 @@
+.notes {
+  max-width: 80ch;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.notes p {
+  margin: 0 0 8px;
+}

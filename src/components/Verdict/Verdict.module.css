@@ -1,0 +1,23 @@
+.verdict {
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+}
+
+.verdict p {
+  margin: 4px 0;
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.loss {
+  color: var(--loss);
+}
+
+.muted {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
