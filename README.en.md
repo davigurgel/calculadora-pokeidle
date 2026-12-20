@@ -10,6 +10,10 @@ The site is available in **Portuguese**, **English** and **Spanish**. The flag s
 
 The sheet can be pasted in any of the three languages: the site reads the sheet copied with the game in Portuguese, English or Spanish.
 
+## Theme
+
+The **Dark mode** switch in the header toggles between the light and the dark theme, and the choice is saved in the browser. Until you choose, the site follows the system theme, even if it changes while the page is open.
+
 ## Compare pokemon
 
 Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the game) and see which one is best, and at what.
@@ -76,7 +80,13 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
     src/
     ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time)
-    ├── global.css       # colors, dark mode and base field styles
+    ├── styles/
+    │   ├── index.css    # puts the global styles together, in order
+    │   ├── tokens.css   # what doesn't change with the theme (font, corners, timings) and the list of color variables
+    │   ├── themes/      # one file per theme: light.css and dark.css
+    │   └── base.css     # page and field base styles, using only the variables
+    ├── hooks/
+    │   └── useTheme.ts  # active theme: saved choice or the system's
     ├── components/      # one component per folder, each with its own .module.css
     ├── i18n/
     │   ├── i18n.ts      # i18next setup: languages, detection and number format
@@ -90,9 +100,20 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── storage.ts   # pokemon list saved in the browser
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── language.ts  # the site's languages and picking the browser's language
+        ├── theme.ts     # site themes, saved choice and the system theme
         └── *.test.ts    # tests
 
 The game rules (formulas, level scales and XP curve) follow the PokeIdle wiki at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). The tests check that wiki's numbers. The game's names in each language (Late Joiner Boost, Boost de los Rezagados…) also come from that language's wiki.
+
+### Themes
+
+Components don't use fixed colors: only the variables in `src/styles/tokens.css` (`--background`, `--panel`, `--ink`, `--accent`…). Each theme defines all of them with the `:root[data-theme="<id>"]` selector, and the site puts `data-theme` on `<html>`. To create a theme:
+
+1. Copy `src/styles/themes/dark.css` (or `light.css`) to `src/styles/themes/<id>.css`, then change the selector and the colors.
+2. Import the file in `src/styles/index.css`.
+3. Add `{ id: '<id>', scheme: 'light' | 'dark' }` to `THEMES` in `src/utils/theme.ts`, and the id to the `themes` list in the `index.html` script (`npm test` checks that both match).
+
+The switch toggles between the default light and dark themes in `SCHEME_THEMES`. With more than one theme of the same scheme, replace the switch with a selector.
 
 ### Texts and translations
 

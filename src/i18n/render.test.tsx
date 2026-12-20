@@ -18,7 +18,7 @@ import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
-const RAW_KEY = /\b(app|language|tabs|arenas|common|compare|xp|team)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
+const RAW_KEY = /\b(app|language|theme|tabs|arenas|common|compare|xp|team)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
 
 const textOf = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -107,5 +107,12 @@ describe('telas traduzidas', () => {
     await i18n.changeLanguage('es-ES');
     const html = renderToString(<Header />);
     expect(html).toMatch(/arma tu equipo en <a [^>]*href="https:\/\/pokeidle\.io\/\?ref=82DYDX7"[^>]*>PokeIdle \(pokeidle\.io\)<\/a>\./);
+  });
+
+  it('o switch de tema tem nome no idioma e começa no claro fora do navegador', async () => {
+    await i18n.changeLanguage('en-US');
+    const html = renderToString(<Header />);
+    expect(html).toMatch(/role="switch" aria-checked="false"[^>]*title="Switch to the dark theme"/);
+    expect(textOf(html)).toContain('Dark mode');
   });
 });

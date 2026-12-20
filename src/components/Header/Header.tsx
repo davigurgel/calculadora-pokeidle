@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSelect from '../LanguageSelect/LanguageSelect';
+import ThemeSwitch from '../ThemeSwitch/ThemeSwitch';
 import styles from './Header.module.css';
 
 const GAME_URL = 'https://pokeidle.io/?ref=82DYDX7';
@@ -17,7 +18,10 @@ const Header = () => {
           />
         </p>
       </div>
-      <LanguageSelect />
+      <div className={styles.controls}>
+        <ThemeSwitch />
+        <LanguageSelect />
+      </div>
     </header>
   );
 };

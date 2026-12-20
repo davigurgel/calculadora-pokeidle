@@ -10,6 +10,10 @@ O site está em **português**, **inglês** e **espanhol**. O seletor com a band
 
 A ficha pode ser colada em qualquer um dos três idiomas: o site lê a ficha copiada com o jogo em português, inglês ou espanhol.
 
+## Tema
+
+O switch **Modo escuro**, no cabeçalho, alterna entre o tema claro e o escuro, e a escolha fica salva no navegador. Enquanto você não escolhe, o site segue o tema do sistema, inclusive se ele mudar com a página aberta.
+
 ## Comparar pokemon
 
 Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e veja qual é o melhor e em quê.
@@ -76,7 +80,13 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
     src/
     ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp, #time)
-    ├── global.css       # cores, modo escuro e base dos campos
+    ├── styles/
+    │   ├── index.css    # junta os estilos globais, na ordem
+    │   ├── tokens.css   # o que não muda com o tema (fonte, cantos, tempos) e a lista das variáveis de cor
+    │   ├── themes/      # um arquivo por tema: light.css e dark.css
+    │   └── base.css     # base da página e dos campos, só com as variáveis
+    ├── hooks/
+    │   └── useTheme.ts  # tema ativo: escolha salva ou o do sistema
     ├── components/      # um componente por pasta, cada um com o seu .module.css
     ├── i18n/
     │   ├── i18n.ts      # configuração do i18next: idiomas, detecção e formato dos números
@@ -90,9 +100,20 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── storage.ts   # lista de pokemon salva no navegador
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
         ├── language.ts  # idiomas do site e escolha do idioma do navegador
+        ├── theme.ts     # temas do site, escolha salva e o tema do sistema
         └── *.test.ts    # testes
 
 As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki. Os nomes do jogo em cada idioma (Late Joiner Boost, Boost de los Rezagados…) também vêm da wiki daquele idioma.
+
+### Temas
+
+Os componentes não usam cor fixa: só as variáveis de `src/styles/tokens.css` (`--background`, `--panel`, `--ink`, `--accent`…). Cada tema define todas elas com o seletor `:root[data-theme="<id>"]`, e o site põe o `data-theme` no `<html>`. Para criar um tema:
+
+1. Copie `src/styles/themes/dark.css` (ou `light.css`) para `src/styles/themes/<id>.css`, troque o seletor e as cores.
+2. Importe o arquivo em `src/styles/index.css`.
+3. Adicione `{ id: '<id>', scheme: 'light' | 'dark' }` em `THEMES`, em `src/utils/theme.ts`, e o id na lista `themes` do script do `index.html` (o `npm test` confere que os dois batem).
+
+O switch alterna entre o claro e o escuro padrão de `SCHEME_THEMES`. Com mais de um tema do mesmo esquema, troque o switch por um seletor.
 
 ### Textos e traduções
 

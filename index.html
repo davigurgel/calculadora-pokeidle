@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculadora PokeIdle</title>
+  <script>
+    // Aplica o tema antes da página aparecer, para o modo escuro não piscar claro ao abrir.
+    // Mesmas regras de src/utils/theme.ts: a escolha salva vale mais que o sistema.
+    (() => {
+      const themes = ['light', 'dark'];
+      let saved = null;
+      try {
+        saved = localStorage.getItem('calculadora-pokeidle:tema');
+      } catch (error) {
+        saved = null;
+      }
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = themes.includes(saved) ? saved : (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>
