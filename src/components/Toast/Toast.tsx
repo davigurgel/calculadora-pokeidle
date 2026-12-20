@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ToastData } from '../../utils/types';
 import { TOAST_DURATION_MS } from '../../utils/utils';
@@ -14,11 +14,15 @@ type ToastProps = {
   onAction: () => void;
   onClose: () => void;
   duration?: number;
+  icon?: ReactNode;
+  tone?: 'danger' | 'accent';
 };
 
 // A região fica sempre na página para o leitor de tela anunciar o aviso quando ele aparece.
 // O tempo pausa com o mouse em cima ou com o foco dentro do aviso, e retoma de onde parou.
-const Toast = ({ toast, actionLabel, onAction, onClose, duration = TOAST_DURATION_MS }: ToastProps) => {
+const Toast = ({
+  toast, actionLabel, onAction, onClose, duration = TOAST_DURATION_MS, icon = <TrashIcon size={16} />, tone = 'danger',
+}: ToastProps) => {
   const [paused, setPaused] = useState(false);
   const { t } = useTranslation();
   const closeRef = useRef(onClose);
@@ -52,7 +56,7 @@ const Toast = ({ toast, actionLabel, onAction, onClose, duration = TOAST_DURATIO
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
         >
-          <span className={styles.icon}><TrashIcon size={16} /></span>
+          <span className={`${styles.icon} ${styles[tone]}`}>{icon}</span>
           <p className={styles.text}>
             <strong className={styles.title}>{toast.title}</strong>
             <span className={styles.message}>{toast.message}</span>

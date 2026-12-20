@@ -241,6 +241,62 @@
       "El alcance sigue la regla del tablero del PvP: holgura = SP.ATK − el mayor entre ATK y HP, con los stats base de la especie. Holgura cero o negativa es cuerpo a cuerpo; de 1 a 24, 2 casillas; de 25 a 49, 3; 50 o más, 4.",
       "La función sugerida es Carry para quien ataca a distancia. En cuerpo a cuerpo, es Tank quien defiende más de lo que pega (media de HP, DEF y SP.DEF por encima de su mayor ataque) y Bruiser quien pega más. Puedes cambiar la función de cualquier pokemon.",
       "En el Showdown no entran shiny, P5, legendarios y míticos, variantes de Outland, ni pokemon con Z-Move o TM AoE. La ficha no dice si el pokemon es legendario, así que ese caso no se filtra."
-    ]
+    ],
+    "sheet": {
+      "export": "Exportar hoja de cálculo",
+      "import": "Importar hoja de cálculo",
+      "exportHint": "Descarga la lista y la configuración en un archivo .xlsx (Excel o Google Sheets).",
+      "importHint": "Carga una hoja de cálculo exportada por este sitio, por ejemplo en otro navegador.",
+      "fileName": "equipo-pokeidle",
+      "pokemonSheet": "Pokemon",
+      "settingsSheet": "Configuración",
+      "columns": {
+        "name": "Nombre",
+        "shiny": "Shiny",
+        "tag": "Identificación",
+        "level": "Nivel",
+        "role": "Función",
+        "zMove": "Z-Move",
+        "aoe": "TM AoE",
+        "power": "Poder (⚔)",
+        "ficha": "Ficha (no editar)"
+      },
+      "automatic": "Automática",
+      "yes": "sí",
+      "no": "no",
+      "settings": {
+        "setting": "Ajuste",
+        "value": "Valor",
+        "arena": "Dónde va a luchar el equipo",
+        "tank": "Puestos de Tank",
+        "bruiser": "Puestos de Bruiser",
+        "carry": "Puestos de Carry",
+        "band": "Salvajes por grupo (hunt)",
+        "format": "Formato"
+      },
+      "dialogTitle": "Importar hoja de cálculo",
+      "dialogMessage_one": "La hoja tiene {{count, integer}} pokemon, y tu lista ya tiene {{current, integer}}. ¿Qué hacemos con la lista actual?",
+      "dialogMessage_many": "La hoja tiene {{count, integer}} pokemon, y tu lista ya tiene {{current, integer}}. ¿Qué hacemos con la lista actual?",
+      "dialogMessage_other": "La hoja tiene {{count, integer}} pokemon, y tu lista ya tiene {{current, integer}}. ¿Qué hacemos con la lista actual?",
+      "replace": "Sustituir la lista",
+      "merge": "Sumar a los que ya tengo",
+      "imported_one": "{{count, integer}} pokemon importado",
+      "imported_many": "{{count, integer}} pokemon importados",
+      "imported_other": "{{count, integer}} pokemon importados",
+      "replaced": "La lista y la configuración ahora son las de la hoja.",
+      "merged": "Entraron al final de tu lista.",
+      "duplicates_one": "{{count, integer}} ficha repetida quedó fuera.",
+      "duplicates_many": "{{count, integer}} fichas repetidas quedaron fuera.",
+      "duplicates_other": "{{count, integer}} fichas repetidas quedaron fuera.",
+      "invalid_one": "{{count, integer}} fila sin ficha válida se ignoró.",
+      "invalid_many": "{{count, integer}} filas sin ficha válida se ignoraron.",
+      "invalid_other": "{{count, integer}} filas sin ficha válida se ignoraron.",
+      "errors": {
+        "unreadable": "No pude abrir ese archivo. Usa la hoja .xlsx exportada por este sitio.",
+        "notOurs": "Esa hoja no parece exportada por este sitio.",
+        "empty": "La hoja no tiene ninguna ficha válida.",
+        "export": "No pude generar la hoja. Inténtalo de nuevo."
+      }
+    }
   }
 }

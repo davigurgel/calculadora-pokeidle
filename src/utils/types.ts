@@ -218,6 +218,39 @@ export type ToastData = {
   message: string;
 };
 
+// O que o "Desfazer" do aviso desfaz: a última remoção ou a última importação.
+export type UndoAction =
+  | { kind: 'remove'; removed: RemovedEntry }
+  | { kind: 'import'; previous: TeamState };
+
+// ---------- Planilha ----------
+
+// O formato de célula que a leitura da planilha devolve (texto, número, booleano, data ou vazio).
+export type SheetCell = string | number | boolean | Date | null;
+
+export type ReadSheet = {
+  sheet: string;
+  data: SheetCell[][];
+};
+
+export type SheetSettings = {
+  arena: Arena;
+  roleCounts: RoleCounts;
+  bandSize: number;
+};
+
+export type SheetErrorReason = 'notOurs' | 'empty';
+
+export type SheetImport =
+  | { ok: true; entries: RosterEntry[]; settings: SheetSettings; duplicates: number; invalid: number }
+  | { ok: false; reason: SheetErrorReason };
+
+export type MergeResult = {
+  roster: RosterEntry[];
+  added: number;
+  duplicates: number;
+};
+
 export type AddErrorReason = 'invalid' | 'duplicate';
 
 export type AddResult =

@@ -1,0 +1,41 @@
+.message {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel,
+.merge,
+.replace {
+  padding: 7px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.merge {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.merge:hover,
+.merge:focus-visible {
+  color: var(--panel);
+  background: var(--accent);
+}
+
+.replace {
+  color: var(--loss);
+  border-color: var(--loss);
+}
+
+.replace:hover,
+.replace:focus-visible {
+  color: var(--panel);
+  background: var(--loss);
+}
