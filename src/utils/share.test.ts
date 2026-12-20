@@ -6,8 +6,10 @@ const content = { title: 'Calculadora', text: 'Venha ver', url: 'https://site.ap
 const abortError = () => Object.assign(new Error('fechou'), { name: 'AbortError' });
 
 describe('compartilhar', () => {
-  it('o link é sempre o da home do site', () => {
-    expect(shareLink({ origin: 'https://site.app' })).toBe('https://site.app/');
+  it('o link é o da home no idioma aberto', () => {
+    expect(shareLink('https://site.app', 'pt-BR')).toBe('https://site.app/');
+    expect(shareLink('https://site.app', 'en-US')).toBe('https://site.app/en/');
+    expect(shareLink('https://site.app', 'es-ES')).toBe('https://site.app/es/');
   });
 
   it('usa a janela do sistema quando ela existe', async () => {

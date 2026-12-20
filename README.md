@@ -16,7 +16,9 @@ O switch **Modo escuro**, no cabeçalho, alterna entre o tema claro e o escuro, 
 
 ## Compartilhar
 
-O botão **Compartilhar**, no cabeçalho, manda o link da home do site. No celular ele abre a janela de compartilhar do sistema; no computador, copia o link. Colado no WhatsApp, no Discord ou numa rede social, o link vira uma prévia com imagem, título e descrição.
+O botão **Compartilhar**, no cabeçalho, manda o link da home no idioma aberto. No celular ele abre a janela de compartilhar do sistema; no computador, copia o link. Colado no WhatsApp, no Discord ou numa rede social, o link vira uma prévia com imagem, título e descrição nesse idioma.
+
+Cada idioma tem o seu endereço: `/` em português, `/en/` em inglês e `/es/` em espanhol. Quem abre um deles vê o site naquele idioma, e trocar o idioma no seletor troca o endereço junto. O build gera uma página por idioma, porque os robôs que montam a prévia não rodam JavaScript.
 
 ## Comparar pokemon
 
@@ -108,9 +110,10 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
         ├── positioning.ts # tabuleiro do PvP e onde cada um do time fica
         ├── board.ts     # montagem livre no tabuleiro: mover, avaliar e salvar
-        ├── language.ts  # idiomas do site e escolha do idioma do navegador
+        ├── language.ts  # idiomas do site, o endereço de cada um e a escolha do idioma do navegador
+        ├── meta.ts      # título, descrição e prévia do link de cada idioma (o vite.config.ts gera en/ e es/)
         ├── theme.ts     # temas do site, escolha salva e o tema do sistema
-        ├── share.ts     # link para compartilhar e o caminho: janela do sistema ou copiar
+        ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar
         └── *.test.ts    # testes
 
 As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki. Os nomes do jogo em cada idioma (Late Joiner Boost, Boost de los Rezagados…) também vêm da wiki daquele idioma.

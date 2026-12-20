@@ -16,7 +16,9 @@ El interruptor **Modo oscuro**, en la cabecera, alterna entre el tema claro y el
 
 ## Compartir
 
-El botón **Compartir**, en la cabecera, envía el enlace de la página de inicio del sitio. En el celular abre la ventana de compartir del sistema; en la computadora, copia el enlace. Pegado en WhatsApp, Discord o una red social, el enlace se convierte en una vista previa con imagen, título y descripción.
+El botón **Compartir**, en la cabecera, envía el enlace de la página de inicio en el idioma abierto. En el celular abre la ventana de compartir del sistema; en la computadora, copia el enlace. Pegado en WhatsApp, Discord o una red social, el enlace se convierte en una vista previa con imagen, título y descripción en ese idioma.
+
+Cada idioma tiene su dirección: `/` en portugués, `/en/` en inglés y `/es/` en español. Quien abre una de ellas ve el sitio en ese idioma, y cambiar el idioma en el selector cambia la dirección también. El build genera una página por idioma, porque los robots que arman la vista previa no ejecutan JavaScript.
 
 ## Comparar pokemon
 
@@ -108,9 +110,10 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
         ├── positioning.ts # tablero del PvP y dónde va cada uno del equipo
         ├── board.ts     # armado libre en el tablero: mover, evaluar y guardar
-        ├── language.ts  # idiomas del sitio y elección del idioma del navegador
+        ├── language.ts  # idiomas del sitio, la dirección de cada uno y elección del idioma del navegador
+        ├── meta.ts      # título, descripción y vista previa del enlace de cada idioma (vite.config.ts genera en/ y es/)
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
-        ├── share.ts     # enlace para compartir y el camino: ventana del sistema o copiar
+        ├── share.ts     # enlace de inicio en el idioma abierto y el camino: ventana del sistema o copiar
         └── *.test.ts    # pruebas
 
 Las reglas del juego (fórmulas, escalas de nivel y curva de XP) siguen la wiki de PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Las pruebas comprueban los números de esa wiki. Los nombres del juego en cada idioma (Late Joiner Boost, Boost de los Rezagados…) también vienen de la wiki de ese idioma.
