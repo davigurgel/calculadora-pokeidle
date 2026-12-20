@@ -1,12 +1,12 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { useLocale } from '../../i18n/useLocale';
 import { ROLE_LABELS, TEAM_SIZE, huntScoreDetail, outOfRoleText, rangeLabel } from '../../utils/team';
 import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
-import { arenaLevel, formatNumber } from '../../utils/utils';
+import { arenaLevel } from '../../utils/utils';
 import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
+import EstimatedPower from '../EstimatedPower/EstimatedPower';
 import styles from './TeamResult.module.css';
 
 type TeamResultProps = {
@@ -32,7 +32,6 @@ const levelText = (level: number, arena: Arena, translate: TFunction): string =>
 
 const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
   const { t } = useTranslation();
-  const locale = useLocale();
   const { candidate } = member;
   const scoreDetail = huntScoreDetail(candidate, arena, bandSize, t);
   return (
@@ -49,7 +48,7 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
         </p>
         {scoreDetail && <p className={styles.score}>{scoreDetail}</p>}
       </div>
-      <span className={styles.power}>⚔ {formatNumber(candidate.power, locale)}</span>
+      <EstimatedPower power={candidate.power} className={styles.power} />
     </li>
   );
 };

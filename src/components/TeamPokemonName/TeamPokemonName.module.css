@@ -2,9 +2,9 @@
   font-weight: 600;
 }
 
-.detail {
-  font-weight: 400;
-  color: var(--muted);
+.grade {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .tag,

@@ -70,9 +70,7 @@
 }
 
 .power {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .score {

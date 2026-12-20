@@ -170,6 +170,10 @@
     "freeSlot": "Free",
     "hunter": "Hunter",
     "melee": "🗡️ melee",
+    "estimatedPower": "⚔ {{power, integer}}",
+    "estimatedLabel": "Estimated value",
+    "estimatedPowerHint": "The site's estimate: the ranking ⚔ at the level it fights at in this arena. It isn't the PvP Power or the PvE Power on the game's card, which use a different formula.",
+    "grade": "Calculator Score",
     "form": {
       "ficha": "Pokemon sheet",
       "tag": "Label (optional)",
@@ -197,7 +201,7 @@
       "huntHeading": "Best for the hunt",
       "heading": "Suggested team {{where}}",
       "huntCaption": "In the hunt only the active pokemon fights. Whoever has AoE clears the pack in one go, so their ⚔ counts for the whole pack.",
-      "caption": "Power (⚔) at the level each one fights at in this arena.",
+      "caption": "The ⚔ is an estimated value: the ranking one at the level each one fights at in this arena. Use it to compare your pokemon with each other; it isn't the PvP Power on the game's card.",
       "fightsAs": "{{level}}, fights as {{fighting, integer}}",
       "missing_one": "{{count}} more pokemon needed to fill the team of {{size}}.",
       "missing_other": "{{count}} more pokemon needed to fill the team of {{size}}.",
@@ -297,7 +301,7 @@
     "notes": [
       "The list is saved in this browser. It doesn't go to your game account or to other devices.",
       "The pokemon images come from the PokeAPI project, by the sheet's Pokédex number. Outland variants have no image there and show a \"?\".",
-      "Power is the sheet's ⚔. Since ⚔ = level × 10 × score, it grows with the level and follows each arena's level scale. A sheet without ⚔ uses the sum of HP, ATK, DEF, SP.ATK and SP.DEF. Z-Move and AoE break ties between equal powers.",
+      "The ⚔ on the cards is an estimated value. It starts from the sheet's ⚔, the one from the \"Strongest Pokemon\" ranking. Since ⚔ = level × 10 × score, the site swaps the real level for the level the pokemon fights at in each arena. It's an estimate for comparing your pokemon with each other: the PvP Power and the PvE Power on the game's card use a different formula, which the wiki doesn't publish and the copied sheet doesn't include. A sheet without ⚔ uses the sum of HP, ATK, DEF, SP.ATK and SP.DEF. Z-Move and AoE break ties between equal powers.",
       "In the hunt only the active pokemon fights, so the site points out a single hunter. The wiki says the AoE TM hits everything in an 11×11 area and that an area attack clears a pack, so whoever has AoE scores their ⚔ times the number of wild pokemon per pack. The wiki doesn't give the pack size: the default is 5 and you can adjust it in the field. The composition doesn't apply in the hunt.",
       "Range follows the PvP board rule: slack = SP.ATK − the higher of ATK and HP, from the species' base stats. Zero or negative slack is melee; 1 to 24, 2 squares; 25 to 49, 3; 50 or more, 4.",
       "The suggested role is Carry for ranged attackers. In melee, Tank is whoever defends more than they hit (average of HP, DEF and SP.DEF above their highest attack) and Bruiser is whoever hits harder. You can change any pokemon's role.",
@@ -319,7 +323,7 @@
         "role": "Role",
         "zMove": "Z-Move",
         "aoe": "AoE TM",
-        "power": "Power (⚔)",
+        "power": "Estimated ⚔",
         "ficha": "Pokemon sheet (don't edit)"
       },
       "automatic": "Automatic",

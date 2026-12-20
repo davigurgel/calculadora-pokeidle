@@ -15,5 +15,16 @@
     0 12px 32px rgb(0 0 0 / 50%),
     0 2px 6px rgb(0 0 0 / 30%);
   --flag-outline: rgb(255 255 255 / 20%);
+  /* Cores da nota (0–1 até 9–10), as do jogo: até 6–7 tiradas da barra da ficha, as outras pela descrição da wiki. */
+  --grade-0: #b0b5bc;
+  --grade-1: #c94444;
+  --grade-2: #f08830;
+  --grade-3: #3a9a5c;
+  --grade-4: #8ee4a8;
+  --grade-5: #42ff9a;
+  --grade-6: #c8b4ff;
+  --grade-7: #b06cff;
+  --grade-8: #ffb3d9;
+  --grade-9: #ff5cad;
   color-scheme: dark;
 }

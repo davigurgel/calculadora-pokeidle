@@ -28,6 +28,7 @@ export type Pokemon = {
   shiny: boolean;
   potency: number | null;
   power: number | null;
+  grade: number | null; // Nota da Calculadora, de 0 a 10; lendário e mítico não têm
   zMove: boolean;
   aoe: boolean;
 };

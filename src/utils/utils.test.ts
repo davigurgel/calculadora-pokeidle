@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard,
-  arenaLevel, formatDifference, formatNumber, formatPercent, parseCard, parseFicha, realLevelFor, statsLed,
-  tabFromHash, topByStat,
+  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha,
+  realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
 import i18n from '../i18n/i18n';
 import gengarEnglish from './fixtures/gengar.en.txt?raw';
@@ -130,6 +130,7 @@ describe('parseFicha', () => {
       shiny: true,
       potency: 1,
       power: 8513,
+      grade: 6.647,
       zMove: false,
       aoe: false,
       stats: { HP: 5694, ATK: 5327, DEF: 5896, 'SP.ATK': 8793, 'SP.DEF': 6155, SPD: 7884 },
@@ -146,6 +147,7 @@ describe('parseFicha', () => {
       shiny: true,
       potency: 1,
       power: 8533,
+      grade: 6.647,
       zMove: false,
       aoe: false,
       stats: { HP: 5707, ATK: 5340, DEF: 5910, 'SP.ATK': 8813, 'SP.DEF': 6169, SPD: 7902 },
@@ -376,5 +378,27 @@ describe('abas', () => {
   it('volta para Comparar com hash vazio ou desconhecido', () => {
     expect(tabFromHash('')).toBe('comparar');
     expect(tabFromHash('#outra')).toBe('comparar');
+  });
+});
+
+describe('nota da Calculadora', () => {
+  it('cada ponto de nota é uma faixa; no limite fica na de baixo', () => {
+    expect(gradeBand(0)).toBe(0);
+    expect(gradeBand(0.5)).toBe(0);
+    expect(gradeBand(1)).toBe(0);
+    expect(gradeBand(1.001)).toBe(1);
+    expect(gradeBand(6.647)).toBe(6);
+    expect(gradeBand(9.99)).toBe(9);
+    expect(gradeBand(10)).toBe(9);
+  });
+
+  it('escreve a nota como o idioma escreve, com 3 casas', () => {
+    expect(formatGrade(6.647, 'pt-BR')).toBe('6,647');
+    expect(formatGrade(6.647, 'en-US')).toBe('6.647');
+    expect(formatGrade(7.5, 'es-ES')).toBe('7,500');
+  });
+
+  it('ficha sem nota (lendário) fica sem nota', () => {
+    expect(parseFicha(gengar.replace(/- Nota da Calculadora:[^\n]*\n/, ''))?.grade).toBeNull();
   });
 });
