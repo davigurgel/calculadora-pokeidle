@@ -54,6 +54,10 @@
   color: var(--muted);
 }
 
+.sprite {
+  display: flex;
+}
+
 .body {
   flex: 1;
   min-width: 0;
@@ -82,4 +86,39 @@
   margin: 8px 0 0;
   font-size: 0.85rem;
   color: var(--loss);
+}
+
+/*
+ * Celular (até 600px, a mesma quebra do Toast): a vaga e o ⚔ na linha de cima,
+ * a imagem com o nome e os detalhes embaixo, usando a largura inteira do card:
+ *   TANK              ⚔ 1.460
+ *   [img] Gengar
+ *         Tank · 4🏹 · Nv 3.701
+ */
+@media (max-width: 600px) {
+  .member {
+    display: grid;
+    grid-template-areas:
+      "slot slot power"
+      "sprite body body";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+
+  .slot {
+    grid-area: slot;
+    min-width: 0;
+  }
+
+  .sprite {
+    grid-area: sprite;
+  }
+
+  .body {
+    grid-area: body;
+  }
+
+  .power {
+    grid-area: power;
+  }
 }

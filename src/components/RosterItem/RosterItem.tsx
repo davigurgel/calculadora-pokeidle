@@ -106,7 +106,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
                 {ROLES.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
               </select>
             </label>
-            <label className={styles.field}>{t('common.tag')}
+            <label className={`${styles.field} ${styles.tagField}`}>{t('common.tag')}
               <input
                 className={styles.tag} type="text" maxLength={24} value={entry.tag}
                 onChange={(event) => onUpdate({ tag: event.target.value })}

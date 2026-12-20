@@ -113,3 +113,60 @@
 .blocked {
   color: var(--loss);
 }
+
+/*
+ * Celular (até 600px, a mesma quebra do Toast): a imagem fica só ao lado do nome,
+ * e os campos usam a largura inteira do card, em grade de duas colunas:
+ *   Nível         | Função
+ *   Identificação (linha inteira)
+ *   Z-Move        | TM AoE
+ */
+@media (max-width: 600px) {
+  .withSprite {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .header {
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .details,
+  .fields,
+  .advice {
+    grid-column: 1 / -1;
+  }
+
+  .details {
+    margin: 8px 0 0;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 10px;
+  }
+
+  .tagField {
+    grid-column: 1 / -1;
+  }
+
+  .level,
+  .select,
+  .tag {
+    width: 100%;
+  }
+
+  .check {
+    padding-bottom: 0;
+  }
+}
