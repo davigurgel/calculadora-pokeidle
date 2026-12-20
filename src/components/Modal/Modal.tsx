@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { MouseEvent, ReactNode, SyntheticEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import CloseIcon from '../CloseIcon/CloseIcon';
 import styles from './Modal.module.css';
 
@@ -13,6 +14,7 @@ type ModalProps = {
 // Janela com o <dialog> nativo: prende o foco, fecha com Esc, com o X ou com um clique no fundo.
 // O conteúdo só existe enquanto ela está aberta, então cada abertura começa do zero.
 const Modal = ({ open, title, onClose, children }: ModalProps) => {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressedBackdrop = useRef(false);
   const titleId = useId();
@@ -52,7 +54,7 @@ const Modal = ({ open, title, onClose, children }: ModalProps) => {
         <div className={styles.content}>
           <div className={styles.header}>
             <h2 id={titleId} className={styles.title}>{title}</h2>
-            <button type="button" className={styles.close} aria-label="Fechar" onClick={onClose}>
+            <button type="button" className={styles.close} aria-label={t('common.close')} onClick={onClose}>
               <CloseIcon size={18} />
             </button>
           </div>

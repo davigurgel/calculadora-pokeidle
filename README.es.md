@@ -1,0 +1,99 @@
+# Calculadora PokeIdle
+
+[Português](README.md) · [English](README.en.md) · **Español**
+
+Herramientas para jugadores de [PokeIdle](https://pokeidle.io/?ref=82DYDX7), el MMO idle de pokemon que se juega en [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), en tres pestañas.
+
+## Idiomas
+
+El sitio está en **portugués**, **inglés** y **español**. El selector con la bandera, en la esquina de la cabecera, cambia el idioma al instante, y la elección se guarda en el navegador. En la primera visita, el sitio usa el idioma del navegador (o portugués, si no es ninguno de los tres). Los números siguen el formato de cada idioma (1.273 / 1,273).
+
+La ficha se puede pegar en cualquiera de los tres idiomas: el sitio lee la ficha copiada con el juego en portugués, inglés o español.
+
+## Comparar pokemon
+
+Pega la ficha de cada pokemon (botón **Copiar p/ ChatGPT** de la ficha en el juego) y mira cuál es el mejor y en qué.
+
+- **Dónde va a luchar:** cada lugar del juego tiene su propia escala de nivel. Todas cuentan el nivel completo hasta 150; por encima:
+
+  | Arena | Por encima de 150 | Ejemplo |
+  | --- | --- | --- |
+  | Hunt | completo | — |
+  | PvP Clasificatorio, Gimnasio y Mundial | comprimido, exponente 0,45 | Nv 1000 lucha como 352 |
+  | Guerra de Guilds | comprime más, exponente 0,2 | Nv 1000 lucha como 219 |
+  | Showdown | tope en 150 | Nv 1000 lucha como 150 |
+
+- **Nivel usado:** el de cada ficha o el mismo nivel para todos.
+- **Resultado:**
+  - el ganador y la diferencia con el 2.º;
+  - un ranking con una barra del poder total, las etiquetas de los stats en los que cada uno es el mejor y el nivel en el que cada uno empataría con el 1.º;
+  - una tabla con los stats lado a lado, donde ★ marca el valor más alto de cada columna.
+
+El poder total es la suma de HP, ATK, DEF, SP.ATK y SP.DEF. El SPD queda fuera porque no entra en combate. La comparación no tiene en cuenta tipos, movimientos, alcance ni pasivas.
+
+## Calcular XP
+
+Mira cuánto XP falta hasta un nivel y cuánto tiempo lleva a tu ritmo actual.
+
+- **Datos:**
+  - quién va a subir (entrenador o pokemon);
+  - nivel actual y el XP ya hecho dentro de él;
+  - nivel deseado;
+  - XP por hora (del panel **Sesión** del juego);
+  - los bonos que ya están activos.
+- **Resultado:** el tiempo hasta el nivel deseado, el XP que falta, cuánto falta para el próximo nivel y la tabla **"¿Y si activo un bono más?"**.
+- **Bonos:** se multiplican, como en el juego. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon.
+- **Boost de los Rezagados:** se calcula por tramos, ×500 hasta el nivel 3000 y ×10 hasta el nivel objetivo.
+
+El tiempo supone que el XP por hora se mantiene igual hasta el final. Como sube cuando cambias a hunts más altas, el tiempo real tiende a ser menor.
+
+## Armar equipo
+
+Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana para pegar la ficha. La lista se guarda en este navegador.
+
+- **Lista:** cada pokemon aparece con su sprite en pixel art y el alcance junto al nombre (ej.: "Gengar - 4🏹").
+- **Quitar y deshacer:** la papelera pide confirmación, y luego un aviso permite deshacerlo durante unos segundos.
+- **Edición sin volver a pegar:** en cada pokemon puedes cambiar el nivel, la función, la identificación, el Z-Move y el TM AoE.
+- **Composición:** eliges cuántos puestos de Tank, Bruiser y Carry tiene el equipo; lo que sobra hasta 5 son puestos libres. Hay uno por defecto (1 Tank, 2 Bruisers, 2 Carries) y el atajo **Solo los 5 más fuertes**. Si falta pokemon de una función, el puesto va para el más fuerte que queda, con un icono ⓘ que explica el motivo.
+- **Función sugerida:** Carry para quien ataca a distancia (alcance del tablero del PvP, por los stats base). En cuerpo a cuerpo, Tank para quien defiende más de lo que pega y Bruiser para quien pega más.
+- **Poder:** es el ⚔ de la ficha, convertido por la escala de nivel de la arena elegida. Z-Move y AoE desempatan.
+- **Para quien está fuera del equipo:** el sitio dice el nivel que necesita para entrar y quién sale en su lugar.
+- **Showdown:** quien las reglas del torneo prohíben (shiny, P5, variante de Outland, Z-Move o TM AoE) queda fuera, con el motivo.
+- **Hunt:** solo lucha el pokemon activo, así que el sitio señala a un único mejor cazador, sin composición. Quien tiene TM AoE limpia el grupo de una vez, por eso su ⚔ cuenta multiplicado por el número de salvajes por grupo (campo editable, 5 por defecto, porque la wiki no dice el tamaño). Los demás ven el nivel que necesitan para ser el mejor de la hunt.
+
+Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
+
+## Desarrollo
+
+    npm install
+    npm run dev        # servidor local
+    npm test           # pruebas (Vitest)
+    npm run typecheck  # comprobación de tipos (TypeScript)
+    npm run build      # build de producción en dist/
+
+### Estructura
+
+    src/
+    ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time)
+    ├── global.css       # colores, modo oscuro y base de los campos
+    ├── components/      # un componente por carpeta, cada uno con su .module.css
+    ├── i18n/
+    │   ├── i18n.ts      # configuración de i18next: idiomas, detección y formato de los números
+    │   ├── locales/     # textos de cada idioma: pt_BR.json, en_US.json y es_ES.json
+    │   └── *.test.ts(x) # los tres idiomas tienen las mismas claves, y ninguna pantalla queda sin traducir
+    └── utils/
+        ├── types.ts     # tipos compartidos
+        ├── utils.ts     # lectura de la ficha, escalas de nivel y comparación
+        ├── xp.ts        # curva de XP, bonos y tiempo
+        ├── team.ts      # funciones, alcance, poder y armado del equipo
+        ├── storage.ts   # lista de pokemon guardada en el navegador
+        ├── language.ts  # idiomas del sitio y elección del idioma del navegador
+        └── *.test.ts    # pruebas
+
+Las reglas del juego (fórmulas, escalas de nivel y curva de XP) siguen la wiki de PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Las pruebas comprueban los números de esa wiki. Los nombres del juego en cada idioma (Late Joiner Boost, Boost de los Rezagados…) también vienen de la wiki de ese idioma.
+
+### Textos y traducciones
+
+Todo texto de la pantalla está en `src/i18n/locales`. Para cambiar o añadir un texto, edita los tres archivos con la misma clave: `npm run typecheck` avisa de una clave que no existe, y `npm test` avisa de una clave, variable o forma de plural que falte en algún idioma.
+
+Este README también existe en [portugués](README.md) e [inglés](README.en.md): al cambiar uno, actualiza los otros dos.

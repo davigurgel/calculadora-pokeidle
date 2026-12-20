@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ToastData } from '../../utils/types';
 import { TOAST_DURATION_MS } from '../../utils/utils';
 import CloseIcon from '../CloseIcon/CloseIcon';
@@ -19,6 +20,7 @@ type ToastProps = {
 // O tempo pausa com o mouse em cima ou com o foco dentro do aviso, e retoma de onde parou.
 const Toast = ({ toast, actionLabel, onAction, onClose, duration = TOAST_DURATION_MS }: ToastProps) => {
   const [paused, setPaused] = useState(false);
+  const { t } = useTranslation();
   const closeRef = useRef(onClose);
   const remainingRef = useRef(duration);
   closeRef.current = onClose;
@@ -59,7 +61,7 @@ const Toast = ({ toast, actionLabel, onAction, onClose, duration = TOAST_DURATIO
             <UndoIcon />
             {actionLabel}
           </button>
-          <button type="button" className={styles.close} aria-label="Fechar aviso" onClick={onClose}>
+          <button type="button" className={styles.close} aria-label={t('common.closeNotice')} onClick={onClose}>
             <CloseIcon />
           </button>
           <span

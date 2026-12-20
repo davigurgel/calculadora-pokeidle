@@ -1,5 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import {
-  DEFAULT_ROLE_COUNTS, FREE_SLOT_LABEL, ROLES, ROLE_LABELS, STRONGEST_ROLE_COUNTS, freeSlots, setRoleCount,
+  DEFAULT_ROLE_COUNTS, ROLES, ROLE_LABELS, STRONGEST_ROLE_COUNTS, freeSlots, setRoleCount,
 } from '../../utils/team';
 import type { RoleCounts } from '../../utils/types';
 import styles from './CompositionEditor.module.css';
@@ -10,23 +11,24 @@ type CompositionEditorProps = {
 };
 
 const CompositionEditor = ({ counts, onChange }: CompositionEditorProps) => {
+  const { t } = useTranslation();
   const free = freeSlots(counts);
   return (
     <fieldset className={styles.editor}>
-      <legend className={styles.legend}>Composição do time (5 vagas)</legend>
+      <legend className={styles.legend}>{t('team.composition.legend')}</legend>
       <div className={styles.slots}>
         {ROLES.map((role) => (
           <div key={role} className={styles.slot}>
             <span className={styles.name}>{ROLE_LABELS[role]}</span>
             <button
-              type="button" className={styles.step} aria-label={`Menos uma vaga de ${ROLE_LABELS[role]}`}
+              type="button" className={styles.step} aria-label={t('team.composition.less', { role: ROLE_LABELS[role] })}
               disabled={counts[role] === 0} onClick={() => onChange(setRoleCount(counts, role, counts[role] - 1))}
             >
               −
             </button>
             <output className={styles.count}>{counts[role]}</output>
             <button
-              type="button" className={styles.step} aria-label={`Mais uma vaga de ${ROLE_LABELS[role]}`}
+              type="button" className={styles.step} aria-label={t('team.composition.more', { role: ROLE_LABELS[role] })}
               disabled={free === 0} onClick={() => onChange(setRoleCount(counts, role, counts[role] + 1))}
             >
               +
@@ -34,17 +36,17 @@ const CompositionEditor = ({ counts, onChange }: CompositionEditorProps) => {
           </div>
         ))}
         <div className={styles.slot}>
-          <span className={styles.name}>{FREE_SLOT_LABEL}</span>
+          <span className={styles.name}>{t('team.freeSlot')}</span>
           <output className={styles.count}>{free}</output>
-          <span className={styles.hint}>qualquer função</span>
+          <span className={styles.hint}>{t('team.composition.anyRole')}</span>
         </div>
       </div>
       <div className={styles.presets}>
         <button type="button" className={styles.preset} onClick={() => onChange({ ...DEFAULT_ROLE_COUNTS })}>
-          Padrão: 1 Tank, 2 Bruisers, 2 Carries
+          {t('team.composition.default')}
         </button>
         <button type="button" className={styles.preset} onClick={() => onChange({ ...STRONGEST_ROLE_COUNTS })}>
-          Só os 5 mais fortes
+          {t('team.composition.strongest')}
         </button>
       </div>
     </fieldset>

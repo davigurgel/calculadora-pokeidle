@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { browserStorage, loadTeam, saveTeam } from '../../utils/storage';
 import {
   buildTeamPlan, candidateLabel, createRosterEntry, removeRosterEntry, restoreRosterEntry, updateRosterEntry,
@@ -17,6 +18,7 @@ import Toast from '../Toast/Toast';
 import styles from './TeamPage.module.css';
 
 const TeamPage = () => {
+  const { t } = useTranslation();
   const [state, setState] = useState<TeamState>(() => loadTeam(browserStorage()));
   const [saved, setSaved] = useState(true);
   // Só a última remoção pode ser desfeita: uma nova remoção troca o aviso.
@@ -32,7 +34,7 @@ const TeamPage = () => {
 
   const addEntry = (text: string, tag: string): string | null => {
     const result = createRosterEntry(text, tag, state.roster);
-    if (!result.ok) return result.message;
+    if (!result.ok) return t(`team.errors.${result.reason}`);
     setState((current) => ({ ...current, roster: [...current.roster, result.entry] }));
     setAdding(false);
     return null;
@@ -43,9 +45,9 @@ const TeamPage = () => {
     const index = state.roster.findIndex((entry) => entry.id === id);
     if (index < 0) return;
     const candidate = plan.candidates.find((item) => item.entry.id === id);
-    const label = candidate ? candidateLabel(candidate) : 'A ficha';
+    const label = candidate ? candidateLabel(candidate) : t('team.list.thisFicha');
     setRemoved({ entry: state.roster[index], index, label });
-    setToast({ id: Date.now(), title: label, message: 'saiu da lista.' });
+    setToast({ id: Date.now(), title: label, message: t('team.list.removed') });
     setState((current) => ({ ...current, roster: removeRosterEntry(current.roster, id) }));
   };
   const closeToast = () => {
@@ -65,25 +67,17 @@ const TeamPage = () => {
 
   return (
     <>
-      <p className={styles.intro}>
-        Cadastre os seus pokemon colando a ficha de cada um. O site monta o time de 5 pela composição que você escolher
-        e diz que nível cada um precisa para entrar. Na hunt, onde só o pokemon ativo luta, ele aponta o melhor
-        caçador.
-      </p>
-      {!saved && (
-        <p className={styles.warning}>
-          Este navegador não deixou salvar: a lista vale só enquanto a página estiver aberta.
-        </p>
-      )}
+      <p className={styles.intro}>{t('team.intro')}</p>
+      {!saved && <p className={styles.warning}>{t('team.notSaved')}</p>}
       <button type="button" className={styles.addButton} onClick={() => setAdding(true)}>
         <PlusIcon size={18} />
-        Adicionar pokemon
+        {t('team.add')}
       </button>
-      <Modal open={adding} title="Adicionar pokemon" onClose={() => setAdding(false)}>
+      <Modal open={adding} title={t('team.add')} onClose={() => setAdding(false)}>
         <RosterForm onAdd={addEntry} onCancel={() => setAdding(false)} />
       </Modal>
       <div className={styles.settings}>
-        <ArenaSelect label="Onde o time vai lutar" arena={state.arena} onChange={setArena} />
+        <ArenaSelect label={t('team.arena')} arena={state.arena} onChange={setArena} />
         {isHunt
           ? <BandSizeField bandSize={state.bandSize} onChange={setBandSize} />
           : <CompositionEditor counts={state.roleCounts} onChange={setRoleCounts} />}
@@ -94,7 +88,7 @@ const TeamPage = () => {
         onUpdate={updateEntry} onRemove={removeEntry}
       />
       <TeamNotes />
-      <Toast toast={toast} actionLabel="Desfazer" onAction={undoRemoval} onClose={closeToast} />
+      <Toast toast={toast} actionLabel={t('common.undo')} onAction={undoRemoval} onClose={closeToast} />
     </>
   );
 };

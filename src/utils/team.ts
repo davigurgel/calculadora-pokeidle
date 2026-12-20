@@ -1,7 +1,9 @@
+import type { TFunction } from 'i18next';
 import type {
-  AddResult, Advice, Arena, Pokemon, Range, Role, RoleCounts, RosterEntry, Stat, TeamCandidate, TeamMember, TeamPlan,
+  AddResult, Advice, Arena, Pokemon, Range, Role, RoleCounts, RosterEntry, ShowdownBlocker, Stat, TeamCandidate, TeamMember,
+  TeamPlan,
 } from './types';
-import { COMBAT_STATS, arenaLevel, formatNumber, parseFicha } from './utils';
+import { COMBAT_STATS, arenaLevel, parseFicha } from './utils';
 
 // ---------- Constantes ----------
 
@@ -14,13 +16,12 @@ export const MAX_SEARCH_LEVEL = 10_000_000;
 export const OUTLAND_FIRST_DEX = 2001; // variantes de Outland: #2001 em diante
 export const SPRITE_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 
+// Tank, Bruiser e Carry são jargão de jogo, iguais nos três idiomas.
 export const ROLE_LABELS: Record<Role, string> = {
   tank: 'Tank',
   bruiser: 'Bruiser',
   carry: 'Carry',
 };
-
-export const FREE_SLOT_LABEL = 'Livre';
 
 export const DEFAULT_ROLE_COUNTS: RoleCounts = { tank: 1, bruiser: 2, carry: 2 };
 export const STRONGEST_ROLE_COUNTS: RoleCounts = { tank: 0, bruiser: 0, carry: 0 };
@@ -61,7 +62,8 @@ export const rangeOf = (baseStats: Record<Stat, number>): Range => {
   return 4;
 };
 
-export const rangeLabel = (range: Range): string => (range === 0 ? '🗡️ corpo a corpo' : `${range}🏹`);
+export const rangeLabel = (range: Range, translate: TFunction): string =>
+  (range === 0 ? translate('team.melee') : `${range}🏹`);
 
 // Sugestão: à distância é Carry; corpo a corpo é Tank se defende mais do que bate, senão Bruiser.
 export const suggestRole = (pokemon: Pokemon): Role => {
@@ -84,20 +86,18 @@ export const powerAt = (pokemon: Pokemon, level: number, arena: Arena): number =
 };
 
 // Wiki (Showdown): não entram shiny, P5, variante de Outland, nem quem tem Z-Move ou TM AoE.
-export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): string[] => [
-  ...(pokemon.shiny ? ['shiny'] : []),
-  ...(pokemon.potency === 5 ? ['P5'] : []),
-  ...(pokemon.dexNumber !== null && pokemon.dexNumber >= OUTLAND_FIRST_DEX ? ['variante de Outland'] : []),
-  ...(entry.zMove ? ['Z-Move'] : []),
-  ...(entry.aoe ? ['TM AoE'] : []),
+export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): ShowdownBlocker[] => [
+  ...(pokemon.shiny ? ['shiny' as const] : []),
+  ...(pokemon.potency === 5 ? ['p5' as const] : []),
+  ...(pokemon.dexNumber !== null && pokemon.dexNumber >= OUTLAND_FIRST_DEX ? ['outland' as const] : []),
+  ...(entry.zMove ? ['zMove' as const] : []),
+  ...(entry.aoe ? ['aoe' as const] : []),
 ];
 
 // Explica por que um pokemon ocupa a vaga de outra função.
-export const outOfRoleText = (member: TeamMember): string => {
+export const outOfRoleText = (member: TeamMember, translate: TFunction): string => {
   if (member.slot === 'livre') return '';
-  const slot = ROLE_LABELS[member.slot];
-  const own = ROLE_LABELS[member.candidate.role];
-  return `Fora da função: não sobrou nenhum ${slot} na lista, então a vaga de ${slot} ficou com o mais forte que sobrou, um ${own}.`;
+  return translate('team.result.outOfRole', { slot: ROLE_LABELS[member.slot], own: ROLE_LABELS[member.candidate.role] });
 };
 
 // Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá.
@@ -111,9 +111,14 @@ export const spriteUrl = (dexNumber: number | null, shiny: boolean): string | nu
 export const huntScore = (power: number, aoe: boolean, bandSize: number): number => (aoe ? power * bandSize : power);
 
 // Conta exibida quando o AoE multiplica o ⚔ na hunt; null quando a pontuação é o próprio ⚔.
-export const huntScoreDetail = (candidate: TeamCandidate, arena: Arena, bandSize: number): string | null => {
+export const huntScoreDetail = (
+  candidate: TeamCandidate,
+  arena: Arena,
+  bandSize: number,
+  translate: TFunction,
+): string | null => {
   if (arena !== 'hunt' || !candidate.entry.aoe) return null;
-  return `⚔ ${formatNumber(candidate.power)} × ${bandSize} do bando (AoE) = ${formatNumber(candidate.score)}`;
+  return translate('team.result.huntScore', { power: candidate.power, band: bandSize, score: candidate.score });
 };
 
 export const makeCandidate = (
@@ -242,24 +247,21 @@ export const candidateLabel = (candidate: TeamCandidate): string => {
   return `${pokemon.name}${shiny}${entry.tag ? ` (${entry.tag})` : ''}`;
 };
 
-const joinNames = (labels: string[]): string =>
-  labels.length <= 1 ? labels.join('') : `${labels.slice(0, -1).join(', ')} e ${labels[labels.length - 1]}`;
-
-export const adviceText = (advice: Advice, candidate: TeamCandidate, arena: Arena): string => {
-  if (arena === 'hunt' && advice.kind === 'inTeam') return 'Melhor para a hunt.';
-  if (arena === 'hunt' && advice.kind === 'enters') {
-    const names = joinNames(advice.replaces.map(candidateLabel));
-    return `Precisa de Nv ${formatNumber(advice.level)} para virar o melhor da hunt, no lugar de ${names}.`;
+// Os nomes viram lista no padrão do idioma ("A, B e C" / "A, B, and C" / "A, B y C").
+export const adviceText = (advice: Advice, candidate: TeamCandidate, arena: Arena, translate: TFunction): string => {
+  if (advice.kind === 'inTeam') return translate(arena === 'hunt' ? 'team.advice.huntBest' : 'team.advice.inTeam');
+  if (advice.kind === 'blocked') {
+    return translate('team.advice.blocked', {
+      reasons: advice.reasons.map((reason) => translate(`team.blockers.${reason}`)),
+    });
   }
-  if (advice.kind === 'inTeam') return 'No time.';
-  if (advice.kind === 'blocked') return `Não pode lutar no Showdown: ${advice.reasons.join(', ')}.`;
   if (advice.kind === 'never') {
     return arena === 'showdown'
-      ? 'Não entra no time, nem no teto do nível 150 do Showdown.'
-      : `A composição não tem vaga para ${ROLE_LABELS[candidate.role]}: não entra em nenhum nível.`;
+      ? translate('team.advice.neverShowdown')
+      : translate('team.advice.never', { role: ROLE_LABELS[candidate.role] });
   }
-  const names = joinNames(advice.replaces.map(candidateLabel));
-  return `Precisa de Nv ${formatNumber(advice.level)} para entrar no lugar de ${names}.`;
+  const names = advice.replaces.map(candidateLabel);
+  return translate(arena === 'hunt' ? 'team.advice.huntEnters' : 'team.advice.enters', { level: advice.level, names });
 };
 
 // ---------- Lista ----------
@@ -272,8 +274,8 @@ export const createRosterEntry = (
 ): AddResult => {
   const cleanText = text.trim();
   const pokemon = parseFicha(cleanText);
-  if (!pokemon) return { ok: false, message: 'Não achei o nível e os 6 stats. Cole a ficha inteira.' };
-  if (roster.some((entry) => entry.text === cleanText)) return { ok: false, message: 'Essa ficha já está na lista.' };
+  if (!pokemon) return { ok: false, reason: 'invalid' };
+  if (roster.some((entry) => entry.text === cleanText)) return { ok: false, reason: 'duplicate' };
   return {
     ok: true,
     entry: {

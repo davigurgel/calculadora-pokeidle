@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { Arena, Entry, LevelMode } from '../../utils/types';
 import Ranking from '../Ranking/Ranking';
 import ResultsTable from '../ResultsTable/ResultsTable';
@@ -13,8 +14,9 @@ type ResultsProps = {
 };
 
 const Results = ({ entries, bestIndex, arena, levelMode, level }: ResultsProps) => {
-  if (!entries.length) return <p className={styles.hint}>Cole ao menos uma ficha para ver os números.</p>;
-  if (levelMode === 'igual' && level <= 0) return <p className={styles.hint}>Informe o nível de comparação.</p>;
+  const { t } = useTranslation();
+  if (!entries.length) return <p className={styles.hint}>{t('compare.hintPaste')}</p>;
+  if (levelMode === 'igual' && level <= 0) return <p className={styles.hint}>{t('compare.hintLevel')}</p>;
   return (
     <>
       <Verdict entries={entries} bestIndex={bestIndex} arena={arena} />

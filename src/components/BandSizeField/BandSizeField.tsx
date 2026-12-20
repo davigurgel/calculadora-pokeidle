@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MAX_BAND_SIZE, clampBandSize } from '../../utils/team';
 import { parseInteger } from '../../utils/xp';
 import styles from './BandSizeField.module.css';
@@ -9,6 +10,7 @@ type BandSizeFieldProps = {
 };
 
 const BandSizeField = ({ bandSize, onChange }: BandSizeFieldProps) => {
+  const { t } = useTranslation();
   // Rascunho para o campo poder ficar vazio enquanto a pessoa digita.
   const [draft, setDraft] = useState(String(bandSize));
   useEffect(() => setDraft(String(bandSize)), [bandSize]);
@@ -20,15 +22,13 @@ const BandSizeField = ({ bandSize, onChange }: BandSizeFieldProps) => {
   };
 
   return (
-    <label className={styles.field}>Selvagens por bando (para o AoE)
+    <label className={styles.field}>{t('team.band.label')}
       <input
         className={styles.input} type="number" inputMode="numeric" min={1} max={MAX_BAND_SIZE} value={draft}
         onChange={(event) => change(event.target.value)}
         onBlur={() => setDraft(String(bandSize))}
       />
-      <span className={styles.hint}>
-        A wiki não diz quantos vêm por bando. Ajuste pelo que você vê no jogo.
-      </span>
+      <span className={styles.hint}>{t('team.band.hint')}</span>
     </label>
   );
 };

@@ -1,6 +1,9 @@
-import { FREE_SLOT_LABEL, ROLE_LABELS, TEAM_SIZE, huntScoreDetail, outOfRoleText, rangeLabel } from '../../utils/team';
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
+import { useLocale } from '../../i18n/useLocale';
+import { ROLE_LABELS, TEAM_SIZE, huntScoreDetail, outOfRoleText, rangeLabel } from '../../utils/team';
 import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
-import { ARENAS, arenaLevel, formatNumber } from '../../utils/utils';
+import { arenaLevel, formatNumber } from '../../utils/utils';
 import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
@@ -18,60 +21,59 @@ type MemberRowProps = {
   bandSize: number;
 };
 
-const slotLabel = (member: TeamMember): string =>
-  member.slot === 'livre' ? FREE_SLOT_LABEL : ROLE_LABELS[member.slot];
+const slotLabel = (member: TeamMember, translate: TFunction): string =>
+  member.slot === 'livre' ? translate('team.freeSlot') : ROLE_LABELS[member.slot];
 
-const levelText = (level: number, arena: Arena): string => {
+const levelText = (level: number, arena: Arena, translate: TFunction): string => {
   const fighting = arenaLevel(arena, level);
-  const base = `Nv ${formatNumber(level)}`;
-  return Math.round(fighting) === Math.round(level) ? base : `${base}, luta como ${formatNumber(fighting)}`;
+  const base = translate('common.levelShort', { level });
+  return Math.round(fighting) === Math.round(level) ? base : translate('team.result.fightsAs', { level: base, fighting });
 };
 
 const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
+  const { t } = useTranslation();
+  const locale = useLocale();
   const { candidate } = member;
-  const scoreDetail = huntScoreDetail(candidate, arena, bandSize);
+  const scoreDetail = huntScoreDetail(candidate, arena, bandSize, t);
   return (
     <li className={member.outOfRole ? `${styles.member} ${styles.outOfRole}` : styles.member}>
       <span className={styles.slot}>
-        {arena === 'hunt' ? 'Caçador' : slotLabel(member)}
-        {member.outOfRole && <InfoTooltip label="Por que fora da função?" text={outOfRoleText(member)} />}
+        {arena === 'hunt' ? t('team.hunter') : slotLabel(member, t)}
+        {member.outOfRole && <InfoTooltip label={t('team.result.outOfRoleLabel')} text={outOfRoleText(member, t)} />}
       </span>
       <PokemonSprite pokemon={candidate.pokemon} />
       <div className={styles.body}>
         <TeamPokemonName candidate={candidate} />
         <p className={styles.details}>
-          {ROLE_LABELS[candidate.role]} · {rangeLabel(candidate.range)} · {levelText(candidate.level, arena)}
+          {ROLE_LABELS[candidate.role]} · {rangeLabel(candidate.range, t)} · {levelText(candidate.level, arena, t)}
         </p>
         {scoreDetail && <p className={styles.score}>{scoreDetail}</p>}
       </div>
-      <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
+      <span className={styles.power}>⚔ {formatNumber(candidate.power, locale)}</span>
     </li>
   );
 };
 
 const TeamResult = ({ plan, arena, bandSize }: TeamResultProps) => {
+  const { t } = useTranslation();
   if (plan.candidates.length === 0) {
-    return <p className={styles.hint}>Adicione pokemon à lista para montar o time.</p>;
+    return <p className={styles.hint}>{t('team.result.empty')}</p>;
   }
   const isHunt = arena === 'hunt';
   const missing = TEAM_SIZE - plan.team.length;
   return (
     <section className={styles.result}>
-      <h2 className={styles.heading}>{isHunt ? 'Melhor para a hunt' : `Time sugerido ${ARENAS[arena].where}`}</h2>
-      <p className={styles.caption}>
-        {isHunt
-          ? 'Na hunt só o pokemon ativo luta. Quem tem AoE limpa o bando de uma vez, então o ⚔ dele conta pelo bando inteiro.'
-          : 'Poder (⚔) no nível com que cada um luta nesta arena.'}
-      </p>
+      <h2 className={styles.heading}>
+        {isHunt ? t('team.result.huntHeading') : t('team.result.heading', { where: t(`arenas.${arena}.where`) })}
+      </h2>
+      <p className={styles.caption}>{isHunt ? t('team.result.huntCaption') : t('team.result.caption')}</p>
       <ol className={styles.list}>
         {plan.team.map((member) => (
           <MemberRow key={member.candidate.entry.id} member={member} arena={arena} bandSize={bandSize} />
         ))}
       </ol>
       {!isHunt && missing > 0 && (
-        <p className={styles.warning}>
-          Faltam {missing} pokemon para fechar o time de {TEAM_SIZE}.
-        </p>
+        <p className={styles.warning}>{t('team.result.missing', { count: missing, size: TEAM_SIZE })}</p>
       )}
     </section>
   );

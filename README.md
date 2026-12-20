@@ -1,6 +1,14 @@
 # Calculadora PokeIdle
 
+**Português** · [English](README.en.md) · [Español](README.es.md)
+
 Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em três abas.
+
+## Idiomas
+
+O site está em **português**, **inglês** e **espanhol**. O seletor com a bandeira, no canto do cabeçalho, troca o idioma na hora, e a escolha fica salva no navegador. Na primeira visita, o site usa o idioma do navegador (ou português, se não for nenhum dos três). Os números seguem o padrão de cada idioma (1.273 / 1,273).
+
+A ficha pode ser colada em qualquer um dos três idiomas: o site lê a ficha copiada com o jogo em português, inglês ou espanhol.
 
 ## Comparar pokemon
 
@@ -69,12 +77,23 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
     ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp, #time)
     ├── global.css       # cores, modo escuro e base dos campos
     ├── components/      # um componente por pasta, cada um com o seu .module.css
+    ├── i18n/
+    │   ├── i18n.ts      # configuração do i18next: idiomas, detecção e formato dos números
+    │   ├── locales/     # textos de cada idioma: pt_BR.json, en_US.json e es_ES.json
+    │   └── *.test.ts(x) # os três idiomas têm as mesmas chaves, e nenhuma tela fica sem tradução
     └── utils/
         ├── types.ts     # tipos compartilhados
         ├── utils.ts     # leitura da ficha, réguas de nível e comparação
         ├── xp.ts        # curva de XP, bônus e tempo
         ├── team.ts      # funções, alcance, poder e montagem do time
         ├── storage.ts   # lista de pokemon salva no navegador
+        ├── language.ts  # idiomas do site e escolha do idioma do navegador
         └── *.test.ts    # testes
 
-As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki.
+As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki. Os nomes do jogo em cada idioma (Late Joiner Boost, Boost de los Rezagados…) também vêm da wiki daquele idioma.
+
+### Textos e traduções
+
+Todo texto da tela fica em `src/i18n/locales`. Para mudar ou adicionar um texto, edite os três arquivos com a mesma chave: o `npm run typecheck` acusa chave que não existe, e o `npm test` acusa chave, variável ou forma de plural que falte em algum idioma.
+
+Este README também existe em [inglês](README.en.md) e [espanhol](README.es.md): ao mudar um, atualize os outros dois.

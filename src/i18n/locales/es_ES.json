@@ -1,0 +1,246 @@
+{
+  "app": {
+    "title": "Calculadora PokeIdle",
+    "subtitle": "Compara pokemon, calcula el XP y arma tu equipo en <game>PokeIdle (pokeidle.io)</game>.",
+    "toolsLabel": "Herramientas",
+    "rootMissing": "No se encontró el elemento #root en index.html"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "tabs": {
+    "comparar": "Comparar pokemon",
+    "xp": "Calcular XP",
+    "time": "Armar equipo"
+  },
+  "arenas": {
+    "hunt": {
+      "label": "Hunt (nivel completo)",
+      "where": "en la hunt",
+      "short": "en la hunt"
+    },
+    "pvp": {
+      "label": "PvP Clasificatorio, Gimnasio y Mundial (comprimido por encima de 150)",
+      "where": "en el PvP Clasificatorio, Gimnasio y Mundial",
+      "short": "en el PvP"
+    },
+    "guerra": {
+      "label": "Guerra de Guilds (comprime más por encima de 150)",
+      "where": "en la Guerra de Guilds",
+      "short": "en la Guerra"
+    },
+    "showdown": {
+      "label": "Showdown (tope en el nivel 150)",
+      "where": "en el Showdown",
+      "short": "en el Showdown"
+    }
+  },
+  "common": {
+    "level": "Nivel",
+    "levelShort": "Nv {{level, integer}}",
+    "tag": "Identificación",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "closeNotice": "Cerrar aviso",
+    "moreInfo": "Más información",
+    "remove": "Quitar",
+    "undo": "Deshacer",
+    "pokemonNumber": "Pokemon {{number}}",
+    "pastePlaceholder": "Pega aquí la ficha del pokemon (botón Copiar p/ ChatGPT del juego)"
+  },
+  "compare": {
+    "intro": "Pega la ficha de cada pokemon y compara los stats con la escala de nivel de cada lugar del juego: hunt, PvP, Guerra de Guilds o Showdown.",
+    "arena": "Dónde va a luchar",
+    "levelMode": "Nivel usado",
+    "levelModes": {
+      "ficha": "El nivel de cada ficha",
+      "igual": "Todos en el mismo nivel"
+    },
+    "tagPlaceholder": "Identificación (ej.: alt, nv 397, P3)",
+    "addCard": "Añadir pokemon",
+    "status": {
+      "waiting": "Esperando la ficha.",
+      "invalid": "No encontré el nivel y los 6 stats. Pega la ficha completa."
+    },
+    "hintPaste": "Pega al menos una ficha para ver los números.",
+    "hintLevel": "Indica el nivel de comparación.",
+    "verdict": {
+      "best": "Mejor {{where}}",
+      "tie": "Prácticamente empatado con <second/>: solo {{gap}}% de diferencia en el poder total.",
+      "lead": "Tiene {{gap}}% más de poder total que el 2.º, <second/>."
+    },
+    "ranking": {
+      "heading": "Ranking",
+      "caption": "El poder total es la suma de HP, ATK, DEF, SP.ATK y SP.DEF.",
+      "position": "{{position}}.º",
+      "fightsAs": "{{level}} (lucha como {{fighting, integer}} {{where}})",
+      "behind": "{{percent}}% por debajo del 1.º",
+      "unreachable": "no alcanza al 1.º, ni en el tope del nivel 150",
+      "match": "empataría con el 1.º en el Nv {{level, integer}}",
+      "leads": "Mejor en:",
+      "noLeads": "No es el mejor en ningún stat."
+    },
+    "table": {
+      "heading": "Stats lado a lado",
+      "caption": "★ marca el valor más alto de cada columna. El % muestra cuánto le falta para llegar.",
+      "position": "Pos.",
+      "pokemon": "Pokemon",
+      "total": "Poder total",
+      "top": "valor más alto"
+    },
+    "notes": [
+      "En el juego, stat = (base + 2 × IV) × nivel/100 × calidad^exponente × multiplicador. Como el stat es proporcional al nivel, la calculadora escala el stat de la ficha por el nivel con el que lucha el pokemon. Eso ya incluye calidad, IV, refinado, potencia, shiny y legendario.",
+      "Todas las arenas cuentan el nivel completo hasta 150. De ahí para arriba: en la hunt sigue completo; en el PvP Clasificatorio, Gimnasio y Mundial se comprime con 150 × (nivel ÷ 150)^0,45 (1000 cuenta como 352, y doblar el nivel rinde +37%); en la Guerra de Guilds comprime más, con 150 × (nivel ÷ 150)^0,2 (1000 cuenta como 219, y doblar rinde +15%); en el Showdown se queda en 150.",
+      "El poder total es la suma de HP, ATK, DEF, SP.ATK y SP.DEF; el stat de SPD no entra en combate. No tiene en cuenta tipos, movimientos, alcance ni pasivas."
+    ]
+  },
+  "xp": {
+    "intro": "Mira cuánto XP falta hasta un nivel y cuánto tiempo lleva a tu ritmo actual. Usa el XP por hora del panel Sesión del juego.",
+    "who": "Quién va a subir",
+    "targets": {
+      "treinador": "Entrenador",
+      "pokemon": "Pokemon"
+    },
+    "currentLevel": "Nivel actual",
+    "currentLevelPlaceholder": "ej.: 397",
+    "xpInLevel": "XP ya hecho en este nivel",
+    "targetLevel": "Nivel deseado",
+    "targetLevelPlaceholder": "ej.: 500",
+    "xpPerHour": "XP por hora",
+    "xpPerHourPlaceholder": "del panel Sesión",
+    "activeBonuses": "Bonos activos ahora (ya están en tu XP por hora)",
+    "atrasadosTarget": "Objetivo del Boost de los Rezagados",
+    "atrasadosTargetSimulate": "Objetivo del Boost de los Rezagados (para simular)",
+    "atrasadosTargetPlaceholder": "nivel del 1000.º del ranking",
+    "bonuses": {
+      "xpBoost": "XP Boost (+50%)",
+      "xpBoostPokemon": "XP Boost Pokemon (+50%)",
+      "vip": "VIP (+50%)",
+      "guild": "Boost de la Guild (+10%)",
+      "twitch": "Bono Twitch (+15%)",
+      "kick": "Bono en Kick (+15%)",
+      "sacrificio": "Boost del Sacrificio (+20%)",
+      "atrasados": "Boost de los Rezagados (×500 / ×10)"
+    },
+    "errors": {
+      "currentLevel": "Indica el nivel actual.",
+      "targetLevel": "El nivel deseado tiene que ser mayor que el actual.",
+      "xpInLevel": "El XP dentro del nivel supera lo que pide el Nv {{level, integer}} ({{xp, integer}}).",
+      "xpPerHour": "Indica tu XP por hora.",
+      "atrasadosTarget": "Indica el nivel objetivo del Boost de los Rezagados."
+    },
+    "duration": {
+      "lessThanMinute": "menos de 1 min",
+      "minutes": "{{minutes, integer}} min",
+      "hours": "{{hours, integer}} h",
+      "hoursMinutes": "{{hours, integer}} h {{minutes, integer}} min",
+      "days_one": "{{days, integer}} día",
+      "days_many": "{{days, integer}} días",
+      "days_other": "{{days, integer}} días",
+      "daysHours": "{{days}} y {{hours, integer}} h"
+    },
+    "result": {
+      "until": "Hasta el Nv {{level, integer}}",
+      "missing_one": "Faltan {{xp, integer}} de XP ({{count, integer}} nivel), con tu XP por hora actual.",
+      "missing_many": "Faltan {{xp, integer}} de XP ({{count, integer}} niveles), con tu XP por hora actual.",
+      "missing_other": "Faltan {{xp, integer}} de XP ({{count, integer}} niveles), con tu XP por hora actual.",
+      "nextLevel": "Próximo nivel (Nv {{level, integer}}): faltan {{xp, integer}} de XP, unos {{time}}.",
+      "atrasados": "Con el Boost de los Rezagados: ×500 hasta el Nv {{cut, integer}}, ×10 hasta el Nv {{target, integer}} y, después, sin el boost.",
+      "whatIfHeading": "¿Y si activo un bono más?",
+      "whatIfCaption": "Cada fila suma solo ese bono a los que ya tienes activos.",
+      "bonus": "Bono",
+      "timeWith": "Tiempo con él",
+      "saves": "Ahorra"
+    },
+    "notes": [
+      "La curva es la de la wiki: XP total para llegar al nivel L = redondeo(50/3 × (L³ − 6L² + 17L − 12)). No tiene tope, y cada nivel cuesta más que el anterior.",
+      "El tiempo supone que tu XP por hora se mantiene igual hasta el final. En la práctica sube cuando cambias a hunts más altas, así que el tiempo real tiende a ser menor.",
+      "Los bonos se multiplican, no se suman: VIP + XP Boost da 2,25×. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon. El Boost de los Rezagados es ×500 hasta el Nv 3000 y ×10 desde ahí hasta el objetivo (el nivel del 1000.º del ranking, que cambia cada día).",
+      "Un pokemon solo entra en campo si está como máximo 5 niveles por encima del entrenador. Desmayarse contra salvajes cuesta el 10% del XP del nivel actual del entrenador (con el Boost de los Rezagados, no cuesta nada)."
+    ]
+  },
+  "team": {
+    "intro": "Registra tus pokemon pegando la ficha de cada uno. El sitio arma el equipo de 5 con la composición que elijas y dice qué nivel necesita cada uno para entrar. En la hunt, donde solo lucha el pokemon activo, señala al mejor cazador.",
+    "notSaved": "Este navegador no permitió guardar: la lista vale solo mientras la página esté abierta.",
+    "add": "Añadir pokemon",
+    "arena": "Dónde va a luchar el equipo",
+    "freeSlot": "Libre",
+    "hunter": "Cazador",
+    "melee": "🗡️ cuerpo a cuerpo",
+    "form": {
+      "ficha": "Ficha del pokemon",
+      "tag": "Identificación (opcional)",
+      "tagPlaceholder": "Ej.: P3, equipo de guerra",
+      "submit": "Añadir a la lista"
+    },
+    "errors": {
+      "invalid": "No encontré el nivel y los 6 stats. Pega la ficha completa.",
+      "duplicate": "Esa ficha ya está en la lista."
+    },
+    "composition": {
+      "legend": "Composición del equipo (5 puestos)",
+      "less": "Un puesto menos de {{role}}",
+      "more": "Un puesto más de {{role}}",
+      "anyRole": "cualquier función",
+      "default": "Por defecto: 1 Tank, 2 Bruisers, 2 Carries",
+      "strongest": "Solo los 5 más fuertes"
+    },
+    "band": {
+      "label": "Salvajes por grupo (para el AoE)",
+      "hint": "La wiki no dice cuántos vienen por grupo. Ajústalo según lo que ves en el juego."
+    },
+    "result": {
+      "empty": "Añade pokemon a la lista para armar el equipo.",
+      "huntHeading": "Mejor para la hunt",
+      "heading": "Equipo sugerido {{where}}",
+      "huntCaption": "En la hunt solo lucha el pokemon activo. Quien tiene AoE limpia el grupo de una vez, así que su ⚔ cuenta por el grupo entero.",
+      "caption": "Poder (⚔) en el nivel con el que lucha cada uno en esta arena.",
+      "fightsAs": "{{level}}, lucha como {{fighting, integer}}",
+      "missing_one": "Falta {{count}} pokemon para completar el equipo de {{size}}.",
+      "missing_many": "Faltan {{count}} pokemon para completar el equipo de {{size}}.",
+      "missing_other": "Faltan {{count}} pokemon para completar el equipo de {{size}}.",
+      "outOfRoleLabel": "¿Por qué fuera de su función?",
+      "outOfRole": "Fuera de su función: no quedó ningún {{slot}} en la lista, así que el puesto de {{slot}} fue para el más fuerte que quedaba, un {{own}}.",
+      "huntScore": "⚔ {{power, integer}} × {{band}} del grupo (AoE) = {{score, integer}}"
+    },
+    "list": {
+      "heading": "Tu lista ({{count}})",
+      "caption": "Cambia el nivel, la función, el Z-Move o el AoE cuando quieras: el equipo y las sugerencias se rehacen al instante.",
+      "unreadable": "No pude leer esta ficha. Quítala y pégala de nuevo.",
+      "thisFicha": "esta ficha",
+      "removeLabel": "Quitar {{name}} de la lista",
+      "removeTitle": "Quitar de la lista",
+      "confirmTitle": "¿Quitar de la lista?",
+      "confirmMessage": "{{name}} sale de tu lista. Justo después, un aviso permite deshacerlo durante unos segundos.",
+      "removed": "salió de la lista.",
+      "role": "Función",
+      "automatic": "Automática ({{role}})",
+      "aoe": "TM AoE"
+    },
+    "advice": {
+      "inTeam": "En el equipo.",
+      "huntBest": "Mejor para la hunt.",
+      "huntEnters": "Necesita el Nv {{level, integer}} para ser el mejor de la hunt, en lugar de {{names, list}}.",
+      "enters": "Necesita el Nv {{level, integer}} para entrar en lugar de {{names, list}}.",
+      "blocked": "No puede luchar en el Showdown: {{reasons, list}}.",
+      "neverShowdown": "No entra en el equipo, ni en el tope del nivel 150 del Showdown.",
+      "never": "La composición no tiene puesto para {{role}}: no entra en ningún nivel."
+    },
+    "blockers": {
+      "shiny": "shiny",
+      "p5": "P5",
+      "outland": "variante de Outland",
+      "zMove": "Z-Move",
+      "aoe": "TM AoE"
+    },
+    "notes": [
+      "La lista se guarda en este navegador. No va a tu cuenta del juego ni a otros dispositivos.",
+      "Las imágenes de los pokemon vienen del proyecto PokeAPI, por el número de la Pokédex de la ficha. Las variantes de Outland no tienen imagen allí y aparecen con un \"?\".",
+      "El poder es el ⚔ de la ficha. Como ⚔ = nivel × 10 × score, crece con el nivel y sigue la escala de cada arena. Una ficha sin ⚔ usa la suma de HP, ATK, DEF, SP.ATK y SP.DEF. Z-Move y AoE desempatan poderes iguales.",
+      "En la hunt solo lucha el pokemon activo, así que el sitio señala a un único cazador. La wiki dice que el TM AoE golpea todo en un área de 11×11 y que el golpe en área limpia un grupo, por eso quien tiene AoE puntúa su ⚔ por el número de salvajes por grupo. La wiki no dice el tamaño del grupo: el valor por defecto es 5 y lo ajustas en el campo. La composición no vale en la hunt.",
+      "El alcance sigue la regla del tablero del PvP: holgura = SP.ATK − el mayor entre ATK y HP, con los stats base de la especie. Holgura cero o negativa es cuerpo a cuerpo; de 1 a 24, 2 casillas; de 25 a 49, 3; 50 o más, 4.",
+      "La función sugerida es Carry para quien ataca a distancia. En cuerpo a cuerpo, es Tank quien defiende más de lo que pega (media de HP, DEF y SP.DEF por encima de su mayor ataque) y Bruiser quien pega más. Puedes cambiar la función de cualquier pokemon.",
+      "En el Showdown no entran shiny, P5, legendarios y míticos, variantes de Outland, ni pokemon con Z-Move o TM AoE. La ficha no dice si el pokemon es legendario, así que ese caso no se filtra."
+    ]
+  }
+}
