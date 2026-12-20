@@ -2,9 +2,21 @@ import styles from './Notes.module.css';
 
 const Notes = () => (
   <div className={styles.notes}>
-    <p>Cada stat da ficha é proporcional ao nível, então a calculadora escala o stat pelo nível escolhido. Isso já inclui refino, shiny, potência e lendário.</p>
-    <p>No PvP, o nível acima de 150 é comprimido. Usei a curva 150 × (nível ÷ 150)^0,45, que reproduz os valores da wiki (1.000 conta 352, 3.000 conta 578, 10.000 conta 993). É uma aproximação.</p>
-    <p>A soma é de HP, ATK, DEF, SP.ATK e SP.DEF; o stat de SPD não entra em combate. Ela não considera tipos, golpes, alcance nem passivas.</p>
+    <p>
+      No jogo, stat = (base + 2 × IV) × nível/100 × qualidade^expoente × multiplicador. Como o stat é proporcional ao
+      nível, a calculadora escala o stat da ficha pelo nível com que o pokemon luta. Isso já inclui qualidade, IV,
+      refino, potência, shiny e lendário.
+    </p>
+    <p>
+      Todas as arenas contam o nível inteiro até 150. Daí para cima: na hunt ele continua inteiro; no PvP Ranqueado,
+      Ginásio e Mundial é comprimido por 150 × (nível ÷ 150)^0,45 (1.000 conta 352, e dobrar o nível rende +37%); na
+      Guerra de Guilds comprime mais, por 150 × (nível ÷ 150)^0,2 (1.000 conta 219, e dobrar rende +15%); no Showdown
+      trava em 150.
+    </p>
+    <p>
+      O poder total é a soma de HP, ATK, DEF, SP.ATK e SP.DEF; o stat de SPD não entra em combate. Ele não considera
+      tipos, golpes, alcance nem passivas.
+    </p>
   </div>
 );
 

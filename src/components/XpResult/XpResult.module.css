@@ -1,0 +1,76 @@
+.hint {
+  padding: 14px 0;
+  color: var(--muted);
+}
+
+.summary {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.time {
+  margin: 2px 0 6px;
+  font-size: 1.4rem;
+}
+
+.detail {
+  margin: 4px 0 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.caption {
+  margin: 2px 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Coluna do nome do bônus alinhada à esquerda */
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.gain {
+  font-weight: 600;
+  color: var(--gain);
+}

@@ -1,43 +1,41 @@
-import { StrictMode, useMemo, useState } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import CardList from './components/CardList/CardList';
-import Controls from './components/Controls/Controls';
+import ComparePage from './components/ComparePage/ComparePage';
 import Header from './components/Header/Header';
-import Notes from './components/Notes/Notes';
-import Results from './components/Results/Results';
-import type { Card, Mode } from './utils/types';
-import { compare, emptyCard } from './utils/utils';
+import Tabs from './components/Tabs/Tabs';
+import type { TabItem } from './components/Tabs/Tabs';
+import XpPage from './components/XpPage/XpPage';
+import type { TabId } from './utils/types';
+import { TABS, tabFromHash } from './utils/utils';
 import './global.css';
 import styles from './index.module.css';
 
-const App = () => {
-  const [cards, setCards] = useState<Card[]>([emptyCard(), emptyCard(), emptyCard()]);
-  const [mode, setMode] = useState<Mode>('pvp');
-  const [levelInput, setLevelInput] = useState('1000');
-  const [compress, setCompress] = useState(true);
-  const level = Number(levelInput) || 0;
-  const { entries, bestIndex, usePvp } = useMemo(
-    () => compare(cards, mode, level, compress),
-    [cards, mode, level, compress],
-  );
+const PAGES: Record<TabId, JSX.Element> = {
+  comparar: <ComparePage />,
+  xp: <XpPage />,
+};
 
-  const updateCard = (cardIndex: number, patch: Partial<Card>) =>
-    setCards((current) => current.map((card, index) => (index === cardIndex ? { ...card, ...patch } : card)));
-  const removeCard = (cardIndex: number) =>
-    setCards((current) => (current.length > 1 ? current.filter((_, index) => index !== cardIndex) : [emptyCard()]));
-  const addCard = () => setCards((current) => [...current, emptyCard()]);
+const TAB_ITEMS: TabItem<TabId>[] = TABS.map((tab) => ({ ...tab, content: PAGES[tab.id] }));
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState<TabId>(() => tabFromHash(window.location.hash));
+
+  // A aba fica na URL (#comparar, #xp): recarregar volta para ela, e o link abre direto nela.
+  useEffect(() => {
+    const syncFromHash = () => setActiveTab(tabFromHash(window.location.hash));
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const changeTab = (id: TabId) => {
+    setActiveTab(id);
+    window.history.replaceState(null, '', `#${id}`);
+  };
 
   return (
     <main className={styles.main}>
       <Header />
-      <Controls
-        mode={mode} setMode={setMode}
-        levelInput={levelInput} setLevelInput={setLevelInput}
-        compress={compress} setCompress={setCompress}
-      />
-      <CardList cards={cards} onChange={updateCard} onRemove={removeCard} onAdd={addCard} />
-      <Results entries={entries} bestIndex={bestIndex} usePvp={usePvp} mode={mode} level={level} />
-      <Notes />
+      <Tabs label="Ferramentas" tabs={TAB_ITEMS} activeId={activeTab} onChange={changeTab} />
     </main>
   );
 };

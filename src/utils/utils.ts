@@ -1,5 +1,5 @@
 import type {
-  Card, CardStatus, CombatStat, Comparison, Entry, Mode, Pokemon, RankingItem, Row, Stat, StatCell, Verdict,
+  Arena, ArenaRule, Card, CardStatus, CombatStat, Comparison, Entry, LevelMode, Pokemon, RankingItem, Row, Stat, StatCell, TabId, Verdict,
 } from './types';
 
 // ---------- Constantes ----------
@@ -7,23 +7,56 @@ import type {
 export const COMBAT_STATS: CombatStat[] = ['HP', 'ATK', 'DEF', 'SP.ATK', 'SP.DEF'];
 export const ALL_STATS: Stat[] = [...COMBAT_STATS, 'SPD'];
 export const MAX_CARDS = 8;
-export const PVP_CAP = 150;
-export const PVP_EXPONENT = 0.45; // aproximação da tabela da wiki: 1.000 conta 352, 3.000 conta 578, 10.000 conta 993
 export const TIE_GAP = 3; // diferença (%) abaixo da qual o veredito fala em quase empate
 
-export const MODES: { value: Mode; label: string }[] = [
-  { value: 'pvp', label: 'Nível da ficha, PvP (comprimido)' },
-  { value: 'pve', label: 'Nível da ficha, hunt (cheio)' },
+// Réguas de nível da wiki: inteiro até 150 e, daí para cima, comprimido ou travado.
+export const LEVEL_CAP = 150;
+export const PVP_EXPONENT = 0.45; // PvP, Ginásio, Mundial: dobrar o nível rende +37% (1.000 conta 352)
+export const GUILD_WAR_EXPONENT = 0.2; // Guerra de Guilds: dobrar o nível rende +15% (1.000 conta 219)
+
+export const ARENAS: Record<Arena, ArenaRule> = {
+  hunt: {
+    label: 'Hunt (nível inteiro)',
+    where: 'na hunt',
+    short: 'na hunt',
+  },
+  pvp: {
+    label: 'PvP Ranqueado, Ginásio e Mundial (comprimido acima do 150)',
+    where: 'no PvP Ranqueado, Ginásio e Mundial',
+    short: 'no PvP',
+  },
+  guerra: {
+    label: 'Guerra de Guilds (comprime mais acima do 150)',
+    where: 'na Guerra de Guilds',
+    short: 'na Guerra',
+  },
+  showdown: {
+    label: 'Showdown (teto no nível 150)',
+    where: 'no Showdown',
+    short: 'no Showdown',
+  },
+};
+
+export const ARENA_OPTIONS = (Object.keys(ARENAS) as Arena[]).map((value) => ({ value, label: ARENAS[value].label }));
+
+export const LEVEL_MODES: { value: LevelMode; label: string }[] = [
+  { value: 'ficha', label: 'O nível de cada ficha' },
   { value: 'igual', label: 'Todos no mesmo nível' },
 ];
 
-export const WHERE: Record<Mode, string> = {
-  pvp: 'no PvP (nível comprimido)',
-  pve: 'na hunt (nível cheio)',
-  igual: 'no mesmo nível',
-};
-
 export const emptyCard = (): Card => ({ text: '', tag: '' });
+
+// ---------- Abas ----------
+
+export const TABS: { id: TabId; label: string }[] = [
+  { id: 'comparar', label: 'Comparar pokemon' },
+  { id: 'xp', label: 'Calcular XP' },
+];
+
+export const tabFromHash = (hash: string): TabId => {
+  const id = hash.replace(/^#/, '');
+  return TABS.some((tab) => tab.id === id) ? (id as TabId) : 'comparar';
+};
 
 // ---------- Formatação ----------
 
@@ -36,13 +69,29 @@ export const formatDifference = (value: number): string => formatPercent(value, 
 
 const parseNumber = (text: string): number => parseInt(text.replace(/[^\d]/g, ''), 10);
 
-// ---------- Nível do PvP ----------
+// ---------- Réguas de nível ----------
 
-export const pvpLevel = (level: number): number =>
-  level <= PVP_CAP ? level : PVP_CAP * Math.pow(level / PVP_CAP, PVP_EXPONENT);
+const compress = (level: number, exponent: number): number =>
+  level <= LEVEL_CAP ? level : LEVEL_CAP * Math.pow(level / LEVEL_CAP, exponent);
 
-export const realLevelFromPvp = (pvp: number): number =>
-  pvp <= PVP_CAP ? pvp : PVP_CAP * Math.pow(pvp / PVP_CAP, 1 / PVP_EXPONENT);
+const expand = (level: number, exponent: number): number =>
+  level <= LEVEL_CAP ? level : LEVEL_CAP * Math.pow(level / LEVEL_CAP, 1 / exponent);
+
+// Nível com que o pokemon luta naquela arena.
+export const arenaLevel = (arena: Arena, level: number): number => {
+  if (arena === 'pvp') return compress(level, PVP_EXPONENT);
+  if (arena === 'guerra') return compress(level, GUILD_WAR_EXPONENT);
+  if (arena === 'showdown') return Math.min(level, LEVEL_CAP);
+  return level;
+};
+
+// Nível real que luta como `fightingLevel` naquela arena; null se não existe (acima do teto do Showdown).
+export const realLevelFor = (arena: Arena, fightingLevel: number): number | null => {
+  if (arena === 'pvp') return expand(fightingLevel, PVP_EXPONENT);
+  if (arena === 'guerra') return expand(fightingLevel, GUILD_WAR_EXPONENT);
+  if (arena === 'showdown') return fightingLevel <= LEVEL_CAP ? fightingLevel : null;
+  return fightingLevel;
+};
 
 // ---------- Leitura da ficha ----------
 
@@ -85,20 +134,14 @@ export const cardStatus = (card: Card): CardStatus => {
 const statRecord = <Value>(build: (stat: CombatStat) => Value): Record<CombatStat, Value> =>
   Object.fromEntries(COMBAT_STATS.map((stat) => [stat, build(stat)])) as Record<CombatStat, Value>;
 
-// Os stats são proporcionais ao nível, então escalo o stat da ficha pelo nível escolhido.
-const effectiveLevelFor = (mode: Mode, cardLevel: number, targetLevel: number, compress: boolean): number => {
-  if (mode === 'pvp') return pvpLevel(cardLevel);
-  if (mode === 'pve') return cardLevel;
-  return compress ? pvpLevel(targetLevel) : targetLevel;
-};
-
-export const compare = (cards: Card[], mode: Mode, targetLevel: number, compress: boolean): Comparison => {
-  const usePvp = mode === 'pvp' || (mode === 'igual' && compress);
+// stat = (base + 2 × IV) × nível/100 × qualidade^expoente × multiplicador: o stat é proporcional ao nível,
+// então escalo o stat da ficha pelo nível com que o pokemon luta.
+export const compare = (cards: Card[], arena: Arena, levelMode: LevelMode, targetLevel: number): Comparison => {
   const entries = cards.flatMap((card, index): Entry[] => {
     const pokemon = parseCard(card);
     if (!pokemon) return [];
-    const shownLevel = mode === 'igual' ? targetLevel : pokemon.level;
-    const effectiveLevel = effectiveLevelFor(mode, pokemon.level, targetLevel, compress);
+    const shownLevel = levelMode === 'igual' ? targetLevel : pokemon.level;
+    const effectiveLevel = arenaLevel(arena, shownLevel);
     const scaled = statRecord((stat) => (pokemon.stats[stat] * effectiveLevel) / pokemon.level);
     const sum = COMBAT_STATS.reduce((total, stat) => total + scaled[stat], 0);
     const sumAt100 = COMBAT_STATS.reduce((total, stat) => total + (pokemon.stats[stat] / pokemon.level) * 100, 0);
@@ -115,7 +158,7 @@ export const compare = (cards: Card[], mode: Mode, targetLevel: number, compress
     (best, entry, index) => (entry.sum > entries[best].sum ? index : best),
     0,
   );
-  return { entries, bestIndex, usePvp };
+  return { entries, bestIndex };
 };
 
 // Ordem do ranking: maior poder total primeiro; em empate, mantém a ordem das fichas.
@@ -147,19 +190,23 @@ export const buildVerdict = (entries: Entry[], bestIndex: number): Verdict | nul
   return { best, second, gap, tie: gap < TIE_GAP };
 };
 
-export const buildRanking = (entries: Entry[], bestIndex: number, usePvp: boolean): RankingItem[] => {
+export const buildRanking = (entries: Entry[], bestIndex: number, arena: Arena): RankingItem[] => {
   const bestSum = entries[bestIndex].sum;
   return rankOrder(entries).map(({ entry, index }) => {
     const isBest = index === bestIndex;
-    const requiredLevel = (bestSum * 100) / entry.sumAt100;
-    const compressed = usePvp && Math.round(entry.effectiveLevel) !== Math.round(entry.shownLevel);
+    const needsLevel = !isBest && entry.sum < bestSum;
+    // Nível com que ele precisaria lutar para empatar; depois, o nível real que luta assim nesta arena.
+    const requiredFightingLevel = (bestSum * 100) / entry.sumAt100;
+    const levelToMatch = needsLevel ? realLevelFor(arena, requiredFightingLevel) : null;
+    const compressed = Math.round(entry.effectiveLevel) !== Math.round(entry.shownLevel);
     return {
       entry,
       position: positionOf(entries, entry),
       isBest,
       percentOfBest: (entry.sum / bestSum) * 100,
       behindPercent: isBest ? null : behind(entry.sum, bestSum),
-      levelToMatch: isBest || entry.sum >= bestSum ? null : usePvp ? realLevelFromPvp(requiredLevel) : requiredLevel,
+      levelToMatch,
+      matchUnreachable: needsLevel && levelToMatch === null,
       countsAs: compressed ? entry.effectiveLevel : null,
       leads: statsLed(entry, entries),
     };

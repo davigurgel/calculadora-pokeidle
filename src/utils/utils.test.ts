@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard,
-  formatDifference, formatNumber, formatPercent, parseCard, parseFicha, pvpLevel, realLevelFromPvp, statsLed,
-  topByStat,
+  arenaLevel, formatDifference, formatNumber, formatPercent, parseCard, parseFicha, realLevelFor, statsLed,
+  tabFromHash, topByStat,
 } from './utils';
 import type { Card, Stat } from './types';
 
@@ -50,20 +50,54 @@ describe('formatação', () => {
   });
 });
 
-describe('nível do PvP', () => {
-  it('não comprime até 150', () => {
-    expect(pvpLevel(100)).toBe(100);
-    expect(pvpLevel(150)).toBe(150);
-  });
-  it('reproduz os valores da wiki', () => {
-    expect(Math.round(pvpLevel(1000))).toBe(352);
-    expect(Math.abs(pvpLevel(3000) - 578)).toBeLessThan(1);
-    expect(Math.round(pvpLevel(10000))).toBe(993);
-  });
-  it('realLevelFromPvp desfaz pvpLevel', () => {
-    [50, 150, 397, 1000, 10000].forEach((level) => {
-      expect(realLevelFromPvp(pvpLevel(level))).toBeCloseTo(level, 6);
+describe('réguas de nível', () => {
+  it('todas contam o nível inteiro até 150', () => {
+    (['hunt', 'pvp', 'guerra', 'showdown'] as const).forEach((arena) => {
+      expect(arenaLevel(arena, 100)).toBe(100);
+      expect(arenaLevel(arena, 150)).toBe(150);
     });
+  });
+
+  it('hunt nunca comprime', () => expect(arenaLevel('hunt', 10000)).toBe(10000));
+
+  it('PvP reproduz a tabela da wiki', () => {
+    expect(Math.round(arenaLevel('pvp', 200))).toBe(171);
+    expect(Math.round(arenaLevel('pvp', 300))).toBe(205);
+    expect(Math.round(arenaLevel('pvp', 1000))).toBe(352);
+    expect(Math.abs(arenaLevel('pvp', 3000) - 578)).toBeLessThan(1);
+    expect(Math.round(arenaLevel('pvp', 10000))).toBe(993);
+  });
+
+  it('PvP: dobrar o nível rende +37%', () => {
+    expect(arenaLevel('pvp', 2000) / arenaLevel('pvp', 1000)).toBeCloseTo(1.366, 3);
+  });
+
+  it('Guerra de Guilds reproduz a tabela da wiki', () => {
+    expect(Math.round(arenaLevel('guerra', 1000))).toBe(219);
+    expect(Math.round(arenaLevel('guerra', 3000))).toBe(273);
+    expect(Math.round(arenaLevel('guerra', 10000))).toBe(347);
+  });
+
+  it('Guerra de Guilds: dobrar o nível rende +15%', () => {
+    expect(arenaLevel('guerra', 2000) / arenaLevel('guerra', 1000)).toBeCloseTo(1.149, 3);
+  });
+
+  it('Showdown trava no 150', () => {
+    expect(arenaLevel('showdown', 200)).toBe(150);
+    expect(arenaLevel('showdown', 10000)).toBe(150);
+  });
+
+  it('realLevelFor desfaz arenaLevel', () => {
+    (['hunt', 'pvp', 'guerra'] as const).forEach((arena) => {
+      [50, 150, 397, 1000, 10000].forEach((level) => {
+        expect(realLevelFor(arena, arenaLevel(arena, level))).toBeCloseTo(level, 4);
+      });
+    });
+  });
+
+  it('no Showdown não existe nível que lute acima de 150', () => {
+    expect(realLevelFor('showdown', 120)).toBe(120);
+    expect(realLevelFor('showdown', 151)).toBeNull();
   });
 });
 
@@ -109,8 +143,7 @@ describe('compare', () => {
   ];
 
   it('na hunt usa os stats da ficha', () => {
-    const { entries, bestIndex, usePvp } = compare(cards, 'pve', 0, false);
-    expect(usePvp).toBe(false);
+    const { entries, bestIndex } = compare(cards, 'hunt', 'ficha', 0);
     expect(entries).toHaveLength(2);
     expect(entries[0].sum).toBe(1000 + 2000 + 1500 + 1200 + 1300);
     expect(entries[1].pokemon).toMatchObject({ name: 'B', tag: 'P3', number: 3 });
@@ -118,7 +151,7 @@ describe('compare', () => {
   });
 
   it('no mesmo nível escala pelo nível escolhido', () => {
-    const { entries, bestIndex } = compare(cards, 'igual', 200, false);
+    const { entries, bestIndex } = compare(cards, 'hunt', 'igual', 200);
     expect(entries[0].scaled.HP).toBe(2000);
     expect(entries[1].scaled.HP).toBe(4000);
     expect(entries[0].sum).toBe(14000);
@@ -126,14 +159,19 @@ describe('compare', () => {
   });
 
   it('no PvP comprime o nível', () => {
-    const { entries, usePvp } = compare(cards, 'pvp', 0, false);
-    expect(usePvp).toBe(true);
+    const { entries } = compare(cards, 'pvp', 'ficha', 0);
     expect(entries[0].effectiveLevel).toBe(100);
-    expect(entries[1].effectiveLevel).toBeCloseTo(pvpLevel(200));
+    expect(entries[1].effectiveLevel).toBeCloseTo(arenaLevel('pvp', 200));
+  });
+
+  it('no mesmo nível aplica a régua da arena', () => {
+    const { entries } = compare(cards, 'guerra', 'igual', 1000);
+    expect(entries[0].shownLevel).toBe(1000);
+    expect(entries[0].effectiveLevel).toBeCloseTo(arenaLevel('guerra', 1000));
   });
 
   it('sem fichas retorna lista vazia', () => {
-    expect(compare([emptyCard()], 'pvp', 0, false).entries).toEqual([]);
+    expect(compare([emptyCard()], 'pvp', 'ficha', 0).entries).toEqual([]);
   });
 });
 
@@ -144,12 +182,12 @@ const trio = () => compare(
     card({ name: 'B', level: '100', stats: { HP: 3000, DEF: 1000 } }),
     card({ name: 'C', level: '100', stats: { HP: 500, ATK: 2500, DEF: 1200 } }),
   ],
-  'pve', 0, false,
+  'hunt', 'ficha', 0,
 );
 
 describe('buildVerdict', () => {
   it('precisa de ao menos dois', () => {
-    const { entries, bestIndex } = compare([card()], 'pve', 0, false);
+    const { entries, bestIndex } = compare([card()], 'hunt', 'ficha', 0);
     expect(buildVerdict(entries, bestIndex)).toBeNull();
   });
 
@@ -163,7 +201,7 @@ describe('buildVerdict', () => {
   });
 
   it('detecta quase empate', () => {
-    const { entries, bestIndex } = compare([card(), card({ stats: { HP: 1100 } })], 'pve', 0, false);
+    const { entries, bestIndex } = compare([card(), card({ stats: { HP: 1100 } })], 'hunt', 'ficha', 0);
     expect(buildVerdict(entries, bestIndex)?.tie).toBe(true);
   });
 });
@@ -177,7 +215,7 @@ describe('statsLed', () => {
   });
 
   it('fica vazio quando só há um pokemon', () => {
-    const { entries } = compare([card()], 'pve', 0, false);
+    const { entries } = compare([card()], 'hunt', 'ficha', 0);
     expect(statsLed(entries[0], entries)).toEqual([]);
   });
 
@@ -189,16 +227,16 @@ describe('statsLed', () => {
 
 describe('buildRanking', () => {
   it('ordena do maior para o menor poder total', () => {
-    const { entries, bestIndex, usePvp } = trio();
-    const ranking = buildRanking(entries, bestIndex, usePvp);
+    const { entries, bestIndex } = trio();
+    const ranking = buildRanking(entries, bestIndex, 'hunt');
     expect(ranking.map((item) => item.entry.pokemon.name)).toEqual(['B', 'A', 'C']);
     expect(ranking.map((item) => item.position)).toEqual([1, 2, 3]);
     expect(ranking[0].isBest).toBe(true);
   });
 
   it('mostra quanto cada um fica abaixo do 1º e em que nível o alcançaria', () => {
-    const { entries, bestIndex, usePvp } = trio();
-    const [first, second] = buildRanking(entries, bestIndex, usePvp);
+    const { entries, bestIndex } = trio();
+    const [first, second] = buildRanking(entries, bestIndex, 'hunt');
     expect(first.percentOfBest).toBe(100);
     expect(first.behindPercent).toBeNull();
     expect(first.levelToMatch).toBeNull();
@@ -208,21 +246,42 @@ describe('buildRanking', () => {
   });
 
   it('dá a mesma posição a quem empata', () => {
-    const { entries, bestIndex, usePvp } = compare([card(), card()], 'pve', 0, false);
-    const ranking = buildRanking(entries, bestIndex, usePvp);
+    const { entries, bestIndex } = compare([card(), card()], 'hunt', 'ficha', 0);
+    const ranking = buildRanking(entries, bestIndex, 'hunt');
     expect(ranking.map((item) => item.position)).toEqual([1, 1]);
     expect(ranking[1].behindPercent).toBeNull();
     expect(ranking[1].levelToMatch).toBeNull();
   });
 
-  it('mostra o nível que conta no PvP', () => {
-    const { entries, bestIndex, usePvp } = compare([card({ level: '1.000' })], 'pvp', 0, false);
-    expect(buildRanking(entries, bestIndex, usePvp)[0].countsAs).toBeCloseTo(pvpLevel(1000));
+  it('mostra o nível com que luta quando a arena comprime', () => {
+    const { entries, bestIndex } = compare([card({ level: '1.000' })], 'pvp', 'ficha', 0);
+    expect(buildRanking(entries, bestIndex, 'pvp')[0].countsAs).toBeCloseTo(arenaLevel('pvp', 1000));
   });
 
-  it('não mostra o nível que conta fora do PvP', () => {
-    const { entries, bestIndex, usePvp } = compare([card({ level: '1.000' })], 'pve', 0, false);
-    expect(buildRanking(entries, bestIndex, usePvp)[0].countsAs).toBeNull();
+  it('não mostra o nível com que luta na hunt', () => {
+    const { entries, bestIndex } = compare([card({ level: '1.000' })], 'hunt', 'ficha', 0);
+    expect(buildRanking(entries, bestIndex, 'hunt')[0].countsAs).toBeNull();
+  });
+
+  it('converte o nível para empatar pela régua da arena', () => {
+    const { entries, bestIndex } = compare(
+      [card({ name: 'A', level: '1.000', stats: { HP: 5000 } }), card({ name: 'B', level: '1.000' })],
+      'pvp', 'ficha', 0,
+    );
+    const second = buildRanking(entries, bestIndex, 'pvp')[1];
+    const fightingLevel = (entries[0].sum * 100) / entries[1].sumAt100;
+    expect(second.levelToMatch).toBeCloseTo(realLevelFor('pvp', fightingLevel) ?? 0);
+    expect(second.matchUnreachable).toBe(false);
+  });
+
+  it('avisa quando o teto do Showdown impede o empate', () => {
+    const { entries, bestIndex } = compare(
+      [card({ name: 'A', level: '200', stats: { HP: 9000 } }), card({ name: 'B', level: '200' })],
+      'showdown', 'ficha', 0,
+    );
+    const second = buildRanking(entries, bestIndex, 'showdown')[1];
+    expect(second.levelToMatch).toBeNull();
+    expect(second.matchUnreachable).toBe(true);
   });
 });
 
@@ -237,5 +296,16 @@ describe('buildRows', () => {
     expect(rowC.cells.ATK.isTop).toBe(true);
     expect(rowB.total.isTop).toBe(true);
     expect(rowC.total.behindPercent).toBeCloseTo((1 - 6700 / 8500) * 100);
+  });
+});
+
+describe('abas', () => {
+  it('lê a aba da URL', () => {
+    expect(tabFromHash('#xp')).toBe('xp');
+    expect(tabFromHash('#comparar')).toBe('comparar');
+  });
+  it('volta para Comparar com hash vazio ou desconhecido', () => {
+    expect(tabFromHash('')).toBe('comparar');
+    expect(tabFromHash('#outra')).toBe('comparar');
   });
 });
