@@ -46,11 +46,14 @@ export const LEVEL_MODES: { value: LevelMode; label: string }[] = [
 
 export const emptyCard = (): Card => ({ text: '', tag: '' });
 
+export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
+
 // ---------- Abas ----------
 
 export const TABS: { id: TabId; label: string }[] = [
   { id: 'comparar', label: 'Comparar pokemon' },
   { id: 'xp', label: 'Calcular XP' },
+  { id: 'time', label: 'Montar time' },
 ];
 
 export const tabFromHash = (hash: string): TabId => {
@@ -102,18 +105,36 @@ export const parseFicha = (text: string): Pokemon | null => {
   if (!levelMatch) return null;
   const level = parseNumber(levelMatch[1]);
   const stats: Partial<Record<Stat, number>> = {};
-  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*\d+\s*\|\s*\d+\s*\|\s*([\d.,]+)\s*\|/g;
+  const baseStats: Partial<Record<Stat, number>> = {};
+  // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |
+  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([\d.,]+)\s*\|/g;
   let statMatch: RegExpExecArray | null;
   while ((statMatch = statPattern.exec(text))) {
-    if (isStat(statMatch[1])) stats[statMatch[1]] = parseNumber(statMatch[2]);
+    if (isStat(statMatch[1])) {
+      baseStats[statMatch[1]] = parseNumber(statMatch[2]);
+      stats[statMatch[1]] = parseNumber(statMatch[3]);
+    }
   }
   if (!level || ALL_STATS.some((stat) => !(stat in stats))) return null;
-  const speciesMatch = /Esp[eé]cie:\s*([^(\n]+)/i.exec(text);
+  const speciesLine = (/Esp[eé]cie:\s*([^\n]*)/i.exec(text)?.[1] ?? '').trim();
+  const name = /^[^(—\n]+/.exec(speciesLine)?.[0].trim() || 'Pokemon';
+  const dexMatch = /\(#(\d+)\)/.exec(speciesLine);
+  const typesMatch = /—\s*(.+)$/.exec(speciesLine);
+  const potencyMatch = /Pot[eê]ncia:\s*P(\d)/i.exec(text);
+  const powerMatch = /Poder \(⚔\):\s*([\d.,]+)/i.exec(text);
+  const zMoveMatch = /Z-Move:\s*([^\n]*)/i.exec(text);
   return {
     level,
     stats: stats as Record<Stat, number>,
-    name: speciesMatch ? speciesMatch[1].trim() : 'Pokemon',
+    baseStats: baseStats as Record<Stat, number>,
+    name,
+    dexNumber: dexMatch ? Number(dexMatch[1]) : null,
+    types: typesMatch ? typesMatch[1].split('/').map((type) => type.trim()).filter(Boolean) : [],
     shiny: /Shiny:\s*sim/i.test(text),
+    potency: potencyMatch ? Number(potencyMatch[1]) : null,
+    power: powerMatch ? parseNumber(powerMatch[1]) : null,
+    zMove: zMoveMatch ? !/^\s*(nenhum|não|nao)\b/i.test(zMoveMatch[1]) : false,
+    aoe: /TM AoE:\s*sim/i.test(text),
   };
 };
 

@@ -1,0 +1,51 @@
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 25%);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.content {
+  padding: 18px 20px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.message {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel,
+.danger {
+  padding: 7px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger {
+  color: var(--loss);
+  border-color: var(--loss);
+}
+
+.danger:hover,
+.danger:focus-visible {
+  color: var(--panel);
+  background: var(--loss);
+}

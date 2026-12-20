@@ -1,6 +1,6 @@
 # Calculadora PokeIdle
 
-Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em duas abas.
+Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em três abas.
 
 ## Comparar pokemon
 
@@ -39,6 +39,22 @@ Veja quanto XP falta até um nível e quanto tempo leva no seu ritmo de agora.
 
 O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando você troca para hunts mais altas, o tempo real tende a ser menor.
 
+## Montar time
+
+Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela para colar a ficha. A lista fica salva neste navegador.
+
+- **Lista:** cada pokemon aparece com o sprite em pixel art e o alcance ao lado do nome (ex.: "Gengar - 4🏹").
+- **Remover e desfazer:** a lixeira pede confirmação, e depois um aviso deixa desfazer por alguns segundos.
+- **Edição sem colar de novo:** em cada pokemon dá para mudar o nível, a função, a identificação, o Z-Move e o TM AoE.
+- **Composição:** você escolhe quantas vagas de Tank, Bruiser e Carry o time tem; o que sobra até 5 são vagas livres. Há um padrão (1 Tank, 2 Bruisers, 2 Carries) e o atalho **Só os 5 mais fortes**. Se faltar pokemon de uma função, a vaga vai para o mais forte que sobrou, com um ícone ⓘ que explica o motivo.
+- **Função sugerida:** Carry para quem ataca à distância (alcance do tabuleiro do PvP, pelos stats base). No corpo a corpo, Tank para quem defende mais do que bate e Bruiser para quem bate mais.
+- **Poder:** é o ⚔ da ficha, convertido pela régua de nível da arena escolhida. Z-Move e AoE desempatam.
+- **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
+- **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
+- **Hunt:** só o pokemon ativo luta, então o site aponta um único melhor caçador, sem composição. Quem tem TM AoE limpa o bando de uma vez, por isso o ⚔ dele conta multiplicado pelo número de selvagens por bando (campo editável, padrão 5, porque a wiki não diz o tamanho). Os outros veem o nível que precisam para virar o melhor da hunt.
+
+As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um "?".
+
 ## Desenvolvimento
 
     npm install
@@ -50,13 +66,15 @@ O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando voc
 ### Estrutura
 
     src/
-    ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp)
+    ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp, #time)
     ├── global.css       # cores, modo escuro e base dos campos
     ├── components/      # um componente por pasta, cada um com o seu .module.css
     └── utils/
         ├── types.ts     # tipos compartilhados
         ├── utils.ts     # leitura da ficha, réguas de nível e comparação
         ├── xp.ts        # curva de XP, bônus e tempo
+        ├── team.ts      # funções, alcance, poder e montagem do time
+        ├── storage.ts   # lista de pokemon salva no navegador
         └── *.test.ts    # testes
 
 As regras do jogo (fórmulas, réguas de nível e curva de XP) seguem a wiki do PokeIdle de [pokeidle.io](https://pokeidle.io/?ref=82DYDX7). Os testes conferem os números dessa wiki.

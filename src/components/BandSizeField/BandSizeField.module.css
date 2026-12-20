@@ -1,0 +1,17 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.input {
+  width: 90px;
+  padding: 6px 8px;
+}
+
+.hint {
+  max-width: 260px;
+  font-size: 0.8rem;
+}

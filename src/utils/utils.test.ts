@@ -4,6 +4,7 @@ import {
   arenaLevel, formatDifference, formatNumber, formatPercent, parseCard, parseFicha, realLevelFor, statsLed,
   tabFromHash, topByStat,
 } from './utils';
+import gengar from './fixtures/gengar.txt?raw';
 import type { Card, Stat } from './types';
 
 type FichaOptions = {
@@ -103,12 +104,35 @@ describe('réguas de nível', () => {
 
 describe('parseFicha', () => {
   it('lê nome, nível, shiny e stats', () => {
-    expect(parseFicha(ficha({ shiny: true }))).toEqual({
+    expect(parseFicha(ficha({ shiny: true }))).toMatchObject({
       level: 1000,
       name: 'Pikachu',
       shiny: true,
       stats: { HP: 1000, ATK: 2000, DEF: 1500, 'SP.ATK': 1200, 'SP.DEF': 1300, SPD: 900 },
     });
+  });
+
+  it('lê a ficha real do jogo (Gengar)', () => {
+    expect(parseFicha(gengar)).toEqual({
+      level: 1273,
+      name: 'Gengar',
+      dexNumber: 94,
+      types: ['GHOST', 'POISON'],
+      shiny: true,
+      potency: 1,
+      power: 8513,
+      zMove: false,
+      aoe: false,
+      stats: { HP: 5694, ATK: 5327, DEF: 5896, 'SP.ATK': 8793, 'SP.DEF': 6155, SPD: 7884 },
+      baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
+    });
+  });
+
+  it('marca Z-Move e TM AoE quando a ficha tem', () => {
+    const withMoves = gengar
+      .replace('Z-Move: nenhum (sem TM elemental)', 'Z-Move: GHOST (Especial)')
+      .replace('TM AoE: não', 'TM AoE: sim');
+    expect(parseFicha(withMoves)).toMatchObject({ zMove: true, aoe: true });
   });
   it('aceita "Nivel" sem acento', () => {
     expect(parseFicha(ficha().replace('Nível', 'Nivel'))?.level).toBe(1000);

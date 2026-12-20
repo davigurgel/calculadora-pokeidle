@@ -26,8 +26,15 @@ export type CardStatus = {
 export type Pokemon = {
   level: number;
   stats: Record<Stat, number>;
+  baseStats: Record<Stat, number>;
   name: string;
+  dexNumber: number | null;
+  types: string[];
   shiny: boolean;
+  potency: number | null;
+  power: number | null;
+  zMove: boolean;
+  aoe: boolean;
 };
 
 export type ComparedPokemon = Pokemon & {
@@ -84,7 +91,7 @@ export type Row = {
 
 // ---------- Abas ----------
 
-export type TabId = 'comparar' | 'xp';
+export type TabId = 'comparar' | 'xp' | 'time';
 
 // ---------- XP ----------
 
@@ -142,3 +149,76 @@ export type XpError = {
   ok: false;
   message: string;
 };
+
+// ---------- Time ----------
+
+export type Role = 'tank' | 'bruiser' | 'carry';
+
+// Alcance no tabuleiro do PvP: 0 é corpo a corpo; 2, 3 e 4 são casas de distância.
+export type Range = 0 | 2 | 3 | 4;
+
+// Quantas vagas de cada função; o que sobra até 5 são vagas livres.
+export type RoleCounts = Record<Role, number>;
+
+export type RosterEntry = {
+  id: string;
+  text: string;
+  tag: string;
+  level: number;
+  zMove: boolean;
+  aoe: boolean;
+  role: Role | null; // null: usa a função sugerida
+};
+
+export type TeamState = {
+  roster: RosterEntry[];
+  roleCounts: RoleCounts;
+  arena: Arena;
+  bandSize: number;
+};
+
+export type TeamCandidate = {
+  entry: RosterEntry;
+  pokemon: Pokemon;
+  level: number;
+  role: Role;
+  range: Range;
+  power: number;
+  score: number; // o que decide a ordem: o ⚔, ou ⚔ × bando com AoE na hunt
+  blockers: string[];
+};
+
+export type TeamMember = {
+  candidate: TeamCandidate;
+  slot: Role | 'livre';
+  outOfRole: boolean;
+};
+
+export type Advice =
+  | { kind: 'inTeam' }
+  | { kind: 'enters'; level: number; replaces: TeamCandidate[] }
+  | { kind: 'blocked'; reasons: string[] }
+  | { kind: 'never' };
+
+export type TeamPlan = {
+  candidates: TeamCandidate[];
+  team: TeamMember[];
+  advice: Record<string, Advice>;
+  invalidIds: string[];
+};
+
+export type RemovedEntry = {
+  entry: RosterEntry;
+  index: number;
+  label: string;
+};
+
+export type ToastData = {
+  id: number;
+  title: string;
+  message: string;
+};
+
+export type AddResult =
+  | { ok: true; entry: RosterEntry }
+  | { ok: false; message: string };

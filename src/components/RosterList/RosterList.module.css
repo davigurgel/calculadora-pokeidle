@@ -1,0 +1,23 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.caption {
+  margin: 2px 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}

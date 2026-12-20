@@ -1,0 +1,21 @@
+.frame {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-radius: 8px;
+}
+
+.image {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+
+.missing {
+  font-weight: 700;
+  color: var(--muted);
+}
