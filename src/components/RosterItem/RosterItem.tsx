@@ -75,14 +75,11 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
   return (
     <li className={styles.item}>
       <div className={styles.header}>
-        <TeamPokemonName candidate={candidate} />
+        <TeamPokemonName candidate={candidate} detail={rangeLabel(candidate.range)} />
         <span className={styles.power}>⚔ {formatNumber(candidate.power)}</span>
         {removeButton}
       </div>
-      <p className={styles.details}>
-        {rangeLabel(candidate.range)}
-        {scoreDetail && ` · ${scoreDetail}`}
-      </p>
+      {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
 
       <div className={styles.fields}>
         <label className={styles.field}>Nível
