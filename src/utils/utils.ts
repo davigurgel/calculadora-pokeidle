@@ -46,6 +46,17 @@ export const formatDifference = (value: number, locale: string): string => forma
 
 const parseNumber = (text: string): number => parseInt(text.replace(/[^\d]/g, ''), 10);
 
+// ---------- Nota da Calculadora ----------
+
+// A ficha escreve a nota com ponto decimal (6.647) em qualquer idioma; aqui ela sai como o idioma escreve.
+export const formatGrade = (grade: number, locale: string): string =>
+  grade.toLocaleString(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+// Wiki (Calculadora): dez faixas, uma por ponto de nota; nota bem no limite fica na faixa de baixo.
+export const GRADE_BANDS = 10;
+export const gradeBand = (grade: number): number =>
+  Math.min(GRADE_BANDS - 1, Math.max(0, Math.ceil(grade) - 1));
+
 // ---------- Réguas de nível ----------
 
 const compress = (level: number, exponent: number): number =>
@@ -101,6 +112,7 @@ export const parseFicha = (text: string): Pokemon | null => {
   const typesMatch = /—\s*(.+)$/.exec(speciesLine);
   const potencyMatch = /(?:Pot[eê]ncia|Potency):\s*P(\d)/i.exec(text);
   const powerMatch = /(?:Poder|Power) \(⚔\):\s*([\d.,]+)/i.exec(text);
+  const gradeMatch = /(?:Nota da Calculadora|Calculator Score|Nota de la Calculadora):\s*(\d+(?:\.\d+)?)/i.exec(text);
   const zMoveMatch = /Z-Move:\s*([^\n]*)/i.exec(text);
   return {
     level,
@@ -112,6 +124,7 @@ export const parseFicha = (text: string): Pokemon | null => {
     shiny: new RegExp(`Shiny:\\s*${YES}`, 'iu').test(text),
     potency: potencyMatch ? Number(potencyMatch[1]) : null,
     power: powerMatch ? parseNumber(powerMatch[1]) : null,
+    grade: gradeMatch ? Number(gradeMatch[1]) : null,
     zMove: zMoveMatch ? !/^\s*(nenhum|n[ãa]o|none|no|ninguno)\b/i.test(zMoveMatch[1]) : false,
     aoe: new RegExp(`(?:TM AoE|AoE TM):\\s*${YES}`, 'iu').test(text),
   };

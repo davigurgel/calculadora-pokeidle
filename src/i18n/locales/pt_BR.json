@@ -175,6 +175,7 @@
     "estimatedPower": "⚔ {{power, integer}}",
     "estimatedLabel": "Valor estimado",
     "estimatedPowerHint": "Estimativa do site: o ⚔ do ranking no nível com que ele luta nesta arena. Não é o Poder no PvP nem o Poder no PvE do card do jogo, que usam outra conta.",
+    "grade": "Nota da Calculadora",
     "form": {
       "ficha": "Ficha do pokemon",
       "tag": "Identificação (opcional)",

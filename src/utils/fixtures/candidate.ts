@@ -9,7 +9,7 @@ export const makeCandidate = (name: string, range: Range, stats: Partial<Stats>,
     entry: { id: name, text: name, tag: '', level, zMove: false, aoe: false, role: null },
     pokemon: {
       level, stats: full, baseStats: full, name, dexNumber: null, types: [], shiny: false,
-      potency: null, power: null, zMove: false, aoe: false,
+      potency: null, power: null, grade: null, zMove: false, aoe: false,
     },
     level,
     role: range === 0 ? 'tank' : 'carry',

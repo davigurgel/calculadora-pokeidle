@@ -16,5 +16,16 @@
     0 12px 32px rgb(0 0 0 / 16%),
     0 2px 6px rgb(0 0 0 / 8%);
   --flag-outline: rgb(0 0 0 / 15%);
+  /* Cores da nota (0–1 até 9–10): as do jogo escurecidas para ler no fundo claro. */
+  --grade-0: #6b7280;
+  --grade-1: #b83232;
+  --grade-2: #b85a0c;
+  --grade-3: #2f7d4a;
+  --grade-4: #2a8f58;
+  --grade-5: #0c8f4f;
+  --grade-6: #7656d0;
+  --grade-7: #8a2fd0;
+  --grade-8: #c2478a;
+  --grade-9: #d4136f;
   color-scheme: light;
 }

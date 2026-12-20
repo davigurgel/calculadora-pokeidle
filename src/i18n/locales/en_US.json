@@ -173,6 +173,7 @@
     "estimatedPower": "⚔ {{power, integer}}",
     "estimatedLabel": "Estimated value",
     "estimatedPowerHint": "The site's estimate: the ranking ⚔ at the level it fights at in this arena. It isn't the PvP Power or the PvE Power on the game's card, which use a different formula.",
+    "grade": "Calculator Score",
     "form": {
       "ficha": "Pokemon sheet",
       "tag": "Label (optional)",
