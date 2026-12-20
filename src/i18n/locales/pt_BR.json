@@ -172,7 +172,8 @@
     "freeSlot": "Livre",
     "hunter": "Caçador",
     "melee": "🗡️ corpo a corpo",
-    "estimatedPower": "⚔ estimado {{power, integer}}",
+    "estimatedPower": "⚔ {{power, integer}}",
+    "estimatedLabel": "Valor estimado",
     "estimatedPowerHint": "Estimativa do site: o ⚔ do ranking no nível com que ele luta nesta arena. Não é o Poder no PvP nem o Poder no PvE do card do jogo, que usam outra conta.",
     "form": {
       "ficha": "Ficha do pokemon",
@@ -201,7 +202,7 @@
       "huntHeading": "Melhor para a hunt",
       "heading": "Time sugerido {{where}}",
       "huntCaption": "Na hunt só o pokemon ativo luta. Quem tem AoE limpa o bando de uma vez, então o ⚔ dele conta pelo bando inteiro.",
-      "caption": "⚔ estimado: o ⚔ do ranking no nível com que cada um luta nesta arena. Serve para comparar os seus pokemon entre si; não é o Poder no PvP do card do jogo.",
+      "caption": "O ⚔ é um valor estimado: o do ranking no nível com que cada um luta nesta arena. Serve para comparar os seus pokemon entre si; não é o Poder no PvP do card do jogo.",
       "fightsAs": "{{level}}, luta como {{fighting, integer}}",
       "missing_one": "Falta {{count}} pokemon para fechar o time de {{size}}.",
       "missing_many": "Faltam {{count}} pokemon para fechar o time de {{size}}.",
@@ -304,7 +305,7 @@
     "notes": [
       "A lista fica salva neste navegador. Ela não vai para a sua conta do jogo nem para outros aparelhos.",
       "As imagens dos pokemon vêm do projeto PokeAPI, pelo número da Pokédex da ficha. Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
-      "O ⚔ estimado parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemon entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
+      "O ⚔ dos cards é um valor estimado. Ele parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemon entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
       "Na hunt só o pokemon ativo luta, então o site aponta um único caçador. A wiki diz que o TM AoE acerta tudo numa área 11×11 e que o golpe em área limpa um bando, por isso quem tem AoE pontua o ⚔ vezes o número de selvagens por bando. A wiki não diz o tamanho do bando: o padrão é 5 e você ajusta no campo. A composição não vale na hunt.",
       "O alcance segue a regra do tabuleiro do PvP: folga = SP.ATK − o maior entre ATK e HP, pelos stats base da espécie. Folga zero ou negativa é corpo a corpo; de 1 a 24, 2 casas; de 25 a 49, 3; 50 ou mais, 4.",
       "A função sugerida é Carry para quem ataca à distância. No corpo a corpo, é Tank quem defende mais do que bate (média de HP, DEF e SP.DEF acima do maior ataque) e Bruiser quem bate mais. Você pode trocar a função de qualquer pokemon.",

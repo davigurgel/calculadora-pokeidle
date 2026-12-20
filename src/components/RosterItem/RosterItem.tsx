@@ -7,6 +7,7 @@ import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import TrashIcon from '../TrashIcon/TrashIcon';
+import EstimatedPower from '../EstimatedPower/EstimatedPower';
 import styles from './RosterItem.module.css';
 
 type RosterItemProps = {
@@ -81,7 +82,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
         <div className={styles.body}>
           <div className={styles.header}>
             <TeamPokemonName candidate={candidate} detail={rangeLabel(candidate.range, t)} />
-            <span className={styles.power} title={t('team.estimatedPowerHint')}>{t('team.estimatedPower', { power: candidate.power })}</span>
+            <EstimatedPower power={candidate.power} className={styles.power} />
             {removeButton}
           </div>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}

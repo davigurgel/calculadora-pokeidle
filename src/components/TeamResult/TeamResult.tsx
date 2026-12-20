@@ -6,6 +6,7 @@ import { arenaLevel } from '../../utils/utils';
 import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
+import EstimatedPower from '../EstimatedPower/EstimatedPower';
 import styles from './TeamResult.module.css';
 
 type TeamResultProps = {
@@ -47,7 +48,7 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
         </p>
         {scoreDetail && <p className={styles.score}>{scoreDetail}</p>}
       </div>
-      <span className={styles.power} title={t('team.estimatedPowerHint')}>{t('team.estimatedPower', { power: candidate.power })}</span>
+      <EstimatedPower power={candidate.power} className={styles.power} />
     </li>
   );
 };
