@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './RosterForm.module.css';
 
 type RosterFormProps = {
@@ -8,6 +9,7 @@ type RosterFormProps = {
 };
 
 const RosterForm = ({ onAdd, onCancel }: RosterFormProps) => {
+  const { t } = useTranslation();
   const [text, setText] = useState('');
   const [tag, setTag] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -20,24 +22,24 @@ const RosterForm = ({ onAdd, onCancel }: RosterFormProps) => {
 
   return (
     <form onSubmit={submit}>
-      <label className={styles.field}>Ficha do pokemon
+      <label className={styles.field}>{t('team.form.ficha')}
         <textarea
           className={styles.text} rows={10} spellCheck={false} data-autofocus
-          placeholder="Cole aqui a ficha do pokemon (botão Copiar p/ ChatGPT do jogo)"
+          placeholder={t('common.pastePlaceholder')}
           value={text} onChange={(event) => setText(event.target.value)}
         />
       </label>
-      <label className={styles.field}>Identificação (opcional)
+      <label className={styles.field}>{t('team.form.tag')}
         <input
           className={styles.tag} type="text" maxLength={24}
-          placeholder="Ex.: P3, time da guerra"
+          placeholder={t('team.form.tagPlaceholder')}
           value={tag} onChange={(event) => setTag(event.target.value)}
         />
       </label>
       {error && <p role="alert" className={styles.error}>{error}</p>}
       <div className={styles.actions}>
-        <button type="button" className={styles.cancel} onClick={onCancel}>Cancelar</button>
-        <button type="submit" className={styles.add} disabled={!text.trim()}>Adicionar à lista</button>
+        <button type="button" className={styles.cancel} onClick={onCancel}>{t('common.cancel')}</button>
+        <button type="submit" className={styles.add} disabled={!text.trim()}>{t('team.form.submit')}</button>
       </div>
     </form>
   );

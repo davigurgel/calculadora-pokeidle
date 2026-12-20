@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { MouseEvent, SyntheticEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './ConfirmDialog.module.css';
 
 type ConfirmDialogProps = {
@@ -13,6 +14,7 @@ type ConfirmDialogProps = {
 
 // Usa o <dialog> nativo: ele prende o foco dentro da janela e fecha com Esc.
 const ConfirmDialog = ({ open, title, message, confirmLabel, onConfirm, onCancel }: ConfirmDialogProps) => {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const messageId = useId();
@@ -44,7 +46,7 @@ const ConfirmDialog = ({ open, title, message, confirmLabel, onConfirm, onCancel
         <h2 id={titleId} className={styles.title}>{title}</h2>
         <p id={messageId} className={styles.message}>{message}</p>
         <div className={styles.actions}>
-          <button type="button" className={styles.cancel} onClick={onCancel} autoFocus>Cancelar</button>
+          <button type="button" className={styles.cancel} onClick={onCancel} autoFocus>{t('common.cancel')}</button>
           <button type="button" className={styles.danger} onClick={onConfirm}>{confirmLabel}</button>
         </div>
       </div>

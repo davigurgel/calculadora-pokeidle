@@ -1,0 +1,43 @@
+# Gengar — ficha de PokeIdle
+
+Ficha de un pokemon de PokeIdle, un MMO idle de pokemon. Los números son los del juego, que tiene reglas propias: usa la regla de cálculo del final de esta ficha, y no la de los juegos oficiales.
+
+## El pokemon
+
+- Especie: Gengar (#94) — GHOST / POISON
+- Shiny: sí
+- Nivel: 1,276
+- Potencia: P1 (sin bonus)
+- Calidad: 1.461 (mejor que el 90% de los nacimientos)
+- IV total: 127 de 192
+- Nota de la Calculadora: 6.647 de 10 (Poderoso)
+- Poder (⚔): 8,533
+- HP de combate: 68,484 (el HP del stat × 12)
+
+## Stats
+
+| Stat | Base de la especie | IV (1–32) | Stat actual (nivel 1,276) |
+|---|---|---|---|
+| HP | 60 | 22 | 5,707 |
+| ATK | 65 | 19 | 5,340 |
+| DEF | 60 | 27 | 5,910 |
+| SP.ATK | 130 | 20 | 8,813 |
+| SP.DEF | 75 | 22 | 6,169 |
+| SPD | 110 | 17 | 7,902 |
+| Total | 500 | 127 | 39,841 |
+
+## TMs y Z-Move
+
+- Z-Move: ninguno (sin TM elemental)
+- TM AoE: no
+
+## Cómo calcula el juego
+
+- Stat = (base + refinado + 2 × IV) × (nivel ÷ 100) × calidad^exponente × potencia × shiny × legendario
+- Exponente de la calidad: 0.95 en HP y SPD; 0.8 en ATK, DEF, SP.ATK y SP.DEF
+- Potencia: P1 ×1 · P2 ×1.05 · P3 ×1.1 · P4 ×1.25 · P5 ×2
+- Shiny: ×3 en todos los stats
+- Legendario o Mítico: ×4 en todos los stats (por especie)
+- IV: de 1 a 32 por stat (6 a 192 en total) · Calidad: de 0.8 a 1.8
+- El refinado es el "+N" comprado con piedras: suma en la base, antes del IV y de todo multiplicador.
+- La Nota de la Calculadora va de 0 a 10 DENTRO de la especie: 0 es su peor nacimiento posible, 10 es P5 + shiny + IV máximo. Evolucionar nunca baja la nota. Los legendarios no tienen nota.

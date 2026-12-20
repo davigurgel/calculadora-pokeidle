@@ -1,0 +1,43 @@
+# Gengar — PokeIdle sheet
+
+Sheet of a pokemon from PokeIdle, an idle pokemon MMO. The numbers are the game's own, and it has its own rules: use the calculation rule at the end of this sheet, not the one from the official games.
+
+## The pokemon
+
+- Species: Gengar (#94) — GHOST / POISON
+- Shiny: yes
+- Level: 1,276
+- Potency: P1 (no bonus)
+- Quality: 1.461 (better than 90% of births)
+- Total IV: 127 of 192
+- Calculator Score: 6.647 of 10 (Powerful)
+- Power (⚔): 8,533
+- Battle HP: 68,484 (the HP stat × 12)
+
+## Stats
+
+| Stat | Species base | IV (1–32) | Current stat (level 1,276) |
+|---|---|---|---|
+| HP | 60 | 22 | 5,707 |
+| ATK | 65 | 19 | 5,340 |
+| DEF | 60 | 27 | 5,910 |
+| SP.ATK | 130 | 20 | 8,813 |
+| SP.DEF | 75 | 22 | 6,169 |
+| SPD | 110 | 17 | 7,902 |
+| Total | 500 | 127 | 39,841 |
+
+## TMs and Z-Move
+
+- Z-Move: none (no elemental TM)
+- AoE TM: no
+
+## How the game calculates
+
+- Stat = (base + refine + 2 × IV) × (level ÷ 100) × quality^exponent × potency × shiny × legendary
+- Quality exponent: 0.95 on HP and SPD; 0.8 on ATK, DEF, SP.ATK and SP.DEF
+- Potency: P1 ×1 · P2 ×1.05 · P3 ×1.1 · P4 ×1.25 · P5 ×2
+- Shiny: ×3 on every stat
+- Legendary or Mythical: ×4 on every stat (by species)
+- IV: 1 to 32 per stat (6 to 192 in total) · Quality: 0.8 to 1.8
+- Refine is the "+N" bought with stones: it adds to the base, before the IV and every multiplier.
+- The Calculator Score goes from 0 to 10 WITHIN the species: 0 is its worst possible birth, 10 is P5 + shiny + max IV. Evolving never lowers the score. Legendaries have no score.

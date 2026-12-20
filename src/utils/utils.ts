@@ -1,5 +1,6 @@
+import type { TFunction } from 'i18next';
 import type {
-  Arena, ArenaRule, Card, CardStatus, CombatStat, Comparison, Entry, LevelMode, Pokemon, RankingItem, Row, Stat, StatCell, TabId, Verdict,
+  Arena, Card, CardStatus, CombatStat, Comparison, Entry, LevelMode, Pokemon, RankingItem, Row, Stat, StatCell, TabId, Verdict,
 } from './types';
 
 // ---------- Constantes ----------
@@ -14,35 +15,10 @@ export const LEVEL_CAP = 150;
 export const PVP_EXPONENT = 0.45; // PvP, Ginásio, Mundial: dobrar o nível rende +37% (1.000 conta 352)
 export const GUILD_WAR_EXPONENT = 0.2; // Guerra de Guilds: dobrar o nível rende +15% (1.000 conta 219)
 
-export const ARENAS: Record<Arena, ArenaRule> = {
-  hunt: {
-    label: 'Hunt (nível inteiro)',
-    where: 'na hunt',
-    short: 'na hunt',
-  },
-  pvp: {
-    label: 'PvP Ranqueado, Ginásio e Mundial (comprimido acima do 150)',
-    where: 'no PvP Ranqueado, Ginásio e Mundial',
-    short: 'no PvP',
-  },
-  guerra: {
-    label: 'Guerra de Guilds (comprime mais acima do 150)',
-    where: 'na Guerra de Guilds',
-    short: 'na Guerra',
-  },
-  showdown: {
-    label: 'Showdown (teto no nível 150)',
-    where: 'no Showdown',
-    short: 'no Showdown',
-  },
-};
+// Os nomes de cada arena ficam nos textos traduzidos (arenas.<id>).
+export const ARENA_IDS: Arena[] = ['hunt', 'pvp', 'guerra', 'showdown'];
 
-export const ARENA_OPTIONS = (Object.keys(ARENAS) as Arena[]).map((value) => ({ value, label: ARENAS[value].label }));
-
-export const LEVEL_MODES: { value: LevelMode; label: string }[] = [
-  { value: 'ficha', label: 'O nível de cada ficha' },
-  { value: 'igual', label: 'Todos no mesmo nível' },
-];
+export const LEVEL_MODE_IDS: LevelMode[] = ['ficha', 'igual'];
 
 export const emptyCard = (): Card => ({ text: '', tag: '' });
 
@@ -50,25 +26,23 @@ export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
 
 // ---------- Abas ----------
 
-export const TABS: { id: TabId; label: string }[] = [
-  { id: 'comparar', label: 'Comparar pokemon' },
-  { id: 'xp', label: 'Calcular XP' },
-  { id: 'time', label: 'Montar time' },
-];
+export const TAB_IDS: TabId[] = ['comparar', 'xp', 'time'];
 
 export const tabFromHash = (hash: string): TabId => {
   const id = hash.replace(/^#/, '');
-  return TABS.some((tab) => tab.id === id) ? (id as TabId) : 'comparar';
+  return TAB_IDS.find((tabId) => tabId === id) ?? 'comparar';
 };
 
 // ---------- Formatação ----------
 
-export const formatNumber = (value: number): string => Math.round(value).toLocaleString('pt-BR');
+// O idioma decide o separador: 1.273 em pt-BR e es-ES, 1,273 em en-US.
+export const formatNumber = (value: number, locale: string): string => Math.round(value).toLocaleString(locale);
 
-export const formatPercent = (value: number, digits = 0): string => value.toFixed(digits).replace('.', ',');
+export const formatPercent = (value: number, locale: string, digits = 0): string =>
+  value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 // Diferenças pequenas ganham uma casa decimal para não aparecerem como "0%".
-export const formatDifference = (value: number): string => formatPercent(value, value < 10 ? 1 : 0);
+export const formatDifference = (value: number, locale: string): string => formatPercent(value, locale, value < 10 ? 1 : 0);
 
 const parseNumber = (text: string): number => parseInt(text.replace(/[^\d]/g, ''), 10);
 
@@ -100,8 +74,13 @@ export const realLevelFor = (arena: Arena, fightingLevel: number): number | null
 
 const isStat = (value: string): value is Stat => (ALL_STATS as string[]).includes(value);
 
+// A ficha sai no idioma do jogo: os rótulos valem em português, inglês e espanhol
+// ("Nível:" / "Level:" / "Nivel:"); os números saem sempre no padrão americano (1,276).
+// O "í" de "sí" não conta como letra para o \b do JavaScript, por isso o lookahead.
+const YES = '(?:sim|yes|s[ií])(?![\\p{L}\\d])';
+
 export const parseFicha = (text: string): Pokemon | null => {
-  const levelMatch = /N[ií]vel:\s*([\d.,]+)/i.exec(text);
+  const levelMatch = /(?:N[ií]vel|Level):\s*([\d.,]+)/i.exec(text);
   if (!levelMatch) return null;
   const level = parseNumber(levelMatch[1]);
   const stats: Partial<Record<Stat, number>> = {};
@@ -116,12 +95,12 @@ export const parseFicha = (text: string): Pokemon | null => {
     }
   }
   if (!level || ALL_STATS.some((stat) => !(stat in stats))) return null;
-  const speciesLine = (/Esp[eé]cie:\s*([^\n]*)/i.exec(text)?.[1] ?? '').trim();
+  const speciesLine = (/(?:Esp[eé]cie|Species):\s*([^\n]*)/i.exec(text)?.[1] ?? '').trim();
   const name = /^[^(—\n]+/.exec(speciesLine)?.[0].trim() || 'Pokemon';
   const dexMatch = /\(#(\d+)\)/.exec(speciesLine);
   const typesMatch = /—\s*(.+)$/.exec(speciesLine);
-  const potencyMatch = /Pot[eê]ncia:\s*P(\d)/i.exec(text);
-  const powerMatch = /Poder \(⚔\):\s*([\d.,]+)/i.exec(text);
+  const potencyMatch = /(?:Pot[eê]ncia|Potency):\s*P(\d)/i.exec(text);
+  const powerMatch = /(?:Poder|Power) \(⚔\):\s*([\d.,]+)/i.exec(text);
   const zMoveMatch = /Z-Move:\s*([^\n]*)/i.exec(text);
   return {
     level,
@@ -130,24 +109,24 @@ export const parseFicha = (text: string): Pokemon | null => {
     name,
     dexNumber: dexMatch ? Number(dexMatch[1]) : null,
     types: typesMatch ? typesMatch[1].split('/').map((type) => type.trim()).filter(Boolean) : [],
-    shiny: /Shiny:\s*sim/i.test(text),
+    shiny: new RegExp(`Shiny:\\s*${YES}`, 'iu').test(text),
     potency: potencyMatch ? Number(potencyMatch[1]) : null,
     power: powerMatch ? parseNumber(powerMatch[1]) : null,
-    zMove: zMoveMatch ? !/^\s*(nenhum|não|nao)\b/i.test(zMoveMatch[1]) : false,
-    aoe: /TM AoE:\s*sim/i.test(text),
+    zMove: zMoveMatch ? !/^\s*(nenhum|n[ãa]o|none|no|ninguno)\b/i.test(zMoveMatch[1]) : false,
+    aoe: new RegExp(`(?:TM AoE|AoE TM):\\s*${YES}`, 'iu').test(text),
   };
 };
 
 export const parseCard = (card: Card): Pokemon | null => (card.text.trim() ? parseFicha(card.text) : null);
 
-export const cardStatus = (card: Card): CardStatus => {
-  if (!card.text.trim()) return { ok: false, text: 'Aguardando a ficha.' };
+export const cardStatus = (card: Card, translate: TFunction): CardStatus => {
+  if (!card.text.trim()) return { ok: false, text: translate('compare.status.waiting') };
   const pokemon = parseFicha(card.text);
-  if (!pokemon) return { ok: false, text: 'Não achei o nível e os 6 stats. Cole a ficha inteira.' };
+  if (!pokemon) return { ok: false, text: translate('compare.status.invalid') };
   const tag = card.tag.trim();
   const shiny = pokemon.shiny ? ' ✨' : '';
   const tagText = tag ? ` (${tag})` : '';
-  return { ok: true, text: `${pokemon.name}${shiny}${tagText} · Nv ${formatNumber(pokemon.level)}` };
+  return { ok: true, text: `${pokemon.name}${shiny}${tagText} · ${translate('common.levelShort', { level: pokemon.level })}` };
 };
 
 // ---------- Comparação ----------

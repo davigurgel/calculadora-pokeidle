@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Arena, Card, LevelMode } from '../../utils/types';
 import { compare, emptyCard } from '../../utils/utils';
 import CardList from '../CardList/CardList';
@@ -8,6 +9,7 @@ import Results from '../Results/Results';
 import styles from './ComparePage.module.css';
 
 const ComparePage = () => {
+  const { t } = useTranslation();
   const [cards, setCards] = useState<Card[]>([emptyCard(), emptyCard(), emptyCard()]);
   const [arena, setArena] = useState<Arena>('pvp');
   const [levelMode, setLevelMode] = useState<LevelMode>('ficha');
@@ -26,10 +28,7 @@ const ComparePage = () => {
 
   return (
     <>
-      <p className={styles.intro}>
-        Cole a ficha de cada pokemon e compare os stats com a régua de nível de cada lugar do jogo: hunt, PvP, Guerra
-        de Guilds ou Showdown.
-      </p>
+      <p className={styles.intro}>{t('compare.intro')}</p>
       <Controls
         arena={arena} setArena={setArena}
         levelMode={levelMode} setLevelMode={setLevelMode}

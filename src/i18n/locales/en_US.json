@@ -1,0 +1,243 @@
+{
+  "app": {
+    "title": "PokeIdle Calculator",
+    "subtitle": "Compare pokemon, work out your XP and build your team in <game>PokeIdle (pokeidle.io)</game>.",
+    "toolsLabel": "Tools",
+    "rootMissing": "Element #root not found in index.html"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "tabs": {
+    "comparar": "Compare pokemon",
+    "xp": "XP calculator",
+    "time": "Build a team"
+  },
+  "arenas": {
+    "hunt": {
+      "label": "Hunt (full level)",
+      "where": "in the hunt",
+      "short": "in the hunt"
+    },
+    "pvp": {
+      "label": "Ranked PvP, Gym and World Championship (compressed above 150)",
+      "where": "in Ranked PvP, Gym and World Championship",
+      "short": "in PvP"
+    },
+    "guerra": {
+      "label": "Guild War (compresses more above 150)",
+      "where": "in the Guild War",
+      "short": "in the Guild War"
+    },
+    "showdown": {
+      "label": "Showdown (capped at level 150)",
+      "where": "in the Showdown",
+      "short": "in the Showdown"
+    }
+  },
+  "common": {
+    "level": "Level",
+    "levelShort": "Lv {{level, integer}}",
+    "tag": "Label",
+    "cancel": "Cancel",
+    "close": "Close",
+    "closeNotice": "Close notice",
+    "moreInfo": "More information",
+    "remove": "Remove",
+    "undo": "Undo",
+    "pokemonNumber": "Pokemon {{number}}",
+    "pastePlaceholder": "Paste the pokemon sheet here (the game's Copy for ChatGPT button)"
+  },
+  "compare": {
+    "intro": "Paste each pokemon's sheet and compare their stats on the level scale of each place in the game: hunt, PvP, Guild War or Showdown.",
+    "arena": "Where it will fight",
+    "levelMode": "Level used",
+    "levelModes": {
+      "ficha": "Each sheet's own level",
+      "igual": "Everyone at the same level"
+    },
+    "tagPlaceholder": "Label (e.g. alt, lv 397, P3)",
+    "addCard": "Add pokemon",
+    "status": {
+      "waiting": "Waiting for the sheet.",
+      "invalid": "Couldn't find the level and the 6 stats. Paste the whole sheet."
+    },
+    "hintPaste": "Paste at least one sheet to see the numbers.",
+    "hintLevel": "Enter the level to compare at.",
+    "verdict": {
+      "best": "Best {{where}}",
+      "tie": "Practically tied with <second/>: only {{gap}}% apart in total power.",
+      "lead": "Has {{gap}}% more total power than the runner-up, <second/>."
+    },
+    "ranking": {
+      "heading": "Ranking",
+      "caption": "Total power is the sum of HP, ATK, DEF, SP.ATK and SP.DEF.",
+      "position": "#{{position}}",
+      "fightsAs": "{{level}} (fights as {{fighting, integer}} {{where}})",
+      "behind": "{{percent}}% below #1",
+      "unreachable": "can't reach #1, not even at the level 150 cap",
+      "match": "would tie with #1 at Lv {{level, integer}}",
+      "leads": "Best at:",
+      "noLeads": "Not the best at any stat."
+    },
+    "table": {
+      "heading": "Stats side by side",
+      "caption": "★ marks the highest value in each column. The % shows how far below it each one is.",
+      "position": "Pos.",
+      "pokemon": "Pokemon",
+      "total": "Total power",
+      "top": "highest value"
+    },
+    "notes": [
+      "In the game, stat = (base + 2 × IV) × level/100 × quality^exponent × multiplier. Since the stat is proportional to the level, the calculator scales the sheet's stat by the level the pokemon fights at. That already includes quality, IV, refine, potency, shiny and legendary.",
+      "Every arena counts the full level up to 150. Above that: in the hunt it stays whole; in Ranked PvP, Gym and World Championship it is compressed by 150 × (level ÷ 150)^0.45 (1,000 counts as 352, and doubling the level gives +37%); in the Guild War it compresses more, by 150 × (level ÷ 150)^0.2 (1,000 counts as 219, and doubling gives +15%); in the Showdown it is capped at 150.",
+      "Total power is the sum of HP, ATK, DEF, SP.ATK and SP.DEF; the SPD stat doesn't enter combat. It doesn't take types, moves, range or passives into account."
+    ]
+  },
+  "xp": {
+    "intro": "See how much XP is left until a level and how long it takes at your current pace. Use the XP per hour from the game's Session panel.",
+    "who": "Who is leveling up",
+    "targets": {
+      "treinador": "Trainer",
+      "pokemon": "Pokemon"
+    },
+    "currentLevel": "Current level",
+    "currentLevelPlaceholder": "e.g. 397",
+    "xpInLevel": "XP already earned in this level",
+    "targetLevel": "Target level",
+    "targetLevelPlaceholder": "e.g. 500",
+    "xpPerHour": "XP per hour",
+    "xpPerHourPlaceholder": "from the Session panel",
+    "activeBonuses": "Bonuses on right now (already in your XP per hour)",
+    "atrasadosTarget": "Late Joiner Boost target",
+    "atrasadosTargetSimulate": "Late Joiner Boost target (to simulate)",
+    "atrasadosTargetPlaceholder": "level of #1,000 in the ranking",
+    "bonuses": {
+      "xpBoost": "XP Boost (+50%)",
+      "xpBoostPokemon": "Pokemon XP Boost (+50%)",
+      "vip": "VIP (+50%)",
+      "guild": "Guild Boost (+10%)",
+      "twitch": "Twitch Bonus (+15%)",
+      "kick": "Kick Bonus (+15%)",
+      "sacrificio": "Sacrifice Boost (+20%)",
+      "atrasados": "Late Joiner Boost (×500 / ×10)"
+    },
+    "errors": {
+      "currentLevel": "Enter your current level.",
+      "targetLevel": "The target level must be higher than the current one.",
+      "xpInLevel": "The XP within the level is more than Lv {{level, integer}} requires ({{xp, integer}}).",
+      "xpPerHour": "Enter your XP per hour.",
+      "atrasadosTarget": "Enter the Late Joiner Boost target level."
+    },
+    "duration": {
+      "lessThanMinute": "less than 1 min",
+      "minutes": "{{minutes, integer}} min",
+      "hours": "{{hours, integer}} h",
+      "hoursMinutes": "{{hours, integer}} h {{minutes, integer}} min",
+      "days_one": "{{days, integer}} day",
+      "days_other": "{{days, integer}} days",
+      "daysHours": "{{days}} and {{hours, integer}} h"
+    },
+    "result": {
+      "until": "Until Lv {{level, integer}}",
+      "missing_one": "{{xp, integer}} XP to go ({{count, integer}} level), at your current XP per hour.",
+      "missing_other": "{{xp, integer}} XP to go ({{count, integer}} levels), at your current XP per hour.",
+      "nextLevel": "Next level (Lv {{level, integer}}): {{xp, integer}} XP to go, about {{time}}.",
+      "atrasados": "With the Late Joiner Boost: ×500 up to Lv {{cut, integer}}, ×10 up to Lv {{target, integer}} and, after that, no boost.",
+      "whatIfHeading": "What if I turn on one more bonus?",
+      "whatIfCaption": "Each row adds only that bonus to the ones you already have on.",
+      "bonus": "Bonus",
+      "timeWith": "Time with it",
+      "saves": "Saves"
+    },
+    "notes": [
+      "The curve is the wiki's: total XP to reach level L = round(50/3 × (L³ − 6L² + 17L − 12)). It has no cap, and each level costs more than the one before.",
+      "The time assumes your XP per hour stays the same until the end. In practice it goes up when you move to higher hunts, so the real time tends to be shorter.",
+      "Bonuses multiply, they don't add up: VIP + XP Boost gives 2.25×. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon. The Late Joiner Boost is ×500 up to Lv 3,000 and ×10 from there to the target (the level of #1,000 in the ranking, which changes every day).",
+      "A pokemon can only take the field if it is at most 5 levels above the trainer. Fainting to wild pokemon costs 10% of the XP of the trainer's current level (with the Late Joiner Boost, it costs nothing)."
+    ]
+  },
+  "team": {
+    "intro": "Add your pokemon by pasting each one's sheet. The site builds the team of 5 with the composition you choose and tells you what level each one needs to get in. In the hunt, where only the active pokemon fights, it points out the best hunter.",
+    "notSaved": "This browser didn't allow saving: the list only lasts while the page is open.",
+    "add": "Add pokemon",
+    "arena": "Where the team will fight",
+    "freeSlot": "Free",
+    "hunter": "Hunter",
+    "melee": "🗡️ melee",
+    "form": {
+      "ficha": "Pokemon sheet",
+      "tag": "Label (optional)",
+      "tagPlaceholder": "E.g. P3, guild war team",
+      "submit": "Add to the list"
+    },
+    "errors": {
+      "invalid": "Couldn't find the level and the 6 stats. Paste the whole sheet.",
+      "duplicate": "That sheet is already on the list."
+    },
+    "composition": {
+      "legend": "Team composition (5 slots)",
+      "less": "One fewer {{role}} slot",
+      "more": "One more {{role}} slot",
+      "anyRole": "any role",
+      "default": "Default: 1 Tank, 2 Bruisers, 2 Carries",
+      "strongest": "Just the 5 strongest"
+    },
+    "band": {
+      "label": "Wild pokemon per pack (for AoE)",
+      "hint": "The wiki doesn't say how many come in a pack. Adjust it to what you see in the game."
+    },
+    "result": {
+      "empty": "Add pokemon to the list to build the team.",
+      "huntHeading": "Best for the hunt",
+      "heading": "Suggested team {{where}}",
+      "huntCaption": "In the hunt only the active pokemon fights. Whoever has AoE clears the pack in one go, so their ⚔ counts for the whole pack.",
+      "caption": "Power (⚔) at the level each one fights at in this arena.",
+      "fightsAs": "{{level}}, fights as {{fighting, integer}}",
+      "missing_one": "{{count}} more pokemon needed to fill the team of {{size}}.",
+      "missing_other": "{{count}} more pokemon needed to fill the team of {{size}}.",
+      "outOfRoleLabel": "Why out of role?",
+      "outOfRole": "Out of role: there was no {{slot}} left on the list, so the {{slot}} slot went to the strongest one left, a {{own}}.",
+      "huntScore": "⚔ {{power, integer}} × {{band}} in the pack (AoE) = {{score, integer}}"
+    },
+    "list": {
+      "heading": "Your list ({{count}})",
+      "caption": "Change the level, role, Z-Move or AoE whenever you like: the team and the suggestions update right away.",
+      "unreadable": "Couldn't read this sheet. Remove it and paste it again.",
+      "thisFicha": "this sheet",
+      "removeLabel": "Remove {{name}} from the list",
+      "removeTitle": "Remove from the list",
+      "confirmTitle": "Remove from the list?",
+      "confirmMessage": "{{name}} will leave your list. Right after, a notice lets you undo it for a few seconds.",
+      "removed": "left the list.",
+      "role": "Role",
+      "automatic": "Automatic ({{role}})",
+      "aoe": "AoE TM"
+    },
+    "advice": {
+      "inTeam": "In the team.",
+      "huntBest": "Best for the hunt.",
+      "huntEnters": "Needs Lv {{level, integer}} to become the best for the hunt, replacing {{names, list}}.",
+      "enters": "Needs Lv {{level, integer}} to get in, replacing {{names, list}}.",
+      "blocked": "Can't fight in the Showdown: {{reasons, list}}.",
+      "neverShowdown": "Doesn't make the team, not even at the Showdown's level 150 cap.",
+      "never": "The composition has no {{role}} slot: it doesn't get in at any level."
+    },
+    "blockers": {
+      "shiny": "shiny",
+      "p5": "P5",
+      "outland": "Outland variant",
+      "zMove": "Z-Move",
+      "aoe": "AoE TM"
+    },
+    "notes": [
+      "The list is saved in this browser. It doesn't go to your game account or to other devices.",
+      "The pokemon images come from the PokeAPI project, by the sheet's Pokédex number. Outland variants have no image there and show a \"?\".",
+      "Power is the sheet's ⚔. Since ⚔ = level × 10 × score, it grows with the level and follows each arena's level scale. A sheet without ⚔ uses the sum of HP, ATK, DEF, SP.ATK and SP.DEF. Z-Move and AoE break ties between equal powers.",
+      "In the hunt only the active pokemon fights, so the site points out a single hunter. The wiki says the AoE TM hits everything in an 11×11 area and that an area attack clears a pack, so whoever has AoE scores their ⚔ times the number of wild pokemon per pack. The wiki doesn't give the pack size: the default is 5 and you can adjust it in the field. The composition doesn't apply in the hunt.",
+      "Range follows the PvP board rule: slack = SP.ATK − the higher of ATK and HP, from the species' base stats. Zero or negative slack is melee; 1 to 24, 2 squares; 25 to 49, 3; 50 or more, 4.",
+      "The suggested role is Carry for ranged attackers. In melee, Tank is whoever defends more than they hit (average of HP, DEF and SP.DEF above their highest attack) and Bruiser is whoever hits harder. You can change any pokemon's role.",
+      "The Showdown excludes shiny, P5, legendary and mythical, Outland variants, and pokemon with a Z-Move or AoE TM. The sheet doesn't say whether a pokemon is legendary, so that case isn't filtered."
+    ]
+  }
+}

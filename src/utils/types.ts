@@ -4,11 +4,6 @@ export type Arena = 'hunt' | 'pvp' | 'guerra' | 'showdown';
 // Qual nível entra na conta: o de cada ficha ou um nível igual para todos.
 export type LevelMode = 'ficha' | 'igual';
 
-export type ArenaRule = {
-  label: string;
-  where: string;
-  short: string;
-};
 
 export type CombatStat = 'HP' | 'ATK' | 'DEF' | 'SP.ATK' | 'SP.DEF';
 export type Stat = CombatStat | 'SPD';
@@ -102,7 +97,6 @@ export type BonusId = 'xpBoost' | 'xpBoostPokemon' | 'vip' | 'guild' | 'twitch' 
 
 export type XpBonus = {
   id: BonusId;
-  label: string;
   multiplier: number;
   appliesTo: XpTarget[];
 };
@@ -145,9 +139,14 @@ export type XpPlan = {
   whatIf: WhatIf[];
 };
 
+export type XpErrorReason = 'currentLevel' | 'targetLevel' | 'xpInLevel' | 'xpPerHour' | 'atrasadosTarget';
+
+// Os utils não escrevem texto: o erro diz o motivo, e a tela traduz (xp.errors.<reason>).
 export type XpError = {
   ok: false;
-  message: string;
+  reason: XpErrorReason;
+  level?: number;
+  xp?: number;
 };
 
 // ---------- Time ----------
@@ -185,7 +184,7 @@ export type TeamCandidate = {
   range: Range;
   power: number;
   score: number; // o que decide a ordem: o ⚔, ou ⚔ × bando com AoE na hunt
-  blockers: string[];
+  blockers: ShowdownBlocker[];
 };
 
 export type TeamMember = {
@@ -197,7 +196,7 @@ export type TeamMember = {
 export type Advice =
   | { kind: 'inTeam' }
   | { kind: 'enters'; level: number; replaces: TeamCandidate[] }
-  | { kind: 'blocked'; reasons: string[] }
+  | { kind: 'blocked'; reasons: ShowdownBlocker[] }
   | { kind: 'never' };
 
 export type TeamPlan = {
@@ -219,6 +218,11 @@ export type ToastData = {
   message: string;
 };
 
+export type AddErrorReason = 'invalid' | 'duplicate';
+
 export type AddResult =
   | { ok: true; entry: RosterEntry }
-  | { ok: false; message: string };
+  | { ok: false; reason: AddErrorReason };
+
+// Por que um pokemon não pode lutar no Showdown; o texto fica em team.blockers.<código>.
+export type ShowdownBlocker = 'shiny' | 'p5' | 'outland' | 'zMove' | 'aoe';

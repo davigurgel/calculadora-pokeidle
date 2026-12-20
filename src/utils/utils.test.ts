@@ -4,6 +4,9 @@ import {
   arenaLevel, formatDifference, formatNumber, formatPercent, parseCard, parseFicha, realLevelFor, statsLed,
   tabFromHash, topByStat,
 } from './utils';
+import i18n from '../i18n/i18n';
+import gengarEnglish from './fixtures/gengar.en.txt?raw';
+import gengarSpanish from './fixtures/gengar.es.txt?raw';
 import gengar from './fixtures/gengar.txt?raw';
 import type { Card, Stat } from './types';
 
@@ -39,15 +42,21 @@ describe('constantes', () => {
 });
 
 describe('formatação', () => {
-  it('formatNumber arredonda e usa separador pt-BR', () => {
-    expect(formatNumber(1234.6)).toBe('1.235');
-    expect(formatNumber(12)).toBe('12');
+  it('formatNumber arredonda e usa o separador do idioma', () => {
+    expect(formatNumber(1234.6, 'pt-BR')).toBe('1.235');
+    expect(formatNumber(1234.6, 'en-US')).toBe('1,235');
+    expect(formatNumber(12345, 'es-ES')).toBe('12.345');
+    expect(formatNumber(12, 'pt-BR')).toBe('12');
   });
-  it('formatPercent usa vírgula', () => expect(formatPercent(2.345, 1)).toBe('2,3'));
+  it('formatPercent usa o separador decimal do idioma', () => {
+    expect(formatPercent(2.345, 'pt-BR', 1)).toBe('2,3');
+    expect(formatPercent(2.345, 'en-US', 1)).toBe('2.3');
+  });
   it('formatDifference usa uma casa decimal abaixo de 10%', () => {
-    expect(formatDifference(0.44)).toBe('0,4');
-    expect(formatDifference(9.96)).toBe('10,0');
-    expect(formatDifference(23.6)).toBe('24');
+    expect(formatDifference(0.44, 'pt-BR')).toBe('0,4');
+    expect(formatDifference(9.96, 'pt-BR')).toBe('10,0');
+    expect(formatDifference(23.6, 'pt-BR')).toBe('24');
+    expect(formatDifference(0.44, 'en-US')).toBe('0.4');
   });
 });
 
@@ -128,6 +137,36 @@ describe('parseFicha', () => {
     });
   });
 
+  it('lê a ficha copiada com o jogo em inglês e em espanhol', () => {
+    const expected = {
+      level: 1276,
+      name: 'Gengar',
+      dexNumber: 94,
+      types: ['GHOST', 'POISON'],
+      shiny: true,
+      potency: 1,
+      power: 8533,
+      zMove: false,
+      aoe: false,
+      stats: { HP: 5707, ATK: 5340, DEF: 5910, 'SP.ATK': 8813, 'SP.DEF': 6169, SPD: 7902 },
+      baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
+    };
+    expect(parseFicha(gengarEnglish)).toEqual(expected);
+    expect(parseFicha(gengarSpanish)).toEqual(expected);
+  });
+
+  it('marca Z-Move e AoE nas fichas em inglês e espanhol', () => {
+    const english = gengarEnglish
+      .replace('Z-Move: none (no elemental TM)', 'Z-Move: GHOST (Special)')
+      .replace('AoE TM: no', 'AoE TM: yes');
+    const spanish = gengarSpanish
+      .replace('Z-Move: ninguno (sin TM elemental)', 'Z-Move: GHOST (Especial)')
+      .replace('TM AoE: no', 'TM AoE: sí');
+    expect(parseFicha(english)).toMatchObject({ zMove: true, aoe: true });
+    expect(parseFicha(spanish)).toMatchObject({ zMove: true, aoe: true });
+    expect(parseFicha(gengarEnglish.replace('Shiny: yes', 'Shiny: no'))?.shiny).toBe(false);
+  });
+
   it('marca Z-Move e TM AoE quando a ficha tem', () => {
     const withMoves = gengar
       .replace('Z-Move: nenhum (sem TM elemental)', 'Z-Move: GHOST (Especial)')
@@ -152,10 +191,16 @@ describe('parseFicha', () => {
 });
 
 describe('cardStatus', () => {
-  it('aguardando', () => expect(cardStatus(emptyCard())).toEqual({ ok: false, text: 'Aguardando a ficha.' }));
-  it('ficha inválida', () => expect(cardStatus({ text: 'lixo', tag: '' }).ok).toBe(false));
+  const portuguese = i18n.getFixedT('pt-BR');
+  it('aguardando', () => expect(cardStatus(emptyCard(), portuguese)).toEqual({ ok: false, text: 'Aguardando a ficha.' }));
+  it('ficha inválida', () => expect(cardStatus({ text: 'lixo', tag: '' }, portuguese).ok).toBe(false));
   it('ficha válida com tag e shiny', () => {
-    expect(cardStatus(card({ shiny: true }, ' alt '))).toEqual({ ok: true, text: 'Pikachu ✨ (alt) · Nv 1.000' });
+    expect(cardStatus(card({ shiny: true }, ' alt '), portuguese)).toEqual({ ok: true, text: 'Pikachu ✨ (alt) · Nv 1.000' });
+  });
+  it('no idioma escolhido', () => {
+    expect(cardStatus(card({ shiny: true }, ' alt '), i18n.getFixedT('en-US')))
+      .toEqual({ ok: true, text: 'Pikachu ✨ (alt) · Lv 1,000' });
+    expect(cardStatus(emptyCard(), i18n.getFixedT('es-ES')).text).toBe('Esperando la ficha.');
   });
 });
 

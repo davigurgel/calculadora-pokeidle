@@ -1,29 +1,26 @@
-import type { BonusId, WhatIf, XpBonus, XpError, XpFormValues, XpInput, XpPlan, XpTarget } from './types';
-import { formatNumber } from './utils';
+import type { TFunction } from 'i18next';
+import type { BonusId, WhatIf, XpBonus, XpError, XpErrorReason, XpFormValues, XpInput, XpPlan, XpTarget } from './types';
 
 // ---------- Constantes de XP (wiki: Níveis e XP, Boost dos Atrasados) ----------
 
-export const XP_TARGETS: { value: XpTarget; label: string }[] = [
-  { value: 'treinador', label: 'Treinador' },
-  { value: 'pokemon', label: 'Pokemon' },
-];
+export const XP_TARGETS: XpTarget[] = ['treinador', 'pokemon'];
 
 export const ATRASADOS_HIGH = 500; // até o nível 3.000
 export const ATRASADOS_LOW = 10; // do nível 3.000 até o alvo
 export const ATRASADOS_CUT_LEVEL = 3000;
 export const ATRASADOS_DEFAULT_TARGET = 4613; // alvo do dia em que a wiki foi escrita; muda todo dia
 
-// Eles se multiplicam, não se somam: VIP + XP Boost dá 2,25×.
+// Eles se multiplicam, não se somam: VIP + XP Boost dá 2,25×. O nome de cada um fica em xp.bonuses.<id>.
 export const XP_BONUSES: XpBonus[] = [
-  { id: 'xpBoost', label: 'XP Boost (+50%)', multiplier: 1.5, appliesTo: ['treinador'] },
-  { id: 'xpBoostPokemon', label: 'XP Boost Pokemon (+50%)', multiplier: 1.5, appliesTo: ['pokemon'] },
-  { id: 'vip', label: 'VIP (+50%)', multiplier: 1.5, appliesTo: ['treinador', 'pokemon'] },
-  { id: 'guild', label: 'Boost da Guild (+10%)', multiplier: 1.1, appliesTo: ['treinador', 'pokemon'] },
-  { id: 'twitch', label: 'Bônus Twitch (+15%)', multiplier: 1.15, appliesTo: ['treinador', 'pokemon'] },
-  { id: 'kick', label: 'Bônus na Kick (+15%)', multiplier: 1.15, appliesTo: ['treinador', 'pokemon'] },
-  { id: 'sacrificio', label: 'Boost do Sacrifício (+20%)', multiplier: 1.2, appliesTo: ['treinador', 'pokemon'] },
+  { id: 'xpBoost', multiplier: 1.5, appliesTo: ['treinador'] },
+  { id: 'xpBoostPokemon', multiplier: 1.5, appliesTo: ['pokemon'] },
+  { id: 'vip', multiplier: 1.5, appliesTo: ['treinador', 'pokemon'] },
+  { id: 'guild', multiplier: 1.1, appliesTo: ['treinador', 'pokemon'] },
+  { id: 'twitch', multiplier: 1.15, appliesTo: ['treinador', 'pokemon'] },
+  { id: 'kick', multiplier: 1.15, appliesTo: ['treinador', 'pokemon'] },
+  { id: 'sacrificio', multiplier: 1.2, appliesTo: ['treinador', 'pokemon'] },
   // O multiplicador real depende do nível (×500 até 3.000, ×10 depois); é tratado à parte.
-  { id: 'atrasados', label: 'Boost dos Atrasados (×500 / ×10)', multiplier: ATRASADOS_HIGH, appliesTo: ['treinador'] },
+  { id: 'atrasados', multiplier: ATRASADOS_HIGH, appliesTo: ['treinador'] },
 ];
 
 export const bonusesFor = (target: XpTarget): XpBonus[] =>
@@ -90,20 +87,18 @@ export const parseXpForm = (values: XpFormValues): XpInput => ({
   activeBonuses: values.activeBonuses.filter((id) => bonusesFor(values.target).some((bonus) => bonus.id === id)),
 });
 
-const fail = (message: string): XpError => ({ ok: false, message });
+const fail = (reason: XpErrorReason, details: Pick<XpError, 'level' | 'xp'> = {}): XpError => ({ ok: false, reason, ...details });
 
 export const computeXpPlan = (input: XpInput): XpPlan | XpError => {
   const { target, currentLevel, xpInLevel, targetLevel, xpPerHour, atrasadosTarget, activeBonuses } = input;
-  if (currentLevel < 1) return fail('Informe o nível atual.');
-  if (targetLevel <= currentLevel) return fail('O nível desejado precisa ser maior que o atual.');
+  if (currentLevel < 1) return fail('currentLevel');
+  if (targetLevel <= currentLevel) return fail('targetLevel');
   const xpOfCurrent = xpOfLevel(currentLevel + 1);
-  if (xpInLevel >= xpOfCurrent) {
-    return fail(`O XP dentro do nível passa do que o Nv ${formatNumber(currentLevel + 1)} pede (${formatNumber(xpOfCurrent)}).`);
-  }
-  if (xpPerHour <= 0) return fail('Informe o seu XP por hora.');
+  if (xpInLevel >= xpOfCurrent) return fail('xpInLevel', { level: currentLevel + 1, xp: xpOfCurrent });
+  if (xpPerHour <= 0) return fail('xpPerHour');
 
   const atrasadosOn = target === 'treinador' && activeBonuses.includes('atrasados');
-  if (atrasadosOn && atrasadosTarget <= 0) return fail('Informe o nível-alvo do Boost dos Atrasados.');
+  if (atrasadosOn && atrasadosTarget <= 0) return fail('atrasadosTarget');
 
   const startXp = xpTotal(currentLevel) + xpInLevel;
   const endXp = xpTotal(targetLevel);
@@ -138,15 +133,19 @@ export const computeXpPlan = (input: XpInput): XpPlan | XpError => {
 
 // ---------- Formatação de tempo ----------
 
-export const formatDuration = (hours: number): string => {
+export const formatDuration = (hours: number, translate: TFunction): string => {
   const minutes = Math.round(hours * 60);
-  if (minutes < 1) return 'menos de 1 min';
-  if (minutes < 60) return `${minutes} min`;
+  if (minutes < 1) return translate('xp.duration.lessThanMinute');
+  if (minutes < 60) return translate('xp.duration.minutes', { minutes });
   const totalHours = Math.floor(minutes / 60);
   const restMinutes = minutes % 60;
-  if (totalHours < 24) return restMinutes ? `${totalHours} h ${restMinutes} min` : `${totalHours} h`;
+  if (totalHours < 24) {
+    return restMinutes
+      ? translate('xp.duration.hoursMinutes', { hours: totalHours, minutes: restMinutes })
+      : translate('xp.duration.hours', { hours: totalHours });
+  }
   const days = Math.floor(totalHours / 24);
   const restHours = totalHours % 24;
-  const dayText = `${formatNumber(days)} ${days === 1 ? 'dia' : 'dias'}`;
-  return restHours ? `${dayText} e ${restHours} h` : dayText;
+  const dayText = translate('xp.duration.days', { count: days, days });
+  return restHours ? translate('xp.duration.daysHours', { days: dayText, hours: restHours }) : dayText;
 };

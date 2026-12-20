@@ -1,5 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import type { Arena } from '../../utils/types';
-import { ARENA_OPTIONS } from '../../utils/utils';
+import { ARENA_IDS } from '../../utils/utils';
 import styles from './ArenaSelect.module.css';
 
 type ArenaSelectProps = {
@@ -8,12 +9,15 @@ type ArenaSelectProps = {
   onChange: (arena: Arena) => void;
 };
 
-const ArenaSelect = ({ label, arena, onChange }: ArenaSelectProps) => (
-  <label className={styles.field}>{label}
-    <select className={styles.select} value={arena} onChange={(event) => onChange(event.target.value as Arena)}>
-      {ARENA_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-    </select>
-  </label>
-);
+const ArenaSelect = ({ label, arena, onChange }: ArenaSelectProps) => {
+  const { t } = useTranslation();
+  return (
+    <label className={styles.field}>{label}
+      <select className={styles.select} value={arena} onChange={(event) => onChange(event.target.value as Arena)}>
+        {ARENA_IDS.map((id) => <option key={id} value={id}>{t(`arenas.${id}.label`)}</option>)}
+      </select>
+    </label>
+  );
+};
 
 export default ArenaSelect;

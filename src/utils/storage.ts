@@ -1,6 +1,6 @@
 import { DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, ROLES, TEAM_SIZE, clampBandSize } from './team';
 import type { Arena, Role, RoleCounts, RosterEntry, TeamState } from './types';
-import { ARENAS } from './utils';
+import { ARENA_IDS } from './utils';
 
 export const STORAGE_KEY = 'calculadora-pokeidle:time';
 export const STORAGE_VERSION = 1;
@@ -20,7 +20,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isRole = (value: unknown): value is Role => ROLES.includes(value as Role);
 
-const isArena = (value: unknown): value is Arena => typeof value === 'string' && value in ARENAS;
+const isArena = (value: unknown): value is Arena => typeof value === 'string' && (ARENA_IDS as unknown[]).includes(value);
 
 const readEntry = (value: unknown): RosterEntry | null => {
   if (!isRecord(value)) return null;

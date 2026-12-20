@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import i18n from '../i18n/i18n';
 import type { XpInput } from './types';
 import {
   ATRASADOS_CUT_LEVEL, atrasadosMultiplierAt, bonusesFor, computeXpPlan, emptyXpForm, formatDuration,
@@ -86,15 +87,16 @@ describe('formulário', () => {
 
 describe('computeXpPlan', () => {
   it('valida as entradas', () => {
-    expect(computeXpPlan(input({ currentLevel: 0 }))).toEqual({ ok: false, message: 'Informe o nível atual.' });
-    expect(computeXpPlan(input({ targetLevel: 100 })).ok).toBe(false);
-    expect(computeXpPlan(input({ xpPerHour: 0 })).ok).toBe(false);
-    expect(computeXpPlan(input({ xpInLevel: xpOfLevel(101) })).ok).toBe(false);
+    expect(computeXpPlan(input({ currentLevel: 0 }))).toEqual({ ok: false, reason: 'currentLevel' });
+    expect(computeXpPlan(input({ targetLevel: 100 }))).toEqual({ ok: false, reason: 'targetLevel' });
+    expect(computeXpPlan(input({ xpPerHour: 0 }))).toEqual({ ok: false, reason: 'xpPerHour' });
+    expect(computeXpPlan(input({ xpInLevel: xpOfLevel(101) })))
+      .toEqual({ ok: false, reason: 'xpInLevel', level: 101, xp: xpOfLevel(101) });
   });
 
   it('calcula o XP que falta e o tempo', () => {
     const plan = computeXpPlan(input({ xpInLevel: 75_400 }));
-    if (!plan.ok) throw new Error(plan.message);
+    if (!plan.ok) throw new Error(plan.reason);
     expect(plan.xpNeeded).toBe(129_389_800 - 15_694_800 - 75_400);
     expect(plan.levels).toBe(100);
     expect(plan.hours).toBeCloseTo(plan.xpNeeded / 1_000_000);
@@ -104,7 +106,7 @@ describe('computeXpPlan', () => {
 
   it('mostra quanto cada bônus a mais economiza, do maior para o menor', () => {
     const plan = computeXpPlan(input({ activeBonuses: ['vip'] }));
-    if (!plan.ok) throw new Error(plan.message);
+    if (!plan.ok) throw new Error(plan.reason);
     const ids = plan.whatIf.map((item) => item.bonus.id);
     expect(ids).not.toContain('vip');
     expect(ids[0]).toBe('atrasados');
@@ -117,7 +119,7 @@ describe('computeXpPlan', () => {
     const plan = computeXpPlan(input({
       currentLevel: 2900, targetLevel: 3100, xpPerHour: 500_000_000, activeBonuses: ['atrasados'],
     }));
-    if (!plan.ok) throw new Error(plan.message);
+    if (!plan.ok) throw new Error(plan.reason);
     const baseRate = 1_000_000;
     const expected = (xpTotal(3000) - xpTotal(2900)) / (baseRate * 500) + (xpTotal(3100) - xpTotal(3000)) / (baseRate * 10);
     expect(plan.atrasadosActive).toBe(true);
@@ -126,19 +128,32 @@ describe('computeXpPlan', () => {
 
   it('ignora o Atrasados no pokemon', () => {
     const plan = computeXpPlan(input({ target: 'pokemon', activeBonuses: ['atrasados'] }));
-    if (!plan.ok) throw new Error(plan.message);
+    if (!plan.ok) throw new Error(plan.reason);
     expect(plan.atrasadosActive).toBe(false);
   });
 });
 
 describe('formatDuration', () => {
+  const portuguese = i18n.getFixedT('pt-BR');
+
   it('formata minutos, horas e dias', () => {
-    expect(formatDuration(0.001)).toBe('menos de 1 min');
-    expect(formatDuration(0.5)).toBe('30 min');
-    expect(formatDuration(2)).toBe('2 h');
-    expect(formatDuration(2.25)).toBe('2 h 15 min');
-    expect(formatDuration(24)).toBe('1 dia');
-    expect(formatDuration(51)).toBe('2 dias e 3 h');
-    expect(formatDuration(24 * 1500)).toBe('1.500 dias');
+    expect(formatDuration(0.001, portuguese)).toBe('menos de 1 min');
+    expect(formatDuration(0.5, portuguese)).toBe('30 min');
+    expect(formatDuration(2, portuguese)).toBe('2 h');
+    expect(formatDuration(2.25, portuguese)).toBe('2 h 15 min');
+    expect(formatDuration(24, portuguese)).toBe('1 dia');
+    expect(formatDuration(51, portuguese)).toBe('2 dias e 3 h');
+    expect(formatDuration(24 * 1500, portuguese)).toBe('1.500 dias');
+  });
+
+  it('em inglês e espanhol, com plural e separador de cada idioma', () => {
+    const english = i18n.getFixedT('en-US');
+    const spanish = i18n.getFixedT('es-ES');
+    expect(formatDuration(0.001, english)).toBe('less than 1 min');
+    expect(formatDuration(24, english)).toBe('1 day');
+    expect(formatDuration(51, english)).toBe('2 days and 3 h');
+    expect(formatDuration(24 * 1500, english)).toBe('1,500 days');
+    expect(formatDuration(24, spanish)).toBe('1 día');
+    expect(formatDuration(51, spanish)).toBe('2 días y 3 h');
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import i18n from '../i18n/i18n';
 import gengar from './fixtures/gengar.txt?raw';
 import {
   DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, outOfRoleText, spriteUrl, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
@@ -47,10 +48,12 @@ const tank = (options: MonOptions) => sheet({ base: meleeBase, stats: tankStats,
 const bruiser = (options: MonOptions) => sheet({ base: meleeBase, stats: bruiserStats, ...options });
 const carry = (options: MonOptions) => sheet({ base: carryBase, stats: carryStats, ...options });
 
+const portuguese = i18n.getFixedT('pt-BR');
+
 let nextId = 0;
 const entry = (text: string, overrides: Partial<RosterEntry> = {}): RosterEntry => {
   const result = createRosterEntry(text, '', [], () => `id-${(nextId += 1)}`);
-  if (!result.ok) throw new Error(result.message);
+  if (!result.ok) throw new Error(result.reason);
   return { ...result.entry, ...overrides };
 };
 
@@ -167,7 +170,7 @@ describe('buildTeam', () => {
     const filler = team.find((member) => member.outOfRole);
     expect(filler?.slot).toBe('tank');
     expect(filler?.candidate.pokemon.name).toBe('Bruiser A');
-    expect(filler && outOfRoleText(filler)).toBe(
+    expect(filler && outOfRoleText(filler, portuguese)).toBe(
       'Fora da função: não sobrou nenhum Tank na lista, então a vaga de Tank ficou com o mais forte que sobrou, um Bruiser.',
     );
   });
@@ -206,7 +209,7 @@ describe('Showdown (wiki: não entram shiny, P5, Outland, Z-Move e TM AoE)', () 
     expect(names(buildTeam(candidates, STRONGEST_ROLE_COUNTS))).toEqual(['Liberado']);
     expect(adviseCandidate(candidates, candidates[0], STRONGEST_ROLE_COUNTS, 'showdown'))
       .toEqual({ kind: 'blocked', reasons: ['shiny'] });
-    expect(candidates[3].blockers).toEqual(['TM AoE']);
+    expect(candidates[3].blockers).toEqual(['aoe']);
   });
 
   it('fora do Showdown todos podem', () => {
@@ -333,9 +336,9 @@ describe('hunt (wiki: só o ativo luta; o AoE limpa o bando inteiro)', () => {
       entry(carry({ name: 'Varredor', power: 1000 }), { aoe: true }),
       entry(carry({ name: 'Sozinho', power: 1000 })),
     ], 6);
-    expect(huntScoreDetail(withAoe, 'hunt', 6)).toBe('⚔ 1.000 × 6 do bando (AoE) = 6.000');
-    expect(huntScoreDetail(without, 'hunt', 6)).toBeNull();
-    expect(huntScoreDetail(withAoe, 'pvp', 6)).toBeNull();
+    expect(huntScoreDetail(withAoe, 'hunt', 6, portuguese)).toBe('⚔ 1.000 × 6 do bando (AoE) = 6.000');
+    expect(huntScoreDetail(without, 'hunt', 6, portuguese)).toBeNull();
+    expect(huntScoreDetail(withAoe, 'pvp', 6, portuguese)).toBeNull();
   });
 
   it('textos da hunt', () => {
@@ -343,8 +346,8 @@ describe('hunt (wiki: só o ativo luta; o AoE limpa o bando inteiro)', () => {
       entry(carry({ name: 'Varredor', power: 1000 }), { aoe: true }),
       entry(carry({ name: 'Sozinho', power: 1000 })),
     ]);
-    expect(adviceText({ kind: 'inTeam' }, best, 'hunt')).toBe('Melhor para a hunt.');
-    expect(adviceText({ kind: 'enters', level: 5001, replaces: [best] }, other, 'hunt'))
+    expect(adviceText({ kind: 'inTeam' }, best, 'hunt', portuguese)).toBe('Melhor para a hunt.');
+    expect(adviceText({ kind: 'enters', level: 5001, replaces: [best] }, other, 'hunt', portuguese))
       .toBe('Precisa de Nv 5.001 para virar o melhor da hunt, no lugar de Varredor.');
   });
 
@@ -381,19 +384,29 @@ describe('textos', () => {
   });
 
   it('explica cada situação', () => {
-    expect(adviceText({ kind: 'inTeam' }, titular, 'pvp')).toBe('No time.');
-    expect(adviceText({ kind: 'enters', level: 2001, replaces: [titular] }, reserva, 'pvp'))
+    expect(adviceText({ kind: 'inTeam' }, titular, 'pvp', portuguese)).toBe('No time.');
+    expect(adviceText({ kind: 'enters', level: 2001, replaces: [titular] }, reserva, 'pvp', portuguese))
       .toBe('Precisa de Nv 2.001 para entrar no lugar de Gengar ✨ (P3).');
-    expect(adviceText({ kind: 'blocked', reasons: ['shiny', 'Z-Move'] }, titular, 'showdown'))
-      .toBe('Não pode lutar no Showdown: shiny, Z-Move.');
-    expect(adviceText({ kind: 'never' }, reserva, 'showdown'))
+    expect(adviceText({ kind: 'blocked', reasons: ['shiny', 'zMove'] }, titular, 'showdown', portuguese))
+      .toBe('Não pode lutar no Showdown: shiny e Z-Move.');
+    expect(adviceText({ kind: 'never' }, reserva, 'showdown', portuguese))
       .toBe('Não entra no time, nem no teto do nível 150 do Showdown.');
-    expect(adviceText({ kind: 'never' }, reserva, 'pvp'))
+    expect(adviceText({ kind: 'never' }, reserva, 'pvp', portuguese))
       .toBe('A composição não tem vaga para Carry: não entra em nenhum nível.');
   });
 
+  it('em inglês e espanhol, com o número e a lista no padrão de cada idioma', () => {
+    const english = i18n.getFixedT('en-US');
+    const spanish = i18n.getFixedT('es-ES');
+    expect(adviceText({ kind: 'enters', level: 2001, replaces: [titular, reserva] }, reserva, 'pvp', english))
+      .toBe('Needs Lv 2,001 to get in, replacing Gengar ✨ (P3) and Alakazam.');
+    expect(adviceText({ kind: 'blocked', reasons: ['shiny', 'outland'] }, titular, 'showdown', spanish))
+      .toBe('No puede luchar en el Showdown: shiny y variante de Outland.');
+    expect(adviceText({ kind: 'inTeam' }, titular, 'hunt', spanish)).toBe('Mejor para la hunt.');
+  });
+
   it('lista mais de um que sai', () => {
-    expect(adviceText({ kind: 'enters', level: 10, replaces: [titular, reserva, titular] }, reserva, 'guerra'))
+    expect(adviceText({ kind: 'enters', level: 10, replaces: [titular, reserva, titular] }, reserva, 'guerra', portuguese))
       .toBe('Precisa de Nv 10 para entrar no lugar de Gengar ✨ (P3), Alakazam e Gengar ✨ (P3).');
   });
 });
@@ -426,7 +439,7 @@ describe('lista de pokemon', () => {
     expect(createRosterEntry('lixo', '', []).ok).toBe(false);
     const first = entry(gengar);
     const repeated = createRosterEntry(gengar, '', [first]);
-    expect(repeated).toEqual({ ok: false, message: 'Essa ficha já está na lista.' });
+    expect(repeated).toEqual({ ok: false, reason: 'duplicate' });
   });
 
   it('atualiza e remove pelo id', () => {

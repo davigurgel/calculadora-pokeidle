@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { Arena, RosterEntry, TeamPlan } from '../../utils/types';
 import RosterItem from '../RosterItem/RosterItem';
 import styles from './RosterList.module.css';
@@ -12,14 +13,13 @@ type RosterListProps = {
 };
 
 const RosterList = ({ roster, plan, arena, bandSize, onUpdate, onRemove }: RosterListProps) => {
+  const { t } = useTranslation();
   if (roster.length === 0) return null;
   const candidateById = new Map(plan.candidates.map((candidate) => [candidate.entry.id, candidate]));
   return (
     <section className={styles.section}>
-      <h2 className={styles.heading}>Sua lista ({roster.length})</h2>
-      <p className={styles.caption}>
-        Mude o nível, a função, o Z-Move ou o AoE quando quiser: o time e as sugestões se refazem na hora.
-      </p>
+      <h2 className={styles.heading}>{t('team.list.heading', { count: roster.length })}</h2>
+      <p className={styles.caption}>{t('team.list.caption')}</p>
       <ul className={styles.list}>
         {roster.map((entry) => (
           <RosterItem
