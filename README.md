@@ -89,7 +89,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
 ## Mercado
 
-Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado do jogo, em Coins e em Gemas.
+Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado do jogo, em Coins e em Gemas. A aba está em construção, e um aviso no topo diz que os preços podem mudar conforme entram mais vendas.
 
 - **Vendas:** um coletor pede o Histórico global do Mercado a cada 30 segundos e publica as vendas a cada 30 minutos no [repositório de dados](https://github.com/davigurgel/pokeidle-mercado-dados), com os últimos 30 dias. A aba lê de lá só a família do pokemon da ficha e as peças de TM, e mostra quando os dados foram atualizados.
 - **Limpeza:** ficam de fora as trocas entre contas da mesma pessoa (marcadas pelo coletor) e as vendas em Coins abaixo de 1M, que são ouro passado de mão, não preço.

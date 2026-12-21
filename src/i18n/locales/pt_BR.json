@@ -518,6 +518,10 @@
       "stat": "Stat",
       "base": "Base",
       "value": "Valor (Nv {{level}})"
+    },
+    "notice": {
+      "title": "Em construção.",
+      "text": "A aba Mercado ainda está sendo construída e os preços saem das vendas que ainda estamos coletando. Conforme entram mais vendas, os preços e a conta podem mudar. Use como referência, não como preço certo."
     }
   },
   "types": {

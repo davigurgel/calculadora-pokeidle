@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import MarketEvaluator from './components/MarketEvaluator/MarketEvaluator';
+import MarketNotice from './components/MarketNotice/MarketNotice';
 import MarketSource from './components/MarketSource/MarketSource';
 import styles from './MarketPage.module.css';
 
@@ -9,6 +10,7 @@ const MarketPage = () => {
   return (
     <>
       <p className={styles.intro}>{t('market.intro')}</p>
+      <MarketNotice />
       <MarketSource />
       <MarketEvaluator />
     </>
