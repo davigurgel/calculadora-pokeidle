@@ -1,11 +1,13 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { ROLE_LABELS, TEAM_SIZE, huntScoreDetail, outOfRoleText, rangeLabel } from '../../utils/team';
+import { pokemonTypes } from '../../utils/typeChart';
 import type { Arena, TeamMember, TeamPlan } from '../../utils/types';
 import { arenaLevel } from '../../utils/utils';
 import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
+import TypeBadge from '../TypeBadge/TypeBadge';
 import EstimatedPower from '../EstimatedPower/EstimatedPower';
 import styles from './TeamResult.module.css';
 
@@ -34,6 +36,7 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
   const { t } = useTranslation();
   const { candidate } = member;
   const scoreDetail = huntScoreDetail(candidate, arena, bandSize, t);
+  const types = pokemonTypes(candidate.pokemon.types);
   return (
     <li className={member.outOfRole ? `${styles.member} ${styles.outOfRole}` : styles.member}>
       <span className={styles.slot}>
@@ -42,7 +45,14 @@ const MemberRow = ({ member, arena, bandSize }: MemberRowProps) => {
       </span>
       <span className={styles.sprite}><PokemonSprite pokemon={candidate.pokemon} /></span>
       <div className={styles.body}>
-        <TeamPokemonName candidate={candidate} />
+        <div className={styles.title}>
+          <TeamPokemonName candidate={candidate} />
+          {types.length > 0 && (
+            <span className={styles.types} aria-label={t('types.label')}>
+              {types.map((type) => <TypeBadge key={type} type={type} />)}
+            </span>
+          )}
+        </div>
         <p className={styles.details}>
           {ROLE_LABELS[candidate.role]} · {rangeLabel(candidate.range, t)} · {levelText(candidate.level, arena, t)}
         </p>
