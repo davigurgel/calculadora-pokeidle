@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Comparar pokemon",
     "xp": "Calcular XP",
-    "time": "Armar equipo"
+    "time": "Armar equipo",
+    "mercado": "Mercado"
   },
   "arenas": {
     "hunt": {
@@ -322,7 +323,7 @@
       "En el Showdown no entran shiny, P5, legendarios y míticos, variantes de Outland, ni pokemon con Z-Move o TM AoE. La ficha no dice si el pokemon es legendario, así que ese caso no se filtra."
     ],
     "sheet": {
-      "export": "Exportar hoja de cálculo",
+      "export": "Exportar planilla de cálculo",
       "import": "Importar hoja de cálculo",
       "exportHint": "Descarga la lista y la configuración en un archivo .xlsx (Excel o Google Sheets).",
       "importHint": "Carga una hoja de cálculo exportada por este sitio, por ejemplo en otro navegador.",
@@ -377,5 +378,73 @@
         "export": "No pude generar la hoja. Inténtalo de nuevo."
       }
     }
+  },
+  "market": {
+    "intro": "Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.",
+    "data": {
+      "heading": "Ventas del mercado",
+      "howTo": "En el juego, abre el Mercado, la Tabla de precios (la tablilla), la pestaña Pokemon y toca Exportar planilla. Cada archivo trae como máximo 5.000 ventas; buscar una especie antes de exportar trae más historial de ella. Puedes cargar varios archivos: las ventas repetidas entran una sola vez.",
+      "load": "Cargar .csv",
+      "drop": "o arrastra los archivos aquí",
+      "dropActive": "Suelta para cargar",
+      "clear": "Borrar ventas",
+      "clearTitle": "Borrar todas las ventas cargadas",
+      "confirmTitle": "¿Borrar las ventas?",
+      "confirmMessage": "Las ventas cargadas salen de este navegador. Para ver precios de nuevo, carga el .csv otra vez.",
+      "empty": "Todavía no hay ventas cargadas.",
+      "overview_one": "{{count, integer}} venta, del {{first}} al {{last}}",
+      "overview_many": "{{count, integer}} ventas, del {{first}} al {{last}}",
+      "overview_other": "{{count, integer}} ventas, del {{first}} al {{last}}",
+      "split": "Coins: {{coins, integer}} · Gemas: {{gems, integer}} · Outland: {{outland, integer}}",
+      "reading": "Leyendo los archivos…",
+      "imported": "Ventas nuevas: {{added, integer}} · repetidas: {{duplicates, integer}}",
+      "discarded": "Fuera de la cuenta: intercambios entre cuentas de la misma persona: {{selfTrades, integer}} · precio sin sentido: {{junk, integer}} · líneas ilegibles: {{invalid, integer}}",
+      "unknownOutland": "Nombres con pinta de Outland que la calculadora no conoce (cuentan como pokemon normal): {{names, list}}.",
+      "badFile": "{{file}} no es la hoja de la Tabla de precios.",
+      "emptyFile": "{{file}} está vacío.",
+      "readError": "No pude abrir {{file}}.",
+      "saveFailed": "El navegador no dejó guardar: las ventas valen hasta cerrar la página.",
+      "privacy": "Los nicks de quien vendió y de quien compró no se guardan ni se envían: solo sirven para dejar fuera los intercambios entre cuentas de la misma persona y se descartan en el acto. Todo queda en tu navegador."
+    },
+    "evaluate": {
+      "heading": "Tasar un pokemon",
+      "listingLabel": "Precio de un anuncio (opcional)",
+      "listingPlaceholder": "ej.: 24M",
+      "currencyLabel": "Moneda",
+      "waitingData": "Carga el .csv de la Tabla de precios para ver los precios.",
+      "waitingFicha": "Pega la ficha para ver cuánto vale el pokemon.",
+      "unreadable": "No pude leer esa ficha.",
+      "outland": "Variante de Outland: vale mucho menos que la forma normal, y solo cuentan sus propias ventas.",
+      "shiny": "El shiny solo se vende por Gemas.",
+      "listingInvalid": "No entendí el precio. Ejemplos: 24M, 1,5B, 300."
+    },
+    "result": {
+      "in_coins": "En Coins",
+      "in_gems": "En Gemas",
+      "range": "La mitad de las ventas quedó entre {{low}} y {{high}}",
+      "receivesCoins": "Recibes ~{{net}} (comisión del 15%)",
+      "receivesGems": "Recibes ~{{net}} Gemas (≈ US$ {{usd}} al retirar)",
+      "basis_one": "{{count, integer}} venta: {{step}} · última el {{date}}",
+      "basis_many": "{{count, integer}} ventas: {{step}} · última el {{date}}",
+      "basis_other": "{{count, integer}} ventas: {{step}} · última el {{date}}",
+      "few": "Pocas ventas: úsalo como referencia, no como precio exacto.",
+      "floor": "Otras {{count, integer}} salieron por hasta {{max}} Gemas: es el piso de quien compra cualquier cosa barata.",
+      "noSales": "Ninguna venta de {{name}} en {{currency}} entre las ventas cargadas.",
+      "cheap": "Por {{price}}, está barato: por debajo de la franja de la mitad de las ventas.",
+      "fair": "Por {{price}}, está en precio: dentro de la franja de la mitad de las ventas.",
+      "expensive": "Por {{price}}, está caro: por encima de la franja de la mitad de las ventas."
+    },
+    "step": {
+      "close": "misma potencia, nota y nivel cercanos",
+      "similar": "misma potencia, nota y nivel parecidos",
+      "potency": "misma potencia, cualquier nota y nivel",
+      "species": "misma especie, cualquier potencia"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gemas"
+    },
+    "worth": "Vale ~{{price}} {{currency}}",
+    "worthTitle": "Mediana de {{count, integer}} ventas parecidas (pestaña Mercado)"
   }
 }

@@ -29,3 +29,17 @@
 .panel[hidden] {
   display: none;
 }
+
+/* Celular: as abas dividem a linha por igual e o texto longo quebra em duas linhas. */
+@media (max-width: 600px) {
+  .list {
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.85rem;
+  }
+}

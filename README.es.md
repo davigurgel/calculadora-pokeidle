@@ -2,7 +2,7 @@
 
 [Português](README.md) · [English](README.en.md) · **Español**
 
-Herramientas para jugadores de [PokeIdle](https://pokeidle.io/?ref=82DYDX7), el MMO idle de pokemon que se juega en [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), en tres pestañas.
+Herramientas para jugadores de [PokeIdle](https://pokeidle.io/?ref=82DYDX7), el MMO idle de pokemon que se juega en [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), en cuatro pestañas.
 
 ## Idiomas
 
@@ -63,7 +63,8 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 
 - **Lista:** cada pokemon aparece con su sprite en pixel art y el alcance junto al nombre (ej.: "Gengar - 4🏹").
 - **Quitar y deshacer:** la papelera pide confirmación, y luego un aviso permite deshacerlo durante unos segundos.
-- **Hoja de cálculo:** **Exportar hoja de cálculo** descarga la lista y la configuración en un archivo .xlsx (se abre en Excel y en Google Sheets). **Importar hoja de cálculo** vuelve a cargar ese archivo, por ejemplo en otro navegador o después de borrar los datos del sitio. Si ya hay una lista, el sitio pregunta si quieres sustituirla o sumar las fichas nuevas (las repetidas quedan fuera). El aviso después de importar también permite deshacerlo. No edites la columna de la ficha: de ella el sitio saca el pokemon.
+- **Hoja de cálculo:** **Exportar planilla de cálculo** descarga la lista y la configuración en un archivo .xlsx (se abre en Excel y en Google Sheets). **Importar hoja de cálculo** vuelve a cargar ese archivo, por ejemplo en otro navegador o después de borrar los datos del sitio. Si ya hay una lista, el sitio pregunta si quieres sustituirla o sumar las fichas nuevas (las repetidas quedan fuera). El aviso después de importar también permite deshacerlo. No edites la columna de la ficha: de ella el sitio saca el pokemon.
+- **Cuánto vale:** con ventas cargadas en la pestaña Mercado, cada pokemon de la lista muestra un "Vale ~24M Coins" (shiny, en Gemas), por la mediana de las ventas parecidas.
 - **Edición sin volver a pegar:** en cada pokemon puedes cambiar el nivel, la función, la identificación, el Z-Move y el TM AoE.
 - **Composición:** eliges cuántos puestos de Tank, Bruiser y Carry tiene el equipo; lo que sobra hasta 5 son puestos libres. Hay uno por defecto (1 Tank, 2 Bruisers, 2 Carries) y el atajo **Solo los 5 más fuertes**. Si falta pokemon de una función, el puesto va para el más fuerte que queda, con un icono ⓘ que explica el motivo.
 - **Función sugerida:** Carry para quien ataca a distancia (alcance del tablero del PvP, por los stats base). En cuerpo a cuerpo, Tank para quien defiende más de lo que pega y Bruiser para quien pega más.
@@ -75,6 +76,18 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 - **Armar en el tablero:** el botón de la sección Posicionamiento abre el tablero con toda tu lista para que lo armes a tu manera: arrastra cada pokemon a una casilla (hasta 5; soltar encima de otro los intercambia, arrastrar de vuelta a la lista lo quita) o, en el celular, toca el pokemon y luego la casilla. Doble clic quita del tablero al que está en él y pone al que está fuera en la mejor casilla libre, según quién ya está allí (con el tablero vacío, en la casilla que piden sus atributos). Cada uno recibe una evaluación (buena, se puede mejorar o mala) con los pros y contras de su casilla, con las mismas reglas de la sugerencia, y el sitio dice quién será el primer objetivo. El armado se guarda en este navegador; **Usar la sugerencia** y **Limpiar** empiezan de nuevo.
 
 Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
+
+## Mercado
+
+Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.
+
+- **Ventas:** en el juego, el botón **Exportar planilla** de la Tabla de precios descarga un .csv con hasta 5.000 ventas (sin filtro, cubre pocas horas; buscar una especie antes trae más historial de ella). Carga uno o varios archivos, con el botón o arrastrando: las ventas repetidas entran una sola vez, y queda guardado en este navegador lo que cae en los últimos 30 días.
+- **Limpieza:** quedan fuera los intercambios entre cuentas de la misma persona (vendedor y comprador con el mismo comienzo de nick, o un nick dentro del otro) y las ventas en Coins por debajo de 1M, que son oro pasando de mano, no precio.
+- **Nicks:** solo sirven para encontrar esos intercambios, en el propio navegador, y se descartan al leer. No se guardan ni se envían.
+- **Tasar:** pega la ficha y mira, en Coins y en Gemas, la mediana de las ventas parecidas, la franja donde quedó la mitad de ellas (del 25% al 75%) y cuánto recibes tras la comisión (15% en Coins; en Gemas, 13% hasta 500, 10% hasta 5.000 y 7,5% por encima, por tramo), con el valor del retiro en dólares. Con el precio de un anuncio (ej.: 24M, 1,5B), el sitio dice si está barato, en precio o caro.
+- **Ventas parecidas:** misma especie, shiny y potencia, nota a menos de 0,15 y nivel cercano. Con menos de 3 ventas así, la búsqueda se abre por pasos (nota y nivel más amplios, luego cualquier nota y nivel, luego cualquier potencia) y el sitio dice hasta dónde llegó. La mediana, y no la media, para que un precio absurdo no tire de la cuenta; las ventas 8× por encima o por debajo de la mediana quedan fuera.
+- **Piso en Gemas:** mucha gente vende pokemon común por hasta 5 Gemas. Esas ventas se cuentan aparte, para no hundir el precio de quien vende de verdad.
+- **Outland:** las variantes de Outland valen mucho menos que la forma normal y se reconocen por el nombre (Ancient Pupitar, Furious Gyarados…). Un nombre con pinta de Outland que el sitio no conoce genera un aviso.
 
 ## Desarrollo
 
@@ -88,14 +101,15 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
 
     public/              # favicon, íconos de la pantalla de inicio, manifiesto y la imagen de la vista previa del enlace (og-image.png)
     src/
-    ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time)
+    ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time, #mercado)
     ├── styles/
     │   ├── index.css    # junta los estilos globales, en orden
     │   ├── tokens.css   # lo que no cambia con el tema (fuente, esquinas, tiempos) y la lista de variables de color
     │   ├── themes/      # un archivo por tema: light.css y dark.css
     │   └── base.css     # base de la página y de los campos, solo con las variables
     ├── hooks/
-    │   └── useTheme.ts  # tema activo: elección guardada o el del sistema
+    │   ├── useTheme.ts  # tema activo: elección guardada o el del sistema
+    │   └── useMarketSales.ts # ventas del mercado, las mismas en la pestaña Mercado y en Armar equipo
     ├── components/      # un componente por carpeta, cada uno con su .module.css
     ├── i18n/
     │   ├── i18n.ts      # configuración de i18next: idiomas, detección y formato de los números
@@ -113,6 +127,9 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── language.ts  # idiomas del sitio, la dirección de cada uno y elección del idioma del navegador
         ├── meta.ts      # título, descripción y vista previa del enlace de cada idioma (vite.config.ts genera en/ y es/)
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
+        ├── market.ts    # .csv de la Tabla de precios, Outland, limpieza y precio por ventas parecidas
+        ├── marketStorage.ts # ventas guardadas en el navegador, sin los nicks
+        ├── commission.ts # comisión del Mercado y el valor del retiro de las Gemas
         ├── share.ts     # enlace de inicio en el idioma abierto y el camino: ventana del sistema o copiar
         └── *.test.ts    # pruebas
 

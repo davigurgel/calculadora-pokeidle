@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Comparar pokemon",
     "xp": "Calcular XP",
-    "time": "Montar time"
+    "time": "Montar time",
+    "mercado": "Mercado"
   },
   "arenas": {
     "hunt": {
@@ -377,5 +378,73 @@
         "export": "Não consegui gerar a planilha. Tente de novo."
       }
     }
+  },
+  "market": {
+    "intro": "Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: para pôr preço no seu e para saber se um anúncio está barato.",
+    "data": {
+      "heading": "Vendas do mercado",
+      "howTo": "No jogo, abra o Mercado, a Tabela de preços (a prancheta), a aba Pokemon e toque em Exportar planilha. Cada arquivo traz no máximo 5.000 vendas; buscar uma espécie antes de exportar traz mais história dela. Pode carregar vários arquivos: as vendas repetidas entram uma vez só.",
+      "load": "Carregar .csv",
+      "drop": "ou arraste os arquivos para cá",
+      "dropActive": "Solte para carregar",
+      "clear": "Apagar vendas",
+      "clearTitle": "Apagar todas as vendas carregadas",
+      "confirmTitle": "Apagar as vendas?",
+      "confirmMessage": "As vendas carregadas saem deste navegador. Para ver preços de novo, carregue o .csv outra vez.",
+      "empty": "Nenhuma venda carregada ainda.",
+      "overview_one": "{{count, integer}} venda, de {{first}} a {{last}}",
+      "overview_many": "{{count, integer}} vendas, de {{first}} a {{last}}",
+      "overview_other": "{{count, integer}} vendas, de {{first}} a {{last}}",
+      "split": "Coins: {{coins, integer}} · Gemas: {{gems, integer}} · Outland: {{outland, integer}}",
+      "reading": "Lendo os arquivos…",
+      "imported": "Vendas novas: {{added, integer}} · repetidas: {{duplicates, integer}}",
+      "discarded": "Fora da conta: trocas entre contas da mesma pessoa: {{selfTrades, integer}} · preço sem sentido: {{junk, integer}} · linhas ilegíveis: {{invalid, integer}}",
+      "unknownOutland": "Nomes com cara de Outland que a calculadora não conhece (contam como pokemon normal): {{names, list}}.",
+      "badFile": "{{file}} não é a planilha da Tabela de preços.",
+      "emptyFile": "{{file}} está vazio.",
+      "readError": "Não consegui abrir {{file}}.",
+      "saveFailed": "O navegador não deixou salvar: as vendas valem até fechar a página.",
+      "privacy": "Os nicks de quem vendeu e de quem comprou não são guardados nem enviados: servem só para tirar da conta as trocas entre contas da mesma pessoa e são descartados na hora. Tudo fica no seu navegador."
+    },
+    "evaluate": {
+      "heading": "Avaliar um pokemon",
+      "listingLabel": "Preço de um anúncio (opcional)",
+      "listingPlaceholder": "ex.: 24M",
+      "currencyLabel": "Moeda",
+      "waitingData": "Carregue o .csv da Tabela de preços para ver os preços.",
+      "waitingFicha": "Cole a ficha para ver quanto o pokemon vale.",
+      "unreadable": "Não consegui ler essa ficha.",
+      "outland": "Variante de Outland: vale bem menos que a forma normal, e só entram vendas dela mesma.",
+      "shiny": "Shiny só se vende em Gemas.",
+      "listingInvalid": "Não entendi o preço. Exemplos: 24M, 1,5B, 300."
+    },
+    "result": {
+      "in_coins": "Em Coins",
+      "in_gems": "Em Gemas",
+      "range": "Metade das vendas ficou entre {{low}} e {{high}}",
+      "receivesCoins": "Você recebe ~{{net}} (comissão de 15%)",
+      "receivesGems": "Você recebe ~{{net}} Gemas (≈ US$ {{usd}} no saque)",
+      "basis_one": "{{count, integer}} venda: {{step}} · última em {{date}}",
+      "basis_many": "{{count, integer}} vendas: {{step}} · última em {{date}}",
+      "basis_other": "{{count, integer}} vendas: {{step}} · última em {{date}}",
+      "few": "Poucas vendas: use como referência, não como preço certo.",
+      "floor": "Outras {{count, integer}} saíram por até {{max}} Gemas: é o piso de quem compra qualquer coisa barata.",
+      "noSales": "Nenhuma venda de {{name}} em {{currency}} nas vendas carregadas.",
+      "cheap": "Por {{price}}, está barato: abaixo da faixa da metade das vendas.",
+      "fair": "Por {{price}}, está no preço: dentro da faixa da metade das vendas.",
+      "expensive": "Por {{price}}, está caro: acima da faixa da metade das vendas."
+    },
+    "step": {
+      "close": "mesma potência, nota e nível perto",
+      "similar": "mesma potência, nota e nível parecidos",
+      "potency": "mesma potência, qualquer nota e nível",
+      "species": "mesma espécie, qualquer potência"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gemas"
+    },
+    "worth": "Vale ~{{price}} {{currency}}",
+    "worthTitle": "Mediana de {{count, integer}} vendas parecidas (aba Mercado)"
   }
 }

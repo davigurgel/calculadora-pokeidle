@@ -8,6 +8,7 @@ import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import TrashIcon from '../TrashIcon/TrashIcon';
 import EstimatedPower from '../EstimatedPower/EstimatedPower';
+import MarketWorth from '../MarketWorth/MarketWorth';
 import styles from './RosterItem.module.css';
 
 type RosterItemProps = {
@@ -87,6 +88,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
           </div>
           <p className={styles.details}>{rangeLabel(candidate.range, t)}</p>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
+          <MarketWorth pokemon={candidate.pokemon} level={entry.level} />
 
           <div className={styles.fields}>
             <label className={styles.field}>{t('common.level')}

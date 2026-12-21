@@ -374,6 +374,7 @@ describe('abas', () => {
   it('lê a aba da URL', () => {
     expect(tabFromHash('#xp')).toBe('xp');
     expect(tabFromHash('#comparar')).toBe('comparar');
+    expect(tabFromHash('#mercado')).toBe('mercado');
   });
   it('volta para Comparar com hash vazio ou desconhecido', () => {
     expect(tabFromHash('')).toBe('comparar');

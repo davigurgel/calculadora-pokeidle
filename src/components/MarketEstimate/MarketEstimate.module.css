@@ -1,0 +1,49 @@
+.card {
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-small);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.price {
+  margin: 2px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  margin: 2px 0 0;
+}
+
+.muted {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.verdict {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.cheap {
+  color: var(--gain);
+}
+
+.fair {
+  color: var(--ink);
+}
+
+.expensive {
+  color: var(--loss);
+}

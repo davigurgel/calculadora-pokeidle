@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Compare pokemon",
     "xp": "XP calculator",
-    "time": "Build a team"
+    "time": "Build a team",
+    "mercado": "Market"
   },
   "arenas": {
     "hunt": {
@@ -368,5 +369,71 @@
         "export": "Couldn't create the spreadsheet. Please try again."
       }
     }
+  },
+  "market": {
+    "intro": "What a pokemon is worth, from real sales in the game's Price table: to price your own and to tell whether a listing is cheap.",
+    "data": {
+      "heading": "Market sales",
+      "howTo": "In the game, open the Market, the Price table (the clipboard), the Pokemon tab and tap Export spreadsheet. Each file holds at most 5,000 sales; searching for a species before exporting gives more of its history. You can load several files: repeated sales count only once.",
+      "load": "Load .csv",
+      "drop": "or drag the files here",
+      "dropActive": "Drop to load",
+      "clear": "Delete sales",
+      "clearTitle": "Delete all loaded sales",
+      "confirmTitle": "Delete the sales?",
+      "confirmMessage": "The loaded sales leave this browser. To see prices again, load the .csv again.",
+      "empty": "No sales loaded yet.",
+      "overview_one": "{{count, integer}} sale, from {{first}} to {{last}}",
+      "overview_other": "{{count, integer}} sales, from {{first}} to {{last}}",
+      "split": "Coins: {{coins, integer}} · Gems: {{gems, integer}} · Outland: {{outland, integer}}",
+      "reading": "Reading the files…",
+      "imported": "New sales: {{added, integer}} · repeated: {{duplicates, integer}}",
+      "discarded": "Left out: trades between accounts of the same person: {{selfTrades, integer}} · nonsense price: {{junk, integer}} · unreadable lines: {{invalid, integer}}",
+      "unknownOutland": "Outland-looking names the calculator doesn't know (counted as normal pokemon): {{names, list}}.",
+      "badFile": "{{file}} isn't the Price table spreadsheet.",
+      "emptyFile": "{{file}} is empty.",
+      "readError": "Couldn't open {{file}}.",
+      "saveFailed": "The browser didn't allow saving: the sales last until you close the page.",
+      "privacy": "Seller and buyer nicks are neither stored nor sent: they're only used to leave out trades between accounts of the same person, then discarded on the spot. Everything stays in your browser."
+    },
+    "evaluate": {
+      "heading": "Price a pokemon",
+      "listingLabel": "Listing price (optional)",
+      "listingPlaceholder": "e.g. 24M",
+      "currencyLabel": "Currency",
+      "waitingData": "Load the Price table .csv to see prices.",
+      "waitingFicha": "Paste the sheet to see what the pokemon is worth.",
+      "unreadable": "Couldn't read that sheet.",
+      "outland": "Outland variant: worth much less than the normal form, and only its own sales count.",
+      "shiny": "Shiny only sells for Gems.",
+      "listingInvalid": "Couldn't understand the price. Examples: 24M, 1.5B, 300."
+    },
+    "result": {
+      "in_coins": "In Coins",
+      "in_gems": "In Gems",
+      "range": "Half of the sales were between {{low}} and {{high}}",
+      "receivesCoins": "You get ~{{net}} (15% commission)",
+      "receivesGems": "You get ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
+      "basis_one": "{{count, integer}} sale: {{step}} · last on {{date}}",
+      "basis_other": "{{count, integer}} sales: {{step}} · last on {{date}}",
+      "few": "Few sales: use it as a reference, not as an exact price.",
+      "floor": "Another {{count, integer}} went for up to {{max}} Gems: the floor of buyers who take anything cheap.",
+      "noSales": "No {{name}} sales in {{currency}} among the loaded sales.",
+      "cheap": "At {{price}}, it is cheap: below the range of half the sales.",
+      "fair": "At {{price}}, it is fairly priced: within the range of half the sales.",
+      "expensive": "At {{price}}, it is expensive: above the range of half the sales."
+    },
+    "step": {
+      "close": "same potency, close score and level",
+      "similar": "same potency, similar score and level",
+      "potency": "same potency, any score and level",
+      "species": "same species, any potency"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gems"
+    },
+    "worth": "Worth ~{{price}} {{currency}}",
+    "worthTitle": "Median of {{count, integer}} similar sales (Market tab)"
   }
 }

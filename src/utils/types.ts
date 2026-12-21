@@ -87,7 +87,7 @@ export type Row = {
 
 // ---------- Abas ----------
 
-export type TabId = 'comparar' | 'xp' | 'time';
+export type TabId = 'comparar' | 'xp' | 'time' | 'mercado';
 
 // ---------- XP ----------
 
@@ -260,3 +260,63 @@ export type AddResult =
 
 // Por que um pokemon não pode lutar no Showdown; o texto fica em team.blockers.<código>.
 export type ShowdownBlocker = 'shiny' | 'p5' | 'outland' | 'zMove' | 'aoe';
+
+// ---------- Mercado ----------
+
+export type Currency = 'coins' | 'gems';
+
+// Uma venda da Tabela de preços do jogo, já sem os nicks de quem vendeu e de quem comprou.
+export type MarketSale = {
+  date: string; // AAAA-MM-DD HH:MM, como o jogo exporta
+  species: string;
+  level: number;
+  currency: Currency;
+  price: number;
+  shiny: boolean;
+  grade: number;
+  ivTotal: number;
+  potency: number;
+  quality: number;
+};
+
+export type MarketImport =
+  | {
+    ok: true;
+    sales: MarketSale[];
+    selfTrades: number;
+    junk: number;
+    invalid: number;
+    otherTypes: number;
+    unknownOutland: string[];
+  }
+  | { ok: false; reason: 'empty' | 'header' };
+
+export type MarketMerge = {
+  sales: MarketSale[];
+  added: number;
+  duplicates: number;
+};
+
+// Quão longe a busca por vendas parecidas precisou ir: do mais parecido ao só "mesma espécie".
+export type ComparableStep = 'close' | 'similar' | 'potency' | 'species';
+
+export type PriceQuery = {
+  species: string;
+  level: number;
+  shiny: boolean;
+  potency: number | null;
+  grade: number | null;
+};
+
+export type PriceEstimate = {
+  currency: Currency;
+  step: ComparableStep;
+  count: number;
+  median: number;
+  low: number;
+  high: number;
+  lastSale: string;
+  floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
+};
+
+export type ListingVerdict = 'cheap' | 'fair' | 'expensive';

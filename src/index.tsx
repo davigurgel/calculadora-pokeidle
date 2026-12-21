@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from './i18n/i18n';
 import ComparePage from './components/ComparePage/ComparePage';
 import Header from './components/Header/Header';
+import MarketPage from './components/MarketPage/MarketPage';
 import Tabs from './components/Tabs/Tabs';
 import TeamPage from './components/TeamPage/TeamPage';
 import type { TabItem } from './components/Tabs/Tabs';
@@ -17,13 +18,14 @@ const PAGES: Record<TabId, JSX.Element> = {
   comparar: <ComparePage />,
   xp: <XpPage />,
   time: <TeamPage />,
+  mercado: <MarketPage />,
 };
 
 const App = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabId>(() => tabFromHash(window.location.hash));
 
-  // A aba fica na URL (#comparar, #xp, #time): recarregar volta para ela, e o link abre direto nela.
+  // A aba fica na URL (#comparar, #xp, #time, #mercado): recarregar volta para ela, e o link abre direto nela.
   useEffect(() => {
     const syncFromHash = () => setActiveTab(tabFromHash(window.location.hash));
     window.addEventListener('hashchange', syncFromHash);

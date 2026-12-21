@@ -26,7 +26,7 @@ export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
 
 // ---------- Abas ----------
 
-export const TAB_IDS: TabId[] = ['comparar', 'xp', 'time'];
+export const TAB_IDS: TabId[] = ['comparar', 'xp', 'time', 'mercado'];
 
 export const tabFromHash = (hash: string): TabId => {
   const id = hash.replace(/^#/, '');

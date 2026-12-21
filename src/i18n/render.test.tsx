@@ -2,6 +2,8 @@ import { renderToString } from 'react-dom/server';
 import { afterAll, describe, expect, it } from 'vitest';
 import ComparePage from '../components/ComparePage/ComparePage';
 import Header from '../components/Header/Header';
+import MarketEstimate from '../components/MarketEstimate/MarketEstimate';
+import MarketPage from '../components/MarketPage/MarketPage';
 import RosterList from '../components/RosterList/RosterList';
 import TeamPage from '../components/TeamPage/TeamPage';
 import TeamResult from '../components/TeamResult/TeamResult';
@@ -18,7 +20,7 @@ import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
-const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
+const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team|market)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
 
 const textOf = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -56,6 +58,15 @@ const renderAll = (): string => {
       <XpPage />
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
       <TeamPage />
+      <MarketPage />
+      <MarketEstimate currency="coins" estimate={null} name="Gengar" listing={null} />
+      <MarketEstimate
+        currency="gems" name="Gengar" listing={300}
+        estimate={{
+          currency: 'gems', step: 'close', count: 2, median: 250, low: 200, high: 280, lastSale: '2026-12-20 10:00',
+          floor: { count: 3, median: 4 },
+        }}
+      />
       {plans.map(({ arena, plan }) => (
         <div key={arena}>
           <TeamResult plan={plan} arena={arena} bandSize={5} />
