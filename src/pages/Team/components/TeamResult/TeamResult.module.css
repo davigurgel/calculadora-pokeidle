@@ -28,9 +28,6 @@
 }
 
 .member {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   padding: 10px 12px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -40,6 +37,13 @@
 
 .outOfRole {
   box-shadow: inset 3px 0 0 var(--loss);
+}
+
+/* A linha do card: vaga, imagem, nome e detalhes, ⚔ e o botão que abre os detalhes. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .slot {
@@ -87,6 +91,53 @@
   flex-shrink: 0;
 }
 
+.toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.chevron {
+  transition: transform 0.2s;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Os detalhes abrem para baixo, separados da linha por um traço. */
+.panel {
+  margin-top: 10px;
+  padding-top: 2px;
+  border-top: 1px solid var(--line);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
 .score {
   margin-top: 2px;
   font-size: 0.8rem;
@@ -102,19 +153,29 @@
 
 /*
  * Celular (até 600px, a mesma quebra do Toast): a vaga e o ⚔ na linha de cima,
- * a imagem com o nome e os detalhes embaixo, usando a largura inteira do card:
+ * a imagem com o nome e os detalhes embaixo, e o botão só com a seta, ao lado:
  *   TANK              ⚔ 1.460
- *   [img] Gengar
+ *   [img] Gengar            [v]
  *         Tank · 4🏹 · Nv 3.701
  */
 @media (max-width: 600px) {
-  .member {
+  .row {
     display: grid;
     grid-template-areas:
       "slot slot power"
-      "sprite body body";
+      "sprite body toggle";
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 6px 10px;
+  }
+
+  .toggle {
+    grid-area: toggle;
+    justify-self: end;
+    padding: 5px;
+  }
+
+  .toggleText {
+    display: none;
   }
 
   .slot {

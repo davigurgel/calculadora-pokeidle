@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import InfoTooltip from '../../../../components/InfoTooltip/InfoTooltip';
+import InfoTooltip from '../InfoTooltip/InfoTooltip';
 import styles from './SummaryTile.module.css';
 
 type SummaryTileProps = {

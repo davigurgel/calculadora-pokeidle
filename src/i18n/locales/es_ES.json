@@ -63,7 +63,21 @@
     "remove": "Quitar",
     "undo": "Deshacer",
     "pokemonNumber": "Pokemon {{number}}",
-    "pastePlaceholder": "Pega aquí la ficha del pokemon (botón Copiar p/ ChatGPT del juego)"
+    "pastePlaceholder": "Pega aquí la ficha del pokemon (botón Copiar p/ ChatGPT del juego)",
+    "details": {
+      "grade": "Nota",
+      "power": "Poder (⚔)",
+      "potency": "Potencia",
+      "quality": "Calidad",
+      "qualityRank": "Mejor que el {{rank}}% de los nacimientos.",
+      "iv": "IV",
+      "yes": "Sí",
+      "no": "No",
+      "caption": "Base, IV y valor de cada stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Valor (Nv {{level}})"
+    }
   },
   "compare": {
     "intro": "Pega la ficha de cada pokemon y compara los stats con la escala de nivel de cada lugar del juego: hunt, PvP, Guerra de Guilds o Showdown.",
@@ -239,7 +253,10 @@
       "missing_other": "Faltan {{count}} pokemon para completar el equipo de {{size}}.",
       "outOfRoleLabel": "¿Por qué fuera de su función?",
       "outOfRole": "Fuera de su función: no quedó ningún {{slot}} en la lista, así que el puesto de {{slot}} fue para el más fuerte que quedaba, un {{own}}.",
-      "huntScore": "⚔ {{power, integer}} × {{band}} del grupo (AoE) = {{score, integer}}"
+      "huntScore": "⚔ {{power, integer}} × {{band}} del grupo (AoE) = {{score, integer}}",
+      "details": "Detalles",
+      "showDetails": "Ver detalles de {{name}}",
+      "hideDetails": "Ocultar detalles de {{name}}"
     },
     "positioning": {
       "heading": "Posicionamiento",
@@ -505,19 +522,7 @@
       "columnDate": "Fecha"
     },
     "summary": {
-      "shiny": "shiny",
-      "grade": "Nota",
-      "power": "Poder (⚔)",
-      "potency": "Potencia",
-      "quality": "Calidad",
-      "qualityRank": "Mejor que el {{rank}}% de los nacimientos.",
-      "iv": "IV",
-      "yes": "Sí",
-      "no": "No",
-      "caption": "Base, IV y valor de cada stat",
-      "stat": "Stat",
-      "base": "Base",
-      "value": "Valor (Nv {{level}})"
+      "shiny": "shiny"
     },
     "notice": {
       "title": "En construcción.",
