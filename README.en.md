@@ -83,6 +83,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 - The footer on every tab says where the images come from and carries the notices below.
 - Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners.
 - Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The values are estimates, with no guarantee.
+- **Privacy:** the site doesn't collect data. The list, board, theme and language are saved only in the user's browser. The hosting (Vercel) and the images (GitHub) receive the technical access data, such as the IP address.
 - **License:** all rights reserved. The code is public to be read, but it may not be copied, modified or published without permission. See [LICENSE](LICENSE).
 
 ## Development
