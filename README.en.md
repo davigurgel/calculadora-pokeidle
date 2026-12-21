@@ -118,6 +118,7 @@ What a pokemon is worth, from real sales in the game's Market global history, in
     npm test           # tests (Vitest)
     npm run typecheck  # type checking (TypeScript)
     npm run build      # production build in dist/
+    npm run analise:ataque  # Market sales analysis (see analises/README.md)
 
 ### Structure
 

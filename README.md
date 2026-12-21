@@ -118,6 +118,7 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
     npm test           # testes (Vitest)
     npm run typecheck  # checagem de tipos (TypeScript)
     npm run build      # build de produção em dist/
+    npm run analise:ataque  # análise das vendas do Mercado (ver analises/README.md)
 
 ### Estrutura
 
