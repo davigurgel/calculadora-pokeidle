@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { BonusId, WhatIf, XpBonus, XpError, XpErrorReason, XpFormValues, XpInput, XpPlan, XpTarget } from './types';
+import type { BonusId, ProgressUnit, WhatIf, XpBonus, XpError, XpErrorReason, XpFormValues, XpInput, XpPlan, XpTarget } from './types';
 
 // ---------- Constantes de XP (wiki: Níveis e XP, Boost dos Atrasados) ----------
 
@@ -29,7 +29,8 @@ export const bonusesFor = (target: XpTarget): XpBonus[] =>
 export const emptyXpForm = (): XpFormValues => ({
   target: 'treinador',
   currentLevel: '',
-  xpInLevel: '',
+  levelProgress: '',
+  progressUnit: 'percent',
   targetLevel: '',
   xpPerHour: '',
   atrasadosTarget: String(ATRASADOS_DEFAULT_TARGET),
@@ -77,10 +78,21 @@ export const parseInteger = (text: string): number => {
   return digits ? Number(digits) : 0;
 };
 
+// Porcentagem como o jogo mostra: aceita "37,5", "37.5" e "37,5%".
+export const parseDecimal = (text: string): number => {
+  const value = Number.parseFloat(text.replace(',', '.').replace(/[^\d.]/g, ''));
+  return Number.isFinite(value) ? value : 0;
+};
+
+// XP feito dentro do nível a partir do que foi informado; o nível L + 1 é o que está sendo subido.
+export const xpInLevelFrom = (currentLevel: number, levelProgress: number, progressUnit: ProgressUnit): number =>
+  progressUnit === 'percent' ? Math.round((xpOfLevel(currentLevel + 1) * levelProgress) / 100) : levelProgress;
+
 export const parseXpForm = (values: XpFormValues): XpInput => ({
   target: values.target,
   currentLevel: parseInteger(values.currentLevel),
-  xpInLevel: parseInteger(values.xpInLevel),
+  levelProgress: values.progressUnit === 'percent' ? parseDecimal(values.levelProgress) : parseInteger(values.levelProgress),
+  progressUnit: values.progressUnit,
   targetLevel: parseInteger(values.targetLevel),
   xpPerHour: parseInteger(values.xpPerHour),
   atrasadosTarget: parseInteger(values.atrasadosTarget),
@@ -90,10 +102,12 @@ export const parseXpForm = (values: XpFormValues): XpInput => ({
 const fail = (reason: XpErrorReason, details: Pick<XpError, 'level' | 'xp'> = {}): XpError => ({ ok: false, reason, ...details });
 
 export const computeXpPlan = (input: XpInput): XpPlan | XpError => {
-  const { target, currentLevel, xpInLevel, targetLevel, xpPerHour, atrasadosTarget, activeBonuses } = input;
+  const { target, currentLevel, levelProgress, progressUnit, targetLevel, xpPerHour, atrasadosTarget, activeBonuses } = input;
   if (currentLevel < 1) return fail('currentLevel');
   if (targetLevel <= currentLevel) return fail('targetLevel');
+  if (progressUnit === 'percent' && levelProgress >= 100) return fail('levelPercent');
   const xpOfCurrent = xpOfLevel(currentLevel + 1);
+  const xpInLevel = xpInLevelFrom(currentLevel, levelProgress, progressUnit);
   if (xpInLevel >= xpOfCurrent) return fail('xpInLevel', { level: currentLevel + 1, xp: xpOfCurrent });
   if (xpPerHour <= 0) return fail('xpPerHour');
 
@@ -107,6 +121,10 @@ export const computeXpPlan = (input: XpInput): XpPlan | XpError => {
   // O XP/hora informado já vem com os bônus ligados; o Atrasados muda com o nível, então tiro ele da taxa.
   const rate = atrasadosOn ? xpPerHour / atrasadosMultiplierAt(startXp, atrasadosTarget) : xpPerHour;
   const hours = hoursToGain(startXp, endXp, rate, atrasadosLimit);
+  const otherMultiplier = bonusesFor(target)
+    .filter((bonus) => bonus.id !== 'atrasados' && activeBonuses.includes(bonus.id))
+    .reduce((product, bonus) => product * bonus.multiplier, 1);
+  const activeMultiplier = otherMultiplier * (xpPerHour / rate);
 
   const whatIf: WhatIf[] = bonusesFor(target)
     .filter((bonus) => !activeBonuses.includes(bonus.id))
@@ -127,6 +145,8 @@ export const computeXpPlan = (input: XpInput): XpPlan | XpError => {
     xpToNextLevel: nextLevelXp - startXp,
     hoursToNextLevel: hoursToGain(startXp, nextLevelXp, rate, atrasadosLimit),
     atrasadosActive: atrasadosOn,
+    activeMultiplier,
+    baseXpPerHour: xpPerHour / activeMultiplier,
     whatIf,
   };
 };

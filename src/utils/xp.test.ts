@@ -3,13 +3,14 @@ import i18n from '../i18n/i18n';
 import type { XpInput } from './types';
 import {
   ATRASADOS_CUT_LEVEL, atrasadosMultiplierAt, bonusesFor, computeXpPlan, emptyXpForm, formatDuration,
-  hoursToGain, parseInteger, parseXpForm, xpOfLevel, xpTotal,
+  hoursToGain, parseDecimal, parseInteger, parseXpForm, xpInLevelFrom, xpOfLevel, xpTotal,
 } from './xp';
 
 const input = (overrides: Partial<XpInput> = {}): XpInput => ({
   target: 'treinador',
   currentLevel: 100,
-  xpInLevel: 0,
+  levelProgress: 0,
+  progressUnit: 'xp',
   targetLevel: 200,
   xpPerHour: 1_000_000,
   atrasadosTarget: 4613,
@@ -69,6 +70,22 @@ describe('formulário', () => {
     expect(parseInteger('')).toBe(0);
   });
 
+  it('parseDecimal aceita vírgula, ponto e o sinal de %', () => {
+    expect(parseDecimal('37,5')).toBe(37.5);
+    expect(parseDecimal('37.5%')).toBe(37.5);
+    expect(parseDecimal('')).toBe(0);
+  });
+
+  it('converte a porcentagem do nível em XP', () => {
+    expect(xpInLevelFrom(100, 25, 'percent')).toBe(Math.round(xpOfLevel(101) / 4));
+    expect(xpInLevelFrom(100, 1234, 'xp')).toBe(1234);
+  });
+
+  it('lê o progresso conforme a unidade', () => {
+    expect(parseXpForm({ ...emptyXpForm(), levelProgress: '12,5%' }).levelProgress).toBe(12.5);
+    expect(parseXpForm({ ...emptyXpForm(), progressUnit: 'xp', levelProgress: '1.234' }).levelProgress).toBe(1234);
+  });
+
   it('bônus do treinador e do pokemon são diferentes', () => {
     const trainer = bonusesFor('treinador').map((bonus) => bonus.id);
     const pokemon = bonusesFor('pokemon').map((bonus) => bonus.id);
@@ -90,12 +107,36 @@ describe('computeXpPlan', () => {
     expect(computeXpPlan(input({ currentLevel: 0 }))).toEqual({ ok: false, reason: 'currentLevel' });
     expect(computeXpPlan(input({ targetLevel: 100 }))).toEqual({ ok: false, reason: 'targetLevel' });
     expect(computeXpPlan(input({ xpPerHour: 0 }))).toEqual({ ok: false, reason: 'xpPerHour' });
-    expect(computeXpPlan(input({ xpInLevel: xpOfLevel(101) })))
+    expect(computeXpPlan(input({ levelProgress: xpOfLevel(101) })))
       .toEqual({ ok: false, reason: 'xpInLevel', level: 101, xp: xpOfLevel(101) });
+    expect(computeXpPlan(input({ levelProgress: 100, progressUnit: 'percent' })))
+      .toEqual({ ok: false, reason: 'levelPercent' });
+  });
+
+  it('aceita o progresso do nível em porcentagem', () => {
+    const byPercent = computeXpPlan(input({ levelProgress: 50, progressUnit: 'percent' }));
+    if (!byPercent.ok) throw new Error(byPercent.reason);
+    expect(byPercent.xpToNextLevel).toBe(xpOfLevel(101) / 2);
+  });
+
+  it('mostra o XP por hora sem os bônus marcados', () => {
+    const plan = computeXpPlan(input({ xpPerHour: 2_250_000, activeBonuses: ['vip', 'xpBoost'] }));
+    if (!plan.ok) throw new Error(plan.reason);
+    expect(plan.activeMultiplier).toBeCloseTo(2.25);
+    expect(plan.baseXpPerHour).toBeCloseTo(1_000_000);
+  });
+
+  it('o Atrasados entra no XP por hora sem bônus pelo multiplicador do nível atual', () => {
+    const plan = computeXpPlan(input({
+      currentLevel: 3100, targetLevel: 3200, xpPerHour: 15_000_000, activeBonuses: ['atrasados', 'vip'],
+    }));
+    if (!plan.ok) throw new Error(plan.reason);
+    expect(plan.activeMultiplier).toBeCloseTo(15);
+    expect(plan.baseXpPerHour).toBeCloseTo(1_000_000);
   });
 
   it('calcula o XP que falta e o tempo', () => {
-    const plan = computeXpPlan(input({ xpInLevel: 75_400 }));
+    const plan = computeXpPlan(input({ levelProgress: 75_400 }));
     if (!plan.ok) throw new Error(plan.reason);
     expect(plan.xpNeeded).toBe(129_389_800 - 15_694_800 - 75_400);
     expect(plan.levels).toBe(100);

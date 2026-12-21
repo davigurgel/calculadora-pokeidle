@@ -44,7 +44,7 @@ const renderAll = (): string => {
     0,
   );
   const xpPlan = computeXpPlan({
-    target: 'treinador', currentLevel: 100, xpInLevel: 0, targetLevel: 500, xpPerHour: 5_000_000,
+    target: 'treinador', currentLevel: 100, levelProgress: 0, progressUnit: 'xp', targetLevel: 500, xpPerHour: 5_000_000,
     atrasadosTarget: 4613, activeBonuses: ['atrasados'],
   });
   const plans = (['pvp', 'hunt', 'showdown'] as const).map((arena) => ({

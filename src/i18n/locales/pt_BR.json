@@ -119,12 +119,22 @@
     },
     "currentLevel": "Nível atual",
     "currentLevelPlaceholder": "ex.: 397",
-    "xpInLevel": "XP já feito neste nível",
+    "levelProgress": "Progresso neste nível",
+    "progressUnit": "Unidade do progresso",
+    "progressUnits": {
+      "percent": "%",
+      "xp": "XP"
+    },
+    "levelProgressPlaceholder": {
+      "percent": "ex.: 37,5",
+      "xp": "XP já feito"
+    },
     "targetLevel": "Nível desejado",
     "targetLevelPlaceholder": "ex.: 500",
     "xpPerHour": "XP por hora",
     "xpPerHourPlaceholder": "do painel Sessão",
     "activeBonuses": "Bônus ligados agora (já estão no seu XP por hora)",
+    "baseRate": "Sem os bônus marcados (×{{multiplier}}), o seu XP por hora seria {{xp, integer}}.",
     "atrasadosTarget": "Alvo do Boost dos Atrasados",
     "atrasadosTargetSimulate": "Alvo do Boost dos Atrasados (para simular)",
     "atrasadosTargetPlaceholder": "nível do 1.000º do ranking",
@@ -142,6 +152,7 @@
       "currentLevel": "Informe o nível atual.",
       "targetLevel": "O nível desejado precisa ser maior que o atual.",
       "xpInLevel": "O XP dentro do nível passa do que o Nv {{level, integer}} pede ({{xp, integer}}).",
+      "levelPercent": "A porcentagem do nível precisa ser menor que 100%.",
       "xpPerHour": "Informe o seu XP por hora.",
       "atrasadosTarget": "Informe o nível-alvo do Boost dos Atrasados."
     },

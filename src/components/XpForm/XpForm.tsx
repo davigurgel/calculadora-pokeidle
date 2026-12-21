@@ -1,12 +1,21 @@
 import { useTranslation } from 'react-i18next';
-import type { BonusId, XpFormValues, XpTarget } from '../../utils/types';
+import type { BonusId, ProgressUnit, XpFormValues, XpTarget } from '../../utils/types';
 import { XP_TARGETS, bonusesFor } from '../../utils/xp';
 import styles from './XpForm.module.css';
 
+// O que o XP por hora informado vira sem os bônus marcados; null quando ainda não dá para calcular.
+export type BaseRate = {
+  xpPerHour: number;
+  multiplier: number;
+};
+
 type XpFormProps = {
   values: XpFormValues;
+  baseRate: BaseRate | null;
   onChange: (patch: Partial<XpFormValues>) => void;
 };
+
+const PROGRESS_UNITS: ProgressUnit[] = ['percent', 'xp'];
 
 type NumberFieldProps = {
   label: string;
@@ -25,8 +34,8 @@ const NumberField = ({ label, value, placeholder, onChange }: NumberFieldProps) 
   </label>
 );
 
-const XpForm = ({ values, onChange }: XpFormProps) => {
-  const { t } = useTranslation();
+const XpForm = ({ values, baseRate, onChange }: XpFormProps) => {
+  const { t, i18n } = useTranslation();
   const bonuses = bonusesFor(values.target);
   const toggleBonus = (id: BonusId, checked: boolean) => onChange({
     activeBonuses: checked
@@ -50,10 +59,21 @@ const XpForm = ({ values, onChange }: XpFormProps) => {
           label={t('xp.currentLevel')} placeholder={t('xp.currentLevelPlaceholder')}
           value={values.currentLevel} onChange={(currentLevel) => onChange({ currentLevel })}
         />
-        <NumberField
-          label={t('xp.xpInLevel')} placeholder="0"
-          value={values.xpInLevel} onChange={(xpInLevel) => onChange({ xpInLevel })}
-        />
+        <label className={styles.field}>{t('xp.levelProgress')}
+          <span className={styles.progress}>
+            <input
+              className={styles.progressInput} type="text" inputMode="decimal"
+              placeholder={t(`xp.levelProgressPlaceholder.${values.progressUnit}`)}
+              value={values.levelProgress} onChange={(event) => onChange({ levelProgress: event.target.value })}
+            />
+            <select
+              className={styles.unit} value={values.progressUnit} aria-label={t('xp.progressUnit')}
+              onChange={(event) => onChange({ progressUnit: event.target.value as ProgressUnit, levelProgress: '' })}
+            >
+              {PROGRESS_UNITS.map((unit) => <option key={unit} value={unit}>{t(`xp.progressUnits.${unit}`)}</option>)}
+            </select>
+          </span>
+        </label>
         <NumberField
           label={t('xp.targetLevel')} placeholder={t('xp.targetLevelPlaceholder')}
           value={values.targetLevel} onChange={(targetLevel) => onChange({ targetLevel })}
@@ -76,6 +96,15 @@ const XpForm = ({ values, onChange }: XpFormProps) => {
           </label>
         ))}
       </fieldset>
+
+      {baseRate && values.activeBonuses.length > 0 && (
+        <p className={styles.baseRate}>
+          {t('xp.baseRate', {
+            xp: Math.round(baseRate.xpPerHour),
+            multiplier: baseRate.multiplier.toLocaleString(i18n.language, { maximumFractionDigits: 2 }),
+          })}
+        </p>
+      )}
 
       {values.target === 'treinador' && (
         <div className={styles.row}>
