@@ -23,7 +23,12 @@ const VERDICT_CLASSES = {
 // Com menos vendas que isso, a mediana da espécie é só uma pista.
 const FEW_SALES = 3;
 
+// Com o TM na ficha, quanto ele pesa no preço deste pokemon; sem, quanto somaria.
 const TM_KEYS = { zMove: 'market.result.tmZMove', aoe: 'market.result.tmAoe' } as const satisfies Record<FragmentKind, string>;
+const IMPACT_KEYS = {
+  zMove: 'market.result.tmZMoveImpact',
+  aoe: 'market.result.tmAoeImpact',
+} as const satisfies Record<FragmentKind, string>;
 const MISSING_KEYS = {
   zMove: 'market.result.missingZMove',
   aoe: 'market.result.missingAoe',
@@ -61,13 +66,21 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
           <ul className={styles.parts}>
             {estimate.tms.map((tm) => (
               <li key={tm.kind}>
-                {t(TM_KEYS[tm.kind], { total: short(tm.total), currency: currencyName })}
+                {t((tm.onSheet ? IMPACT_KEYS : TM_KEYS)[tm.kind], { total: short(tm.total), currency: currencyName })}
                 <span className={styles.pieces}>
                   {t('market.result.tmPieces', { pieces: FRAGMENTS_PER_TM, fragment: short(tm.fragmentPrice), count: tm.count })}
                 </span>
               </li>
             ))}
           </ul>
+          {sheetTms.length > 1 && (
+            <p className={styles.combined}>
+              {t('market.result.tmsImpact', {
+                total: short(sheetTms.reduce((sum, tm) => sum + tm.total, 0)),
+                currency: currencyName,
+              })}
+            </p>
+          )}
           {sheetTms.length > 0 && (
             <p className={styles.total}>
               {t('market.result.withTms', { base: short(estimate.base.median), total: short(estimate.median) })}

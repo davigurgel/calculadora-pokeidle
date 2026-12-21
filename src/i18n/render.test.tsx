@@ -71,7 +71,7 @@ const renderAll = (): string => {
           estimate={{
             currency: 'gems', method, speciesCount: 2, familyCount: 3, correction: 1.12, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
             base: { median: 250, low: 200, high: 280 },
-            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: false }],
+            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: method === 'weighted' }],
             missingTms: ['zMove', 'aoe'],
             sameTms: { median: 2000, low: 1800, high: 2200, count: 2 },
             floor: { count: 3, median: 4 },
