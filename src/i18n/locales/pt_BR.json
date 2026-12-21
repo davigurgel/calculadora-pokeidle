@@ -1,9 +1,9 @@
 {
   "app": {
     "title": "Calculadora PokeIdle",
-    "subtitle": "Compare pokemons, calcule o XP e monte o seu time no <game>PokeIdle (pokeidle.io)</game>.",
-    "description": "Compare pokemons, calcule o XP até o nível que você quer e monte o time do PvP e da hunt no PokeIdle.",
-    "imageAlt": "Calculadora PokeIdle: comparar pokemons, calcular XP e montar time.",
+    "subtitle": "Compare pokemon, calcule o XP e monte o seu time no <game>PokeIdle (pokeidle.io)</game>.",
+    "description": "Compare pokemon, calcule o XP até o nível que você quer e monte o time do PvP e da hunt no PokeIdle.",
+    "imageAlt": "Calculadora PokeIdle: comparar pokemon, calcular XP e montar time.",
     "toolsLabel": "Ferramentas",
     "rootMissing": "Elemento #root não encontrado no index.html"
   },
@@ -12,7 +12,7 @@
     "title": "Compartilhar o link da calculadora",
     "copied": "Link copiado!",
     "failed": "Não deu para copiar",
-    "text": "Calculadora PokeIdle: compare pokemons, calcule o XP e monte o seu time."
+    "text": "Calculadora PokeIdle: compare pokemon, calcule o XP e monte o seu time."
   },
   "language": {
     "label": "Idioma"
@@ -23,7 +23,7 @@
     "toLight": "Mudar para o tema claro"
   },
   "tabs": {
-    "comparar": "Comparar pokemons",
+    "comparar": "Comparar pokemon",
     "xp": "Calcular XP",
     "time": "Montar time"
   },
@@ -174,7 +174,7 @@
     ]
   },
   "team": {
-    "intro": "Cadastre os seus pokemons colando a ficha de cada um. O site monta o time de 5 pela composição que você escolher e diz que nível cada um precisa para entrar. Na hunt, onde só o pokemon ativo luta, ele aponta o melhor caçador.",
+    "intro": "Cadastre os seus pokemon colando a ficha de cada um. O site monta o time de 5 pela composição que você escolher e diz que nível cada um precisa para entrar. Na hunt, onde só o pokemon ativo luta, ele aponta o melhor caçador.",
     "notSaved": "Este navegador não deixou salvar: a lista vale só enquanto a página estiver aberta.",
     "add": "Adicionar pokemon",
     "arena": "Onde o time vai lutar",
@@ -208,15 +208,15 @@
       "hint": "A wiki não diz quantos vêm por bando. Ajuste pelo que você vê no jogo."
     },
     "result": {
-      "empty": "Adicione pokemons à lista para montar o time.",
+      "empty": "Adicione pokemon à lista para montar o time.",
       "huntHeading": "Melhor para a hunt",
       "heading": "Time sugerido {{where}}",
       "huntCaption": "Na hunt só o pokemon ativo luta. Quem tem AoE limpa o bando de uma vez, então o ⚔ dele conta pelo bando inteiro.",
-      "caption": "O ⚔ é um valor estimado: o do ranking no nível com que cada um luta nesta arena. Serve para comparar os seus pokemons entre si; não é o Poder no PvP do card do jogo.",
+      "caption": "O ⚔ é um valor estimado: o do ranking no nível com que cada um luta nesta arena. Serve para comparar os seus pokemon entre si; não é o Poder no PvP do card do jogo.",
       "fightsAs": "{{level}}, luta como {{fighting, integer}}",
       "missing_one": "Falta {{count}} pokemon para fechar o time de {{size}}.",
-      "missing_many": "Faltam {{count}} pokemons para fechar o time de {{size}}.",
-      "missing_other": "Faltam {{count}} pokemons para fechar o time de {{size}}.",
+      "missing_many": "Faltam {{count}} pokemon para fechar o time de {{size}}.",
+      "missing_other": "Faltam {{count}} pokemon para fechar o time de {{size}}.",
       "outOfRoleLabel": "Por que fora da função?",
       "outOfRole": "Fora da função: não sobrou nenhum {{slot}} na lista, então a vaga de {{slot}} ficou com o mais forte que sobrou, um {{own}}.",
       "huntScore": "⚔ {{power, integer}} × {{band}} do bando (AoE) = {{score, integer}}"
@@ -243,7 +243,7 @@
     "board": {
       "open": "Montar no tabuleiro",
       "intro": "Arraste cada pokemon da lista para uma casa, até 5. Soltar em cima de outro troca os dois; arrastar de volta para a lista tira do tabuleiro. Duplo clique tira quem está no tabuleiro e põe quem está fora na melhor casa livre. No celular, toque no pokemon e depois na casa.",
-      "bench": "Seus pokemons",
+      "bench": "Seus pokemon",
       "benchDrop": "Solte aqui para tirar do tabuleiro",
       "inTeam": "no time sugerido",
       "blocked": "não luta no Showdown",
@@ -314,11 +314,11 @@
     },
     "notes": [
       "A lista fica salva neste navegador. Ela não vai para a sua conta do jogo nem para outros aparelhos.",
-      "O ⚔ dos cards é um valor estimado. Ele parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemons entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
+      "O ⚔ dos cards é um valor estimado. Ele parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemon entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
       "Na hunt só o pokemon ativo luta, então o site aponta um único caçador. A wiki diz que o TM AoE acerta tudo numa área 11×11 e que o golpe em área limpa um bando, por isso quem tem AoE pontua o ⚔ vezes o número de selvagens por bando. A wiki não diz o tamanho do bando: o padrão é 5 e você ajusta no campo. A composição não vale na hunt.",
       "O alcance segue a regra do tabuleiro do PvP: folga = SP.ATK − o maior entre ATK e HP, pelos stats base da espécie. Folga zero ou negativa é corpo a corpo; de 1 a 24, 2 casas; de 25 a 49, 3; 50 ou mais, 4.",
       "A função sugerida é Carry para quem ataca à distância. No corpo a corpo, é Tank quem defende mais do que bate (média de HP, DEF e SP.DEF acima do maior ataque) e Bruiser quem bate mais. Você pode trocar a função de qualquer pokemon.",
-      "No Showdown não entram shiny, P5, lendário e mítico, variante de Outland, nem pokemons com Z-Move ou TM AoE. A ficha não diz se o pokemon é lendário, então esse caso não é filtrado."
+      "No Showdown não entram shiny, P5, lendário e mítico, variante de Outland, nem pokemon com Z-Move ou TM AoE. A ficha não diz se o pokemon é lendário, então esse caso não é filtrado."
     ],
     "sheet": {
       "export": "Exportar planilha",
@@ -354,13 +354,13 @@
       },
       "dialogTitle": "Importar planilha",
       "dialogMessage_one": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
-      "dialogMessage_many": "A planilha tem {{count, integer}} pokemons, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
-      "dialogMessage_other": "A planilha tem {{count, integer}} pokemons, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
+      "dialogMessage_many": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
+      "dialogMessage_other": "A planilha tem {{count, integer}} pokemon, e a sua lista já tem {{current, integer}}. O que fazer com a lista atual?",
       "replace": "Substituir a lista",
       "merge": "Juntar às que já tenho",
       "imported_one": "{{count, integer}} pokemon importado",
-      "imported_many": "{{count, integer}} pokemons importados",
-      "imported_other": "{{count, integer}} pokemons importados",
+      "imported_many": "{{count, integer}} pokemon importados",
+      "imported_other": "{{count, integer}} pokemon importados",
       "replaced": "A lista e as configurações agora são as da planilha.",
       "merged": "Entraram no fim da sua lista.",
       "duplicates_one": "{{count, integer}} ficha repetida ficou de fora.",
@@ -390,8 +390,8 @@
     "huntNote": "Na hunt o efeito é maior: ×2 vira ×2,5, ×4 vira ×5,5, ×0,5 vira ×0,33 e ×0,25 vira ×0,17."
   },
   "footer": {
-    "sprites": "Imagens dos pokemons: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).",
-    "trademark": "Pokémon e os nomes dos pokemons são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
+    "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).",
+    "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
     "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
     "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados."
   }

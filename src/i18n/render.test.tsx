@@ -85,11 +85,11 @@ describe('telas traduzidas', () => {
 
   it('cada idioma mostra os próprios textos e números', async () => {
     const portuguese = await renderIn('pt-BR');
-    expect(portuguese).toContain('Cadastre os seus pokemons');
+    expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
     expect(portuguese).toContain('Time sugerido no PvP Ranqueado, Ginásio e Mundial');
     // O link do rodapé leva o texto da tradução.
-    expect(portuguese).toMatch(/Imagens dos pokemons: PokeAPI ?,/);
+    expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);
     expect(portuguese).toContain('© 2026 Davi Gurgel. Todos os direitos reservados.');
 
     const english = await renderIn('en-US');

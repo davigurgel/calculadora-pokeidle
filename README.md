@@ -20,7 +20,7 @@ O botão **Compartilhar**, no cabeçalho, manda o link da home no idioma aberto.
 
 Cada idioma tem o seu endereço: `/` em português, `/en/` em inglês e `/es/` em espanhol. Quem abre um deles vê o site naquele idioma, e trocar o idioma no seletor troca o endereço junto. O build gera uma página por idioma, porque os robôs que montam a prévia não rodam JavaScript.
 
-## Comparar pokemons
+## Comparar pokemon
 
 Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e veja qual é o melhor e em quê.
 
@@ -60,7 +60,7 @@ O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando voc
 
 ## Montar time
 
-Cadastre os seus pokemons pelo botão **Adicionar pokemon**, que abre uma janela para colar a ficha. A lista fica salva neste navegador.
+Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela para colar a ficha. A lista fica salva neste navegador.
 
 - **Lista:** cada pokemon aparece com o sprite em pixel art e o alcance ao lado do nome (ex.: "Gengar - 4🏹").
 - **Tipos:** cada card mostra os tipos do pokemon em etiquetas coloridas, e o acordeão **Tipos: forças e fraquezas** abre a tabela de tipos da wiki para ele: de quem leva mais dano (×2 ou ×4), a que resiste (×0,5 ou ×0,25), a que é imune, e contra quem os golpes dos tipos dele são fortes (×2) ou fracos (×0,5 ou nada). Na hunt esses efeitos aumentam (×2 vira ×2,5).
@@ -69,19 +69,19 @@ Cadastre os seus pokemons pelo botão **Adicionar pokemon**, que abre uma janela
 - **Edição sem colar de novo:** em cada pokemon dá para mudar o nível, a função, a identificação, o Z-Move e o TM AoE.
 - **Composição:** você escolhe quantas vagas de Tank, Bruiser e Carry o time tem; o que sobra até 5 são vagas livres. Há um padrão (1 Tank, 2 Bruisers, 2 Carries) e o atalho **Só os 5 mais fortes**. Se faltar pokemon de uma função, a vaga vai para o mais forte que sobrou, com um ícone ⓘ que explica o motivo.
 - **Função sugerida:** Carry para quem ataca à distância (alcance do tabuleiro do PvP, pelos stats base). No corpo a corpo, Tank para quem defende mais do que bate e Bruiser para quem bate mais.
-- **⚔ (valor estimado):** é o ⚔ da ficha (o do ranking "Pokemon Forte"), convertido pela régua de nível da arena escolhida. Serve para comparar os seus pokemons entre si: não é o Poder no PvP nem o Poder no PvE do card do jogo, que usam outra conta, que a wiki não publica. Z-Move e AoE desempatam.
+- **⚔ (valor estimado):** é o ⚔ da ficha (o do ranking "Pokemon Forte"), convertido pela régua de nível da arena escolhida. Serve para comparar os seus pokemon entre si: não é o Poder no PvP nem o Poder no PvE do card do jogo, que usam outra conta, que a wiki não publica. Z-Move e AoE desempatam.
 - **Para quem está fora do time:** o site diz o nível que ele precisa para entrar e quem sai no lugar dele.
 - **Showdown:** quem a regra do torneio proíbe (shiny, P5, variante de Outland, Z-Move ou TM AoE) fica de fora, com o motivo.
 - **Hunt:** só o pokemon ativo luta, então o site aponta um único melhor caçador, sem composição. Quem tem TM AoE limpa o bando de uma vez, por isso o ⚔ dele conta multiplicado pelo número de selvagens por bando (campo editável, padrão 5, porque a wiki não diz o tamanho). Os outros veem o nível que precisam para virar o melhor da hunt.
 - **Posicionamento:** no PvP, no Ginásio, no Mundial e no Showdown, o site desenha a sua metade do tabuleiro (as 30 casas: 6, 8, 8, 4 e 4) com uma casa para cada um do time, e explica o motivo. Todo pokemon ataca o inimigo mais perto, então quem fica mais à frente apanha primeiro: na frente, no centro, vai quem mais aguenta (HP × defesa, no nível com que luta). O corpo a corpo que aguenta bem menos fica na diagonal atrás dele, fora do primeiro alvo mas a uma casa da briga, e cada atirador vai na fileira de onde o alcance chega à frente do inimigo. Não leva em conta o time do adversário, os tipos nem as passivas.
 - **Montar no tabuleiro:** o botão da seção Posicionamento abre o tabuleiro com a sua lista inteira para você montar do seu jeito: arraste cada pokemon para uma casa (até 5; soltar em cima de outro troca os dois, arrastar de volta para a lista tira) ou, no celular, toque no pokemon e depois na casa. Duplo clique tira do tabuleiro quem está nele e põe quem está fora na melhor casa livre, conforme quem já está lá (com o tabuleiro vazio, pela casa que os atributos dele pedem). Cada um recebe uma avaliação (boa, dá para melhorar ou ruim) com os prós e contras da casa, pelas mesmas regras da sugestão, e o site diz quem vai ser o primeiro alvo. A montagem fica salva neste navegador; **Usar a sugestão** e **Limpar** recomeçam.
 
-As imagens dos pokemons vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).
+As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).
 
 ## Avisos e licença
 
 - O rodapé de todas as abas diz de onde vêm as imagens e traz os avisos abaixo.
-- Pokémon e os nomes dos pokemons são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos.
+- Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos.
 - Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. Os valores são estimativas, sem garantia.
 - **Licença:** todos os direitos reservados. O código é público para ser lido, mas não pode ser copiado, alterado nem publicado sem permissão. Veja o [LICENSE](LICENSE).
 
@@ -117,7 +117,7 @@ As imagens dos pokemons vêm do projeto [PokeAPI](https://github.com/PokeAPI/spr
         ├── team.ts      # funções, alcance, poder e montagem do time
         ├── typeChart.ts # tabela de tipos e forças e fraquezas de cada pokemon
         ├── outland.ts   # espécie normal de cada variante de Outland, para a imagem
-        ├── storage.ts   # lista de pokemons salva no navegador
+        ├── storage.ts   # lista de pokemon salva no navegador
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
         ├── positioning.ts # tabuleiro do PvP e onde cada um do time fica
         ├── board.ts     # montagem livre no tabuleiro: mover, avaliar e salvar
