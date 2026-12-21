@@ -82,6 +82,7 @@
 }
 
 .total {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
   font-weight: 700;
-  list-style: none;
 }

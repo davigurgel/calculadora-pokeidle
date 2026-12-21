@@ -185,10 +185,22 @@ describe('TM', () => {
     const estimate = estimatePrice(market(sales, fragments), { ...query, zMove: true, aoe: true }, 'gems');
     expect(estimate?.base.median).toBe(250);
     expect(estimate?.tms).toEqual([
-      { kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3 },
-      { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1 },
+      { kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true },
+      { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: true },
     ]);
     expect(estimate).toMatchObject({ median: 1750, low: 1725, high: 1775, missingTms: [] });
+  });
+
+  it('mostra quanto cada TM sobe o preço, mas só soma os da ficha', () => {
+    const sales = [200, 250, 300].map((price) => sale({ currency: 'gems', price }));
+    const fragments = [fragment({ price: 100 }), fragment({ kind: 'aoe', price: 50 })];
+    const estimate = estimatePrice(market(sales, fragments), { ...query, aoe: true }, 'gems');
+    expect(estimate?.tms).toEqual([
+      { kind: 'zMove', fragmentPrice: 100, total: 1000, count: 1, onSheet: false },
+      { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: true },
+    ]);
+    expect(estimate?.median).toBe(750);
+    expect(estimatePrice(market(sales, fragments), query, 'gems')).toMatchObject({ median: 250, missingTms: [] });
   });
 
   it('avisa quando falta preço do fragmento naquela moeda', () => {

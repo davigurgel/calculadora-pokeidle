@@ -355,15 +355,18 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
 
   const tms: TmValue[] = [];
   const missingTms: FragmentKind[] = [];
-  TM_KINDS.filter((kind) => query[kind]).forEach((kind) => {
+  // Um Z-Move e um AoE são feitos de 10 fragmentos cada: cada um sobe o preço em 10 vezes a mediana do fragmento.
+  // Vale para os dois, para mostrar quanto cada TM somaria; só os da ficha entram no total.
+  TM_KINDS.forEach((kind) => {
+    const onSheet = query[kind];
     const fragment = fragmentPrice(data.fragments, kind, currency);
     if (!fragment) {
-      missingTms.push(kind);
+      if (onSheet) missingTms.push(kind);
       return;
     }
-    tms.push({ kind, fragmentPrice: fragment.median, total: fragment.median * FRAGMENTS_PER_TM, count: fragment.count });
+    tms.push({ kind, fragmentPrice: fragment.median, total: fragment.median * FRAGMENTS_PER_TM, count: fragment.count, onSheet });
   });
-  const extra = tms.reduce((sum, tm) => sum + tm.total, 0);
+  const extra = tms.filter((tm) => tm.onSheet).reduce((sum, tm) => sum + tm.total, 0);
   const related = market ? market.points.filter((point) => point.species === key || point.family === family) : [];
   const lastSale = [...species, ...related.map((point) => point.sale)].reduce((newest, sale) => Math.max(newest, sale.at), 0);
   const withSameTms = sameSpecies

@@ -345,6 +345,7 @@ export type TmValue = {
   fragmentPrice: number;
   total: number;
   count: number; // vendas do fragmento usadas
+  onSheet: boolean; // a ficha tem esse TM: entra no total
 };
 
 export type PriceRange = {
@@ -362,7 +363,7 @@ export type PriceEstimate = PriceRange & {
   distant: boolean; // nenhuma venda da espécie ou da família com nota e nível perto: preço mais incerto
   lastSale: number; // quando foi a venda mais nova que entrou na conta, em ms
   base: PriceRange; // o pokemon sem TM
-  tms: TmValue[];
+  tms: TmValue[]; // quanto cada TM sobe o preço, tenha a ficha ou não esse TM
   missingTms: FragmentKind[]; // TMs da ficha sem venda de fragmento nesta moeda
   // Vendas de verdade da espécie com os mesmos TMs, para comparar com a conta.
   sameTms: (PriceRange & { count: number }) | null;

@@ -49,6 +49,7 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
   const net = sellerReceives(estimate.median, currency);
   const verdict = listing !== null ? listingVerdict(listing, estimate) : null;
   const hasTms = estimate.tms.length > 0 || estimate.missingTms.length > 0;
+  const sheetTms = estimate.tms.filter((tm) => tm.onSheet);
   return (
     <div className={styles.card}>
       {title}
@@ -56,17 +57,22 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
       <p className={styles.detail}>{t('market.result.range', { low: short(estimate.low), high: short(estimate.high) })}</p>
       {hasTms && (
         <div className={styles.calculation}>
-          <p className={styles.calculationHeading}>{t('market.result.calcHeading')}</p>
+          <p className={styles.calculationHeading}>{t('market.result.tmHeading')}</p>
           <ul className={styles.parts}>
-            <li>{t('market.result.base', { price: short(estimate.base.median) })}</li>
             {estimate.tms.map((tm) => (
               <li key={tm.kind}>
-                {t(TM_KEYS[tm.kind], { pieces: FRAGMENTS_PER_TM, fragment: short(tm.fragmentPrice), total: short(tm.total) })}
-                <span className={styles.pieces}>{t('market.result.tmPieces', { count: tm.count })}</span>
+                {t(TM_KEYS[tm.kind], { total: short(tm.total), currency: currencyName })}
+                <span className={styles.pieces}>
+                  {t('market.result.tmPieces', { pieces: FRAGMENTS_PER_TM, fragment: short(tm.fragmentPrice), count: tm.count })}
+                </span>
               </li>
             ))}
-            {estimate.tms.length > 0 && <li className={styles.total}>{t('market.result.total', { price: short(estimate.median) })}</li>}
           </ul>
+          {sheetTms.length > 0 && (
+            <p className={styles.total}>
+              {t('market.result.withTms', { base: short(estimate.base.median), total: short(estimate.median) })}
+            </p>
+          )}
           {estimate.missingTms.map((kind) => (
             <p key={kind} className={styles.warning}>{t(MISSING_KEYS[kind], { currency: currencyName })}</p>
           ))}
