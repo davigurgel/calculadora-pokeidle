@@ -416,12 +416,12 @@ export const listingVerdict = (price: number, estimate: PriceEstimate): ListingV
 
 // ---------- Maior venda ----------
 
-// A venda mais cara da espécie numa moeda, nos dias que o repositório guarda (com ou sem TM e shiny):
-// a página mostra a ficha dela inteira.
-export const topSale = (sales: MarketSale[], species: string, currency: Currency): MarketSale | null => {
+// A venda mais cara da espécie numa moeda, nos dias que o repositório guarda (com ou sem TM): a página mostra
+// a ficha dela inteira. Shiny só se compara com shiny, e o que não é shiny só com o que não é.
+export const topSale = (sales: MarketSale[], species: string, currency: Currency, shiny: boolean): MarketSale | null => {
   const key = speciesKey(species);
   return sales
-    .filter((sale) => sale.currency === currency && speciesKey(sale.species) === key)
+    .filter((sale) => sale.currency === currency && sale.shiny === shiny && speciesKey(sale.species) === key)
     .reduce<MarketSale | null>((best, sale) => (!best || sale.price > best.price ? sale : best), null);
 };
 

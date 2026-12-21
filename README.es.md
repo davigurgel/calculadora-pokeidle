@@ -102,6 +102,7 @@ Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado 
   - **Corrección de tendencia:** cada venta de los últimos 7 días se tasa solo con las anteriores, y se descuenta el error mediano.
   - Cuando ninguna venta de la especie o de la familia tiene nota y nivel cercanos, el sitio avisa que el precio es más incierto. Con menos de 20 ventas en el mercado, vale la mediana de la especie.
 - **Z-Move y AoE:** la base es el precio del pokemon sin TM, y cada TM de la ficha suma 10 piezas al precio mediano de la pieza en la misma moneda (10 piezas hacen un TM). El cuadro **Cómo se hizo la cuenta** muestra la base, cada TM y el total; sin ventas de la pieza en esa moneda, el sitio avisa. Cuando hay ventas de la especie con los mismos TMs, su precio aparece para comparar.
+- **Shiny aparte:** con una ficha shiny, el precio, la comparación con los mismos TMs y la mayor venta usan solo ventas shiny (y solo en Gemas); sin shiny, solo ventas sin shiny.
 - **Mayor venta:** la venta más cara de la especie en los últimos 30 días, en Coins y en Gemas, con la fecha, el nivel, la nota, la potencia, la calidad, los TMs y el IV, el valor y el refinamiento de cada stat del pokemon vendido.
 - **Gemas sin shiny:** los precios varían mucho para el mismo pokemon, así que el sitio avisa que el valor es solo una referencia.
 - **Piso en Gemas:** mucha gente vende pokemon común por hasta 5 Gemas. Esas ventas se cuentan aparte, para no hundir el precio de quien vende de verdad.

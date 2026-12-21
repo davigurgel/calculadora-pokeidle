@@ -207,6 +207,15 @@ describe('TM', () => {
     expect(estimate?.sameTms).toMatchObject({ median: 2000, count: 2 });
   });
 
+  it('shiny não entra no preço de quem não é shiny, nem o contrário', () => {
+    const plain = [200, 250, 300].map((price) => sale({ currency: 'gems', price }));
+    const shiny = [5000, 6000, 7000].map((price) => sale({ currency: 'gems', price, shiny: true }));
+    expect(estimatePrice(market([...plain, ...shiny]), query, 'gems')?.median).toBe(250);
+    expect(estimatePrice(market([...plain, ...shiny]), { ...query, shiny: true }, 'gems')?.median).toBe(6000);
+    const shinyWithTm = [sale({ currency: 'gems', price: 99_000, shiny: true, aoe: true })];
+    expect(estimatePrice(market([...plain, ...shinyWithTm]), { ...query, aoe: true }, 'gems')?.sameTms).toBeNull();
+  });
+
   it('sem TM na ficha não há comparação com TMs', () => {
     const sales = [200, 250, 300].map((price) => sale({ currency: 'gems', price }));
     expect(estimatePrice(market(sales), query, 'gems')?.sameTms).toBeNull();
@@ -239,8 +248,16 @@ describe('topSale', () => {
   it('é a venda mais cara da espécie naquela moeda, com ou sem TM', () => {
     const best = sale({ price: 90_000_000, zMove: 'Ghost' });
     const sales = [sale({ price: 30_000_000 }), best, sale({ species: 'Pidgey', price: 500_000_000 }), sale({ currency: 'gems', price: 999 })];
-    expect(topSale(sales, 'gengar', 'coins')).toBe(best);
-    expect(topSale(sales, 'Gengar', 'gems')?.price).toBe(999);
-    expect(topSale(sales, 'Mew', 'coins')).toBeNull();
+    expect(topSale(sales, 'gengar', 'coins', false)).toBe(best);
+    expect(topSale(sales, 'Gengar', 'gems', false)?.price).toBe(999);
+    expect(topSale(sales, 'Mew', 'coins', false)).toBeNull();
+  });
+
+  it('shiny só se compara com shiny, e o que não é shiny só com o que não é', () => {
+    const shiny = sale({ currency: 'gems', price: 500, shiny: true });
+    const plain = sale({ currency: 'gems', price: 9000 });
+    expect(topSale([shiny, plain], 'Gengar', 'gems', true)).toBe(shiny);
+    expect(topSale([shiny, plain], 'Gengar', 'gems', false)).toBe(plain);
+    expect(topSale([plain], 'Gengar', 'gems', true)).toBeNull();
   });
 });

@@ -450,7 +450,8 @@
     },
     "top": {
       "heading": "Maior venda de {{name}}",
-      "intro": "A venda mais cara dos últimos 30 dias em cada moeda, com ou sem TM, e a ficha do pokemon que foi vendido.",
+      "intro": "A venda mais cara dos últimos 30 dias em cada moeda, só entre os que não são shiny, com ou sem TM, e a ficha do pokemon que foi vendido.",
+      "introShiny": "A venda mais cara dos últimos 30 dias, só entre os shiny, com ou sem TM, e a ficha do pokemon que foi vendido.",
       "none": "Nenhuma venda em {{currency}}.",
       "soldAt": "Vendido em {{date}}",
       "grade": "Nota {{grade}}",

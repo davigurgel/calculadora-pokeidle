@@ -14,6 +14,9 @@ import styles from './MarketEvaluator.module.css';
 
 const CURRENCIES: Currency[] = ['coins', 'gems'];
 
+// Shiny só se vende em Gemas: nem procura em Coins, e compara só com shiny.
+const currenciesFor = (shiny: boolean): Currency[] => (shiny ? ['gems'] : CURRENCIES);
+
 // Cola a ficha e vê quanto o pokemon vale nas duas moedas, como a conta foi feita e a maior venda da espécie;
 // com o preço de um anúncio, se ele está barato.
 const MarketEvaluator = () => {
@@ -29,14 +32,14 @@ const MarketEvaluator = () => {
   const data = market.status === 'ready' ? market.market.data : null;
   const estimates = useMemo(() => {
     if (!pokemon || !data) return [];
-    // Shiny só se vende em Gemas: nem procura em Coins.
-    const currencies = pokemon.shiny ? CURRENCIES.filter((currency) => currency === 'gems') : CURRENCIES;
-    return currencies.map((currency) => ({ currency, estimate: estimatePrice(data, queryFromPokemon(pokemon), currency) }));
+    return currenciesFor(pokemon.shiny)
+      .map((currency) => ({ currency, estimate: estimatePrice(data, queryFromPokemon(pokemon), currency) }));
   }, [pokemon, data]);
-  const topSales = useMemo(
-    () => (pokemon && data ? CURRENCIES.map((currency) => ({ currency, sale: topSale(data.sales, pokemon.name, currency) })) : []),
-    [pokemon, data],
-  );
+  const topSales = useMemo(() => {
+    if (!pokemon || !data) return [];
+    return currenciesFor(pokemon.shiny)
+      .map((currency) => ({ currency, sale: topSale(data.sales, pokemon.name, currency, pokemon.shiny) }));
+  }, [pokemon, data]);
   const listing = listingText.trim() ? parseShortPrice(listingText) : null;
   const listingInvalid = listingText.trim() !== '' && listing === null;
 
@@ -111,7 +114,7 @@ const MarketEvaluator = () => {
           </div>
 
           <h3 className={styles.subheading}>{t('market.top.heading', { name: pokemon.name })}</h3>
-          <p className={styles.note}>{t('market.top.intro')}</p>
+          <p className={styles.note}>{t(pokemon.shiny ? 'market.top.introShiny' : 'market.top.intro')}</p>
           <div className={styles.estimates}>
             {topSales.map(({ currency, sale }) => <TopSale key={currency} currency={currency} sale={sale} />)}
           </div>

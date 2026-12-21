@@ -102,6 +102,7 @@ What a pokemon is worth, from real sales in the game's Market global history: to
   - **Trend correction:** each sale from the last 7 days is priced only from earlier ones, and the median error is taken off.
   - When no sale of the species or family has a close score and level, the site warns that the price is less certain. With fewer than 20 sales in the market, the species median is used.
 - **Z-Move and AoE:** the base is the price of the pokemon without a TM, and each TM on the sheet adds 10 pieces at the piece's median price in the same currency (10 pieces make a TM). The **How the price was worked out** box shows the base, each TM and the total; with no piece sales in that currency, the site warns. When the species has sales with the same TMs, their price shows up for comparison.
+- **Shiny apart:** with a shiny sheet, the price, the same-TM comparison and the top sale use only shiny sales (and only in Gems); without shiny, only non-shiny sales.
 - **Top sale:** the species' most expensive sale in the last 30 days, in Coins and in Gems, with the date, level, score, potency, quality, TMs and the IV, value and refinement of each stat of the pokemon sold.
 - **Non-shiny Gems:** prices vary a lot for the same pokemon, so the site warns the value is only a reference.
 - **Gems floor:** many players sell common pokemon for up to 5 Gems. Those sales are counted separately, so they don't drag down the price of real sellers.

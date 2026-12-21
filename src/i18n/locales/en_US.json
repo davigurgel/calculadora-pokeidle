@@ -440,7 +440,8 @@
     },
     "top": {
       "heading": "Top sale of {{name}}",
-      "intro": "The most expensive sale of the last 30 days in each currency, with or without TM, and the sheet of the pokemon that was sold.",
+      "intro": "The most expensive sale of the last 30 days in each currency, among non-shiny ones only, with or without TM, and the sheet of the pokemon that was sold.",
+      "introShiny": "The most expensive sale of the last 30 days, among shiny ones only, with or without TM, and the sheet of the pokemon that was sold.",
       "none": "No sales in {{currency}}.",
       "soldAt": "Sold on {{date}}",
       "grade": "Score {{grade}}",
