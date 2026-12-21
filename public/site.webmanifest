@@ -1,7 +1,7 @@
 {
   "name": "Calculadora PokeIdle",
   "short_name": "PokeIdle Calc",
-  "description": "Compare pokemon, calcule o XP e monte o seu time no PokeIdle.",
+  "description": "Compare pokemons, calcule o XP e monte o seu time no PokeIdle.",
   "lang": "pt-BR",
   "start_url": "/",
   "display": "standalone",
