@@ -108,6 +108,7 @@ const MarketEvaluator = () => {
             {estimates.map(({ currency, estimate }) => (
               <MarketEstimate
                 key={currency} currency={currency} estimate={estimate} name={pokemon.name} shiny={pokemon.shiny}
+                grade={pokemon.grade} level={pokemon.level}
                 listing={currency === listingCurrency ? listing : null}
               />
             ))}

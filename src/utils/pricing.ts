@@ -49,6 +49,77 @@ const rangeOf = (prices: number[]): PriceRange => {
   return { median: quantile(sorted, 0.5), low: quantile(sorted, 0.25), high: quantile(sorted, 0.75) };
 };
 
+// ---------- Comparação com as vendas da espécie ----------
+
+// Com poucas vendas na família não dá para ajustar a curva do mercado. O preço sai então da comparação
+// direta com as vendas da espécie: uma reta "nota → log do preço", em que as vendas de nível parecido
+// com o da ficha pesam mais. A nota já resume IV, qualidade, potência e shiny; o nível conta pelo peso.
+
+// Nível 2,7× maior ou menor que o da ficha (1 em escala de log) pesa ~60%; 7× pesa ~14%.
+export const COMPARE_LEVEL_SPREAD = 1;
+// No máximo ×20 por ponto de nota: com 2 ou 3 vendas, a reta pode sair torta.
+export const MAX_GRADE_SLOPE = Math.log(20);
+// Menor meia-largura da faixa (em log): com 2 vendas a reta passa nelas e o erro seria zero.
+export const COMPARE_MIN_SPREAD = 0.2;
+// Fora das notas vendidas, o preço não passa de 2× a venda mais cara nem fica abaixo da metade da mais barata.
+export const COMPARE_REACH = 2;
+
+const hasGrade = (grade: number | null): grade is number => grade !== null && grade > 0;
+
+export const comparePrice = (sales: MarketSale[], query: PriceQuery): PriceRange | null => {
+  if (sales.length === 0) return null;
+  const level = Math.log(Math.max(1, query.level));
+  const byGrade = hasGrade(query.grade) && sales.every((sale) => hasGrade(sale.grade));
+  const points = sales.map((sale) => ({
+    gap: byGrade ? sale.grade - (query.grade as number) : 0,
+    value: Math.log(sale.price),
+    weight: Math.exp(-((Math.log(Math.max(1, sale.level)) - level) ** 2) / (2 * COMPARE_LEVEL_SPREAD ** 2)),
+  }));
+  const total = points.reduce((sum, point) => sum + point.weight, 0);
+  const meanGap = points.reduce((sum, point) => sum + point.weight * point.gap, 0) / total;
+  const meanValue = points.reduce((sum, point) => sum + point.weight * point.value, 0) / total;
+  const spreadGap = points.reduce((sum, point) => sum + point.weight * (point.gap - meanGap) ** 2, 0);
+  const covariance = points.reduce((sum, point) => sum + point.weight * (point.gap - meanGap) * (point.value - meanValue), 0);
+  // Nota melhor nunca deixa o pokemon mais barato.
+  const slope = spreadGap > 1e-9 ? Math.min(MAX_GRADE_SLOPE, Math.max(0, covariance / spreadGap)) : 0;
+  const prices = sales.map((sale) => sale.price);
+  const lowest = Math.log(Math.min(...prices) / COMPARE_REACH);
+  const highest = Math.log(Math.max(...prices) * COMPARE_REACH);
+  // O centro é a mediana ponderada das vendas trazidas para a nota da ficha pela reta: uma venda fora da curva
+  // não puxa o preço, e com todas da mesma nota é a mediana delas.
+  const adjusted = weightedQuantile(points.map((point) => ({ value: point.value - slope * point.gap, weight: point.weight })), 0.5);
+  const center = Math.min(highest, Math.max(lowest, adjusted));
+  const residual = Math.sqrt(points.reduce((sum, point) => sum + point.weight * (point.value - (center + slope * point.gap)) ** 2, 0) / total);
+  const spread = Math.max(COMPARE_MIN_SPREAD, residual);
+  // Os preços do jogo são inteiros.
+  return { median: Math.round(Math.exp(center)), low: Math.round(Math.exp(center - spread)), high: Math.round(Math.exp(center + spread)) };
+};
+
+// A mais barata, a do meio e a mais cara (sem repetir), da mais barata para a mais cara.
+export const referenceSales = (sales: MarketSale[]): MarketSale[] => {
+  const sorted = [...sales].sort((first, other) => first.price - other.price);
+  if (sorted.length <= 3) return sorted;
+  return [sorted[0], sorted[Math.floor((sorted.length - 1) / 2)], sorted[sorted.length - 1]];
+};
+
+// Nota da ficha contra a de uma venda: diferença de até 0,1 é parecida. null sem nota para comparar.
+export const SIMILAR_GRADE = 0.1;
+
+export const gradeComparison = (grade: number | null, saleGrade: number): 'better' | 'similar' | 'worse' | null => {
+  if (!hasGrade(grade) || !hasGrade(saleGrade)) return null;
+  if (grade - saleGrade > SIMILAR_GRADE) return 'better';
+  if (saleGrade - grade > SIMILAR_GRADE) return 'worse';
+  return 'similar';
+};
+
+// A venda mais parecida com a ficha: pela nota e, um pouco, pelo nível (o nível sobe treinando).
+export const closestSale = (sales: MarketSale[], grade: number | null, level: number): MarketSale | null => {
+  if (!hasGrade(grade) || sales.length === 0) return null;
+  const distance = (sale: MarketSale) => Math.abs(sale.grade - grade)
+    + 0.25 * Math.abs(Math.log(Math.max(1, sale.level)) - Math.log(Math.max(1, level)));
+  return sales.reduce((best, sale) => (distance(sale) < distance(best) ? sale : best));
+};
+
 // A idade de uma venda, em dias.
 const saleDay = (at: number): number => at / 86_400_000;
 
@@ -345,12 +416,13 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     correction = market.correction !== 0 ? Math.exp(market.correction) : null;
     distant = residuals.closest < DISTANT_LIKENESS;
   } else {
-    // Mercado pequeno demais para a curva, ou a espécie só vendeu no piso.
-    const prices = trimOutliers((priced.length > 0 ? priced : floor).map((sale) => sale.price));
-    if (prices.length === 0) return null;
-    base = rangeOf(prices);
-    method = 'species';
-    speciesCount = prices.length;
+    // Mercado pequeno demais para a curva, ou a espécie só vendeu no piso: compara com as vendas da espécie.
+    const compared = priced.length > 0 ? priced : floor;
+    const range = comparePrice(compared, query);
+    if (!range) return null;
+    base = range;
+    method = 'compared';
+    speciesCount = compared.length;
   }
 
   const tms: TmValue[] = [];
@@ -389,6 +461,7 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     lastSale,
     sameTms: withSameTms.length > 0 ? { ...rangeOf(withSameTms), count: withSameTms.length } : null,
     floor: floor.length > 0 && priced.length > 0 ? { count: floor.length, median: median(floor.map((sale) => sale.price)) } : null,
+    references: referenceSales(priced.length > 0 ? priced : floor),
   };
 };
 

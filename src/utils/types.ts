@@ -327,7 +327,7 @@ export type MarketData = {
 
 // Como o preço saiu: da curva do mercado com as vendas pesadas pela semelhança ou, com poucas
 // vendas no mercado inteiro, da mediana da espécie.
-export type PriceMethod = 'weighted' | 'species';
+export type PriceMethod = 'weighted' | 'compared';
 
 export type PriceQuery = {
   species: string;
@@ -368,6 +368,8 @@ export type PriceEstimate = PriceRange & {
   // Vendas de verdade da espécie com os mesmos TMs, para comparar com a conta.
   sameTms: (PriceRange & { count: number }) | null;
   floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
+  // Vendas da espécie (sem TM) para comparar com a ficha: a mais barata, a do meio e a mais cara.
+  references: MarketSale[];
 };
 
 export type ListingVerdict = 'cheap' | 'fair' | 'expensive';

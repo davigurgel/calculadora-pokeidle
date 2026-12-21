@@ -459,6 +459,17 @@
       "value": "Value",
       "refineColumn": "Refine"
     },
+    "compare": {
+      "heading": "Compared with sales of {{name}}",
+      "only": "Only sale",
+      "cheapest": "Cheapest",
+      "middle": "Middle",
+      "priciest": "Priciest",
+      "better": "your score: higher",
+      "similar": "your score: similar",
+      "worse": "your score: lower",
+      "closest": "Yours (score {{grade}}, Lv {{level}}) is closest to the {{price}} sale. Compared with these sales, without TM it is worth ~{{median}}: the higher the score, the pricier, and sales with similar score and level weigh more."
+    },
     "currency": {
       "coins": "Coins",
       "gems": "Gems"
@@ -467,7 +478,7 @@
     "worthTitle": "Estimated from {{count, integer}} sales of the species in the last 30 days (Market tab)",
     "method": {
       "weighted": "Sales without TM of the family count, with more weight for the same species, similar score and level, the same potency and more recent sales. Score, level and potency adjust the price.",
-      "species": "Few sales in the family: it is the median of the species, unadjusted."
+      "compared": "Few sales in the family: the price comes from comparing with the species' sales, by score and level."
     }
   },
   "types": {

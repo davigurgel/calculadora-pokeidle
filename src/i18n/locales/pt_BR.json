@@ -469,6 +469,17 @@
       "value": "Valor",
       "refineColumn": "Refino"
     },
+    "compare": {
+      "heading": "Comparado com vendas de {{name}}",
+      "only": "Única venda",
+      "cheapest": "Mais barata",
+      "middle": "Do meio",
+      "priciest": "Mais cara",
+      "better": "nota do seu: maior",
+      "similar": "nota do seu: parecida",
+      "worse": "nota do seu: menor",
+      "closest": "O seu (nota {{grade}}, Nv {{level}}) fica mais perto da venda de {{price}}. Pela comparação com essas vendas, sem TM ele vale ~{{median}}: quanto maior a nota, mais caro, e as vendas de nota e nível parecidos pesam mais."
+    },
     "currency": {
       "coins": "Coins",
       "gems": "Gemas"
@@ -477,7 +488,7 @@
     "worthTitle": "Estimado com {{count, integer}} vendas da espécie nos últimos 30 dias (aba Mercado)",
     "method": {
       "weighted": "Entram as vendas sem TM da família, com mais peso para as da mesma espécie, de nota e nível parecidos, da mesma potência e mais recentes. Nota, nível e potência ajustam o preço.",
-      "species": "Poucas vendas na família: é a mediana da espécie, sem ajuste."
+      "compared": "Poucas vendas na família: o preço sai da comparação com as vendas da espécie, pela nota e pelo nível."
     }
   },
   "types": {

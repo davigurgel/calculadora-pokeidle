@@ -4,12 +4,15 @@ import { gemsToUsd, sellerReceives } from '../../../../utils/commission';
 import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../../../utils/market';
 import { FRAGMENTS_PER_TM, listingVerdict } from '../../../../utils/pricing';
 import type { Currency, FragmentKind, PriceEstimate } from '../../../../utils/types';
+import SalesComparison from '../SalesComparison/SalesComparison';
 import styles from './MarketEstimate.module.css';
 
 type MarketEstimateProps = {
   currency: Currency;
   estimate: PriceEstimate | null;
   name: string;
+  grade: number | null;
+  level: number;
   shiny: boolean;
   listing: number | null; // preço do anúncio digitado, quando é nesta moeda
 };
@@ -35,7 +38,7 @@ const MISSING_KEYS = {
 } as const satisfies Record<FragmentKind, string>;
 
 // O preço numa moeda: a mediana, a faixa do meio, o que cada TM soma, o que cai para quem vende e de onde veio a conta.
-const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEstimateProps) => {
+const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing }: MarketEstimateProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const short = (value: number) => formatShortPrice(value, locale);
@@ -60,6 +63,9 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
       {title}
       <p className={styles.price}>~{short(estimate.median)}</p>
       <p className={styles.detail}>{t('market.result.range', { low: short(estimate.low), high: short(estimate.high) })}</p>
+      <SalesComparison
+        name={name} grade={grade} level={level} references={estimate.references} method={estimate.method} median={estimate.base.median}
+      />
       {hasTms && (
         <div className={styles.calculation}>
           <p className={styles.calculationHeading}>{t('market.result.tmHeading')}</p>
@@ -130,7 +136,7 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
           })}
         </p>
       )}
-      {estimate.method === 'species' && estimate.speciesCount < FEW_SALES && <p className={styles.muted}>{t('market.result.few')}</p>}
+      {estimate.method === 'compared' && estimate.speciesCount < FEW_SALES && <p className={styles.muted}>{t('market.result.few')}</p>}
       {currency === 'gems' && !shiny && <p className={styles.muted}>{t('market.result.gemsSpread')}</p>}
       {estimate.floor && (
         <p className={styles.muted}>{t('market.result.floor', { count: estimate.floor.count, max: GEM_FLOOR_MAX })}</p>
