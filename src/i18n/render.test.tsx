@@ -5,6 +5,7 @@ import Footer from '../layout/Footer/Footer';
 import Header from '../layout/Header/Header';
 import MarketEstimate from '../pages/Market/components/MarketEstimate/MarketEstimate';
 import MarketPage from '../pages/Market/MarketPage';
+import PokemonDetails from '../components/PokemonDetails/PokemonDetails';
 import PokemonSummary from '../pages/Market/components/PokemonSummary/PokemonSummary';
 import PriceCharts from '../pages/Market/components/PriceCharts/PriceCharts';
 import TopSale from '../pages/Market/components/TopSale/TopSale';
@@ -93,6 +94,10 @@ const renderAll = (): string => {
         const pokemon = parseFicha(text);
         return pokemon ? <PokemonSummary key={text.length} pokemon={pokemon} /> : null;
       })}
+      {(() => {
+        const pokemon = parseFicha(gengar);
+        return pokemon ? <PokemonDetails pokemon={pokemon} showPower={false} /> : null;
+      })()}
       {[5.5, null].map((grade) => (
         <PriceCharts
           key={String(grade)} name="Gengar" grade={grade} level={600}

@@ -63,7 +63,21 @@
     "remove": "Remover",
     "undo": "Desfazer",
     "pokemonNumber": "Pokemon {{number}}",
-    "pastePlaceholder": "Cole aqui a ficha do pokemon (botão Copiar p/ ChatGPT do jogo)"
+    "pastePlaceholder": "Cole aqui a ficha do pokemon (botão Copiar p/ ChatGPT do jogo)",
+    "details": {
+      "grade": "Nota",
+      "power": "Poder (⚔)",
+      "potency": "Potência",
+      "quality": "Qualidade",
+      "qualityRank": "Melhor que {{rank}}% dos nascimentos.",
+      "iv": "IV",
+      "yes": "Sim",
+      "no": "Não",
+      "caption": "Base, IV e valor de cada stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Valor (Nv {{level}})"
+    }
   },
   "compare": {
     "intro": "Cole a ficha de cada pokemon e compare os stats com a régua de nível de cada lugar do jogo: hunt, PvP, Guerra de Guilds ou Showdown.",
@@ -239,7 +253,10 @@
       "missing_other": "Faltam {{count}} pokemon para fechar o time de {{size}}.",
       "outOfRoleLabel": "Por que fora da função?",
       "outOfRole": "Fora da função: não sobrou nenhum {{slot}} na lista, então a vaga de {{slot}} ficou com o mais forte que sobrou, um {{own}}.",
-      "huntScore": "⚔ {{power, integer}} × {{band}} do bando (AoE) = {{score, integer}}"
+      "huntScore": "⚔ {{power, integer}} × {{band}} do bando (AoE) = {{score, integer}}",
+      "details": "Detalhes",
+      "showDetails": "Ver detalhes de {{name}}",
+      "hideDetails": "Esconder detalhes de {{name}}"
     },
     "positioning": {
       "heading": "Posicionamento",
@@ -505,19 +522,7 @@
       "columnDate": "Data"
     },
     "summary": {
-      "shiny": "shiny",
-      "grade": "Nota",
-      "power": "Poder (⚔)",
-      "potency": "Potência",
-      "quality": "Qualidade",
-      "qualityRank": "Melhor que {{rank}}% dos nascimentos.",
-      "iv": "IV",
-      "yes": "Sim",
-      "no": "Não",
-      "caption": "Base, IV e valor de cada stat",
-      "stat": "Stat",
-      "base": "Base",
-      "value": "Valor (Nv {{level}})"
+      "shiny": "shiny"
     },
     "notice": {
       "title": "Em construção.",

@@ -63,7 +63,21 @@
     "remove": "Remove",
     "undo": "Undo",
     "pokemonNumber": "Pokemon {{number}}",
-    "pastePlaceholder": "Paste the pokemon sheet here (the game's Copy for ChatGPT button)"
+    "pastePlaceholder": "Paste the pokemon sheet here (the game's Copy for ChatGPT button)",
+    "details": {
+      "grade": "Score",
+      "power": "Power (⚔)",
+      "potency": "Potency",
+      "quality": "Quality",
+      "qualityRank": "Better than {{rank}}% of births.",
+      "iv": "IV",
+      "yes": "Yes",
+      "no": "No",
+      "caption": "Base, IV and value of each stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Value (Lv {{level}})"
+    }
   },
   "compare": {
     "intro": "Paste each pokemon's sheet and compare their stats on the level scale of each place in the game: hunt, PvP, Guild War or Showdown.",
@@ -236,7 +250,10 @@
       "missing_other": "{{count}} more pokemon needed to fill the team of {{size}}.",
       "outOfRoleLabel": "Why out of role?",
       "outOfRole": "Out of role: there was no {{slot}} left on the list, so the {{slot}} slot went to the strongest one left, a {{own}}.",
-      "huntScore": "⚔ {{power, integer}} × {{band}} in the pack (AoE) = {{score, integer}}"
+      "huntScore": "⚔ {{power, integer}} × {{band}} in the pack (AoE) = {{score, integer}}",
+      "details": "Details",
+      "showDetails": "Show details of {{name}}",
+      "hideDetails": "Hide details of {{name}}"
     },
     "positioning": {
       "heading": "Positioning",
@@ -494,19 +511,7 @@
       "columnDate": "Date"
     },
     "summary": {
-      "shiny": "shiny",
-      "grade": "Score",
-      "power": "Power (⚔)",
-      "potency": "Potency",
-      "quality": "Quality",
-      "qualityRank": "Better than {{rank}}% of births.",
-      "iv": "IV",
-      "yes": "Yes",
-      "no": "No",
-      "caption": "Base, IV and value of each stat",
-      "stat": "Stat",
-      "base": "Base",
-      "value": "Value (Lv {{level}})"
+      "shiny": "shiny"
     },
     "notice": {
       "title": "Under construction.",
