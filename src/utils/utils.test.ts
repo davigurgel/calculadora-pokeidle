@@ -459,12 +459,13 @@ describe('cores das faixas', () => {
 
   it('bate com os selos de IV do jogo', () => {
     const seen: [number, string][] = [
-      [87, 'cinza'], [93, 'cinza'], [94, 'cinza'],
+      [36, 'cinza'], [87, 'cinza'], [93, 'cinza'], [94, 'cinza'],
+      [109, 'verde'], [114, 'verde'], [116, 'verde'], [119, 'verde'],
       [102, 'verde'], [103, 'verde'], [104, 'verde'], [111, 'verde'], [112, 'verde'], [113, 'verde'], [115, 'verde'],
       [117, 'verde'], [118, 'verde'], [120, 'verde'], [121, 'verde'], [122, 'verde'], [123, 'verde'], [124, 'verde'],
       [125, 'verde'], [126, 'verde'], [127, 'verde'], [128, 'verde'], [130, 'verde'], [131, 'verde'], [132, 'verde'],
       [134, 'verde'], [135, 'verde'], [136, 'verde'],
-      [138, 'azul'], [139, 'azul'], [143, 'azul'], [144, 'azul'], [146, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'],
+      [137, 'azul'], [138, 'azul'], [139, 'azul'], [141, 'azul'], [158, 'azul'], [143, 'azul'], [144, 'azul'], [146, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'],
       [152, 'azul'], [153, 'azul'], [161, 'azul'], [163, 'azul'],
       [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'],
     ];
@@ -473,7 +474,11 @@ describe('cores das faixas', () => {
 
   it('bate com os selos de qualidade do jogo', () => {
     const seen: [number, string][] = [
-      [1.159, 'verde'],
+      [0.946, 'cinza'], [1.038, 'cinza'], [1.043, 'cinza'], [1.044, 'cinza'], [1.06, 'cinza'], [1.076, 'cinza'], [1.094, 'cinza'],
+      [1.129, 'verde'], [1.159, 'verde'], [1.213, 'verde'],
+      [1.304, 'azul'], [1.426, 'azul'], [1.486, 'azul'], [1.499, 'azul'],
+      [1.514, 'roxo'], [1.568, 'roxo'], [1.581, 'roxo'], [1.588, 'roxo'], [1.592, 'roxo'], [1.595, 'roxo'],
+      [1.777, 'dourado'], [1.783, 'dourado'], [1.784, 'dourado'], [1.79, 'dourado'],
       [1.302, 'azul'], [1.394, 'azul'], [1.419, 'azul'], [1.456, 'azul'], [1.484, 'azul'], [1.49, 'azul'], [1.495, 'azul'],
       [1.509, 'roxo'], [1.518, 'roxo'], [1.534, 'roxo'], [1.535, 'roxo'], [1.536, 'roxo'], [1.564, 'roxo'], [1.569, 'roxo'],
       [1.571, 'roxo'], [1.573, 'roxo'], [1.574, 'roxo'], [1.576, 'roxo'], [1.577, 'roxo'], [1.579, 'roxo'], [1.58, 'roxo'],

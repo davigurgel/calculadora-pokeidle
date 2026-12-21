@@ -84,10 +84,9 @@ const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.m
 
 // Onde começa cada cor depois do cinza: verde, azul, roxo e dourado. Deduzido de mais de 90 selos do Mercado
 // do jogo (21/12/2026).
-// Qualidade em degraus de 0,2: 1,495 azul, 1,509 roxo, 1,599 roxo, 1,700 dourado. O verde começa em algum ponto
-// abaixo de 1,159 (a menor vista, verde): 1,1 segue o degrau.
+// Qualidade em degraus de 0,2: 1,094 cinza, 1,129 verde, 1,499 azul, 1,509 roxo, 1,599 roxo, 1,700 dourado.
 export const QUALITY_CUTS = [1.1, 1.3, 1.5, 1.7];
-// IV somado: 94 cinza e 102 verde, 136 verde e 138 azul, 163 azul e 166 roxo, 179 ainda roxo. O dourado começa
+// IV somado: 94 cinza e 102 verde, 136 verde e 137 azul, 163 azul e 166 roxo, 179 ainda roxo. O dourado começa
 // acima de 179 (nenhum visto): 183 é 95% da escala de 6 a 192, seguindo os outros cortes (50%, 70% e 85%).
 export const IV_TOTAL_CUTS = [99, 137, 165, 183];
 
