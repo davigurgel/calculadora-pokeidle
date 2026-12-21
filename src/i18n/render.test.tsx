@@ -3,6 +3,11 @@ import { afterAll, describe, expect, it } from 'vitest';
 import ComparePage from '../pages/Compare/ComparePage';
 import Footer from '../layout/Footer/Footer';
 import Header from '../layout/Header/Header';
+import MarketEstimate from '../pages/Market/components/MarketEstimate/MarketEstimate';
+import MarketPage from '../pages/Market/MarketPage';
+import PokemonSummary from '../pages/Market/components/PokemonSummary/PokemonSummary';
+import PriceCharts from '../pages/Market/components/PriceCharts/PriceCharts';
+import TopSale from '../pages/Market/components/TopSale/TopSale';
 import PokemonCard from '../pages/Compare/components/PokemonCard/PokemonCard';
 import RosterList from '../pages/Team/components/RosterList/RosterList';
 import TeamPage from '../pages/Team/TeamPage';
@@ -15,12 +20,12 @@ import { LANGUAGES } from '../utils/language';
 import type { Language } from '../utils/language';
 import { buildTeamPlan, createRosterEntry } from '../utils/team';
 import type { RosterEntry } from '../utils/types';
-import { compare } from '../utils/utils';
+import { compare, parseFicha } from '../utils/utils';
 import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
-const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team|types|footer)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
+const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team|types|footer|market)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
 
 const textOf = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -60,6 +65,67 @@ const renderAll = (): string => {
       <XpPage />
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
       <TeamPage />
+      <MarketPage />
+      <MarketEstimate currency="coins" estimate={null} name="Gengar" grade={null} level={1} shiny={false} />
+      <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny />
+      {([1, 3] as const).map((count) => (
+        <MarketEstimate
+          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={false}
+          estimate={{
+            currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
+            base: { median: 250, low: 200, high: 280 },
+            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: count === 1 }],
+            missingTms: ['zMove', 'aoe'],
+            sameTms: { median: 2000, low: 1800, high: 2200, count: 2 },
+            floor: { count: 3, median: 4 },
+            sales: [],
+            references: [1, 2, 3].slice(0, count).map((id) => ({
+              id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 100 * id, currency: 'gems', price: 500 * id, shiny: false,
+              grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
+              ivs: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+              stats: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+              refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null }, refineTotal: 0,
+            })),
+          }}
+        />
+      ))}
+      {[gengar, gengar.replace(/- Qualidade:[^\n]*\n/, '').replace(/- IV somado:[^\n]*\n/, '')].map((text) => {
+        const pokemon = parseFicha(text);
+        return pokemon ? <PokemonSummary key={text.length} pokemon={pokemon} /> : null;
+      })}
+      {[5.5, null].map((grade) => (
+        <PriceCharts
+          key={String(grade)} name="Gengar" grade={grade} level={600}
+          estimates={[{ currency: 'coins', estimate: null }, {
+            currency: 'gems',
+            estimate: {
+              currency: 'gems', speciesCount: 3, familyCount: 0, distant: false, median: 900, low: 600, high: 1200, lastSale: 0,
+              base: { median: 900, low: 600, high: 1200 }, tms: [], missingTms: [], sameTms: null, floor: null, references: [],
+              sales: [1, 2, 3].map((id) => ({
+                id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 200 * id, currency: 'gems', price: 400 * id, shiny: false,
+                grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
+                ivs: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+                stats: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+                refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null }, refineTotal: 0,
+              })),
+            },
+          }]}
+        />
+      ))}
+      <TopSale currency="coins" sale={null} shiny={false} />
+      <TopSale currency="gems" sale={null} shiny />
+      <TopSale
+        currency="gems"
+        shiny
+        sale={{
+          id: 1, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 300, currency: 'gems', price: 1800, shiny: true,
+          grade: 5.2, ivTotal: 150, potency: 2, quality: 1.3, zMove: 'Ghost', aoe: true,
+          ivs: { HP: 31, ATK: 20, DEF: 25, 'SP.ATK': 31, 'SP.DEF': 22, SPD: 21 },
+          stats: { HP: 900, ATK: 400, DEF: 500, 'SP.ATK': 1200, 'SP.DEF': 600, SPD: 700 },
+          refine: { HP: 1, ATK: null, DEF: 2, 'SP.ATK': 3, 'SP.DEF': null },
+          refineTotal: 6,
+        }}
+      />
       {plans.map(({ arena, plan }) => (
         <div key={arena}>
           <TeamResult plan={plan} arena={arena} bandSize={5} />

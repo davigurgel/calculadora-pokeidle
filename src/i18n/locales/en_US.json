@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Compare pokemon",
     "xp": "XP calculator",
-    "time": "Build a team"
+    "time": "Build a team",
+    "mercado": "Market"
   },
   "arenas": {
     "hunt": {
@@ -387,6 +388,131 @@
       }
     }
   },
+  "market": {
+    "intro": "How much a pokemon is worth, from real sales in the Market's Global History, in Coins and in Gems.",
+    "data": {
+      "loading": "Fetching the market sales…",
+      "error": "Couldn't fetch the market sales. Check your connection and try again.",
+      "retry": "Try again",
+      "updated": "Sales from the last 30 days, updated on {{date}}: {{species, integer}} species and {{items, integer}} items with sales.",
+      "source": "Sales are collected automatically every 30 minutes, without nicknames, and kept in the <repo>data repository</repo>."
+    },
+    "evaluate": {
+      "heading": "Price a pokemon",
+      "waitingFicha": "Paste the sheet to see how much the pokemon is worth.",
+      "unreadable": "Couldn't read that sheet.",
+      "loading": "Fetching the sales of {{name}}…",
+      "error": "Couldn't fetch the sales of {{name}}. Check your connection and try again.",
+      "outland": "Outland variant: worth much less than the normal form, and only its own sales count.",
+      "shiny": "Shinies only sell for Gems."
+    },
+    "result": {
+      "in_coins": "In Coins",
+      "in_gems": "In Gems",
+      "range": "Likely range: {{low}} to {{high}}",
+      "receivesCoins": "You receive ~{{net}} (15% fee)",
+      "receivesGems": "You receive ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
+      "few": "Few sales: use it as a reference, not as an exact price.",
+      "floor": "Another {{count, integer}} sold for up to {{max}} Gems: that is the floor of buyers who grab anything cheap.",
+      "noSales": "No sales of {{name}} in {{currency}} in the last 30 days.",
+      "noSalesShiny": "No sales of shiny {{name}} in {{currency}} in the last 30 days. Shiny is only compared with shiny.",
+      "tmHeading": "Z-Move and AoE",
+      "tmZMove": "With Z-Move the price tends to go up by ~{{total}} {{currency}}.",
+      "tmAoe": "With AoE the price tends to go up by ~{{total}} {{currency}}.",
+      "tmZMoveImpact": "The Z-Move adds ~{{total}} {{currency}} to the pokemon's price.",
+      "tmAoeImpact": "The AoE adds ~{{total}} {{currency}} to the pokemon's price.",
+      "tmsImpact": "Together, the Z-Move and the AoE add ~{{total}} {{currency}} to the pokemon's price.",
+      "tmPieces_one": "{{pieces}} fragments × {{fragment}} (price of 1 fragment sale)",
+      "tmPieces_other": "{{pieces}} fragments × {{fragment}} (median of {{count, integer}} fragment sales)",
+      "withTms": "Without TM: ~{{base}} · with this sheet's TMs: ~{{total}}",
+      "missingZMove": "No Z-Move fragment sales in {{currency}} in the last 30 days: the Z-Move was left out.",
+      "missingAoe": "No AoE fragment sales in {{currency}} in the last 30 days: the AoE was left out.",
+      "tmNote": "A Z-Move and an AoE are made of 10 fragments each: each one adds 10 times the fragment's median sale price. The price without TM uses only sales of pokemon without TM.",
+      "sameTms": "To compare: {{name}} with the same TMs sold for ~{{median}} ({{low}} to {{high}}). Sales: {{count, integer}}.",
+      "gemsSpread": "In Gems, non-shiny pokemon sell at very different prices: use it as a reference.",
+      "basis": "Sales without TM of the species: {{species, integer}} · of the family: {{family, integer}} · latest on {{date}}",
+      "distant": "No sale of the species itself: the price comes from the other species of the family and may be further off."
+    },
+    "top": {
+      "heading": "Top sale of {{name}}",
+      "intro": "The most expensive sale of the last 30 days in each currency, among non-shiny ones only, with or without TM, and the sheet of the pokemon that was sold.",
+      "introShiny": "The most expensive sale of the last 30 days, among shiny ones only, with or without TM, and the sheet of the pokemon that was sold.",
+      "none": "No sales in {{currency}}.",
+      "noneShiny": "No shiny sales in {{currency}}.",
+      "soldAt": "Sold on {{date}}",
+      "grade": "Score {{grade}}",
+      "quality": "Quality {{quality}}",
+      "ivTotal": "IV total {{total, integer}}",
+      "refine": "Refine +{{total, integer}}",
+      "shiny": "Shiny",
+      "caption": "IV, value and refine of each stat of the sold pokemon",
+      "stat": "Stat",
+      "iv": "IV",
+      "value": "Value",
+      "refineColumn": "Refine"
+    },
+    "compare": {
+      "heading": "Compared with sales of {{name}}",
+      "only": "Only sale",
+      "cheapest": "Cheapest",
+      "middle": "Middle",
+      "priciest": "Priciest",
+      "better": "your score: higher",
+      "similar": "your score: similar",
+      "worse": "your score: lower",
+      "adjusted": "with your score and level: ~{{price}}"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gems"
+    },
+    "method": "Each sale without TM of the species (and, with little weight, of the family) is brought to your score and level, and the price is their median. From real sales: each score point multiplies the price by ~1.8; up to Lv 400 the level barely changes the price, and above it each time the level doubles the price gets ~3× higher.",
+    "chart": {
+      "heading": "How score and level move the price of {{name}}",
+      "intro": "Each dot is a sale of {{name}} without TM. In the score chart, each sale shows the price it would have at your pokemon's level; in the level chart, at your pokemon's score. That way each chart shows one effect only. The dashed line is the estimate: each score point ≈ ×1.8 and, above Lv 400, each time the level doubles ≈ ×3. A dot far from the line is a sale that went for more or less than the estimate.",
+      "legendSales": "Sales of {{name}}",
+      "legendYours": "Yours (estimated price, without TM)",
+      "legendRule": "Estimate rule",
+      "gradeTitle": "Score × price",
+      "gradeCaption": "Price of each sale at your Lv {{level}}",
+      "levelTitle": "Level × price",
+      "levelCaption": "Price of each sale at your score {{grade}}",
+      "levelCaptionNoGrade": "Price of each sale",
+      "yours": "yours",
+      "knee": "Lv 400",
+      "paid": "Sold for {{price}}",
+      "saleDetails": "Score {{grade}} · Lv {{level}} · P{{potency}}",
+      "atYourLevel": "At your level: ~{{price}}",
+      "atYourGrade": "At your score: ~{{price}}",
+      "asSold": "On the chart: ~{{price}}",
+      "table_one": "See the sale as a table",
+      "table_other": "See the {{count}} sales as a table",
+      "columnPrice": "Price",
+      "columnGrade": "Score",
+      "columnLevel": "Level",
+      "columnPotency": "Potency",
+      "columnDate": "Date"
+    },
+    "summary": {
+      "shiny": "shiny",
+      "grade": "Score",
+      "power": "Power (⚔)",
+      "potency": "Potency",
+      "quality": "Quality",
+      "qualityRank": "Better than {{rank}}% of births.",
+      "iv": "IV",
+      "yes": "Yes",
+      "no": "No",
+      "caption": "Base, IV and value of each stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Value (Lv {{level}})"
+    },
+    "notice": {
+      "title": "Under construction.",
+      "text": "The Market tab is still being built. Prices come only from public data: the sales shown in the Global history of the game's Market, which we're still collecting. As more sales come in, prices and the math may change. Use them as a reference, not as an exact price."
+    }
+  },
   "types": {
     "label": "Types",
     "title": "Types: strengths and weaknesses",
@@ -403,7 +529,7 @@
     "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar).",
     "trademark": "Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners and appear here only to identify each pokemon.",
     "unofficial": "Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The rules come from the game's wiki, and the values are estimates, with no guarantee.",
-    "privacy": "Privacy: the site doesn't collect data. Your list, theme and language are saved only in this browser. The hosting (Vercel) and the images (GitHub) receive the technical access data, such as the IP address.",
+    "privacy": "Privacy: the site doesn't collect data. Your list, theme and language are saved only in this browser. The hosting (Vercel), the images and the Market sales (GitHub) receive the technical access data, such as the IP address.",
     "copyright": "© {{year}} Davi Gurgel. All rights reserved."
   }
 }

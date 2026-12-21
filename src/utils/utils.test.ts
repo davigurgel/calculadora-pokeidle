@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard, initialCompareState, isInitialCompareState,
-  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha,
+  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor, qualityColor, ivTotalColor, cutTier,
   realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
 import i18n from '../i18n/i18n';
@@ -158,6 +158,11 @@ describe('parseFicha', () => {
       grade: 6.647,
       zMove: false,
       aoe: false,
+      quality: 1.461,
+      qualityRank: 90,
+      ivTotal: 127,
+      ivMax: 192,
+      ivs: { HP: 22, ATK: 19, DEF: 27, 'SP.ATK': 20, 'SP.DEF': 22, SPD: 17 },
       stats: { HP: 5694, ATK: 5327, DEF: 5896, 'SP.ATK': 8793, 'SP.DEF': 6155, SPD: 7884 },
       baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
     });
@@ -175,6 +180,11 @@ describe('parseFicha', () => {
       grade: 6.647,
       zMove: false,
       aoe: false,
+      quality: 1.461,
+      qualityRank: 90,
+      ivTotal: 127,
+      ivMax: 192,
+      ivs: { HP: 22, ATK: 19, DEF: 27, 'SP.ATK': 20, 'SP.DEF': 22, SPD: 17 },
       stats: { HP: 5707, ATK: 5340, DEF: 5910, 'SP.ATK': 8813, 'SP.DEF': 6169, SPD: 7902 },
       baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
     };
@@ -399,6 +409,7 @@ describe('abas', () => {
   it('lê a aba da URL', () => {
     expect(tabFromHash('#xp')).toBe('xp');
     expect(tabFromHash('#comparar')).toBe('comparar');
+    expect(tabFromHash('#mercado')).toBe('mercado');
   });
   it('volta para Comparar com hash vazio ou desconhecido', () => {
     expect(tabFromHash('')).toBe('comparar');
@@ -425,5 +436,60 @@ describe('nota da Calculadora', () => {
 
   it('ficha sem nota (lendário) fica sem nota', () => {
     expect(parseFicha(gengar.replace(/- Nota da Calculadora:[^\n]*\n/, ''))?.grade).toBeNull();
+  });
+});
+
+describe('cores das faixas', () => {
+  it('cada potência tem a sua cor, de P1 a P5', () => {
+    expect(potencyColor(1)).toBe('var(--tier-1)');
+    expect(potencyColor(5)).toBe('var(--tier-5)');
+    expect(potencyColor(9)).toBe('var(--tier-5)');
+  });
+
+  it('a faixa é quantos cortes o valor passou', () => {
+    expect(cutTier(1.0, [1.1, 1.3, 1.5, 1.7])).toBe(1);
+    expect(cutTier(1.3, [1.1, 1.3, 1.5, 1.7])).toBe(3);
+    expect(cutTier(0.8 + 0.9, [1.1, 1.3, 1.5, 1.7])).toBe(5);
+    expect(cutTier(192, [99, 137, 165, 184])).toBe(5);
+  });
+
+  // Os selos das vendas do Mercado do jogo de 21/12/2026: cada valor com a cor que o jogo mostrou.
+  const COLORS = ['', 'cinza', 'verde', 'azul', 'roxo', 'dourado'];
+  const name = (color: string) => COLORS[Number(/\d/.exec(color)?.[0])];
+
+  it('bate com os selos de IV do jogo', () => {
+    const seen: [number, string][] = [
+      [36, 'cinza'], [87, 'cinza'], [93, 'cinza'], [94, 'cinza'],
+      [109, 'verde'], [114, 'verde'], [116, 'verde'], [119, 'verde'],
+      [102, 'verde'], [103, 'verde'], [104, 'verde'], [111, 'verde'], [112, 'verde'], [113, 'verde'], [115, 'verde'],
+      [117, 'verde'], [118, 'verde'], [120, 'verde'], [121, 'verde'], [122, 'verde'], [123, 'verde'], [124, 'verde'],
+      [125, 'verde'], [126, 'verde'], [127, 'verde'], [128, 'verde'], [130, 'verde'], [131, 'verde'], [132, 'verde'],
+      [134, 'verde'], [135, 'verde'], [136, 'verde'],
+      [137, 'azul'], [138, 'azul'], [139, 'azul'], [141, 'azul'], [158, 'azul'], [143, 'azul'], [144, 'azul'], [146, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'],
+      [152, 'azul'], [153, 'azul'], [161, 'azul'], [163, 'azul'],
+      [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'], [180, 'roxo'], [181, 'roxo'], [182, 'roxo'],
+      [184, 'dourado'], [188, 'dourado'],
+    ];
+    seen.forEach(([total, color]) => expect([total, name(ivTotalColor(total))]).toEqual([total, color]));
+  });
+
+  it('bate com os selos de qualidade do jogo', () => {
+    const seen: [number, string][] = [
+      [0.892, 'cinza'], [0.946, 'cinza'], [1.038, 'cinza'], [1.043, 'cinza'], [1.044, 'cinza'], [1.06, 'cinza'], [1.076, 'cinza'], [1.094, 'cinza'],
+      [1.129, 'verde'], [1.159, 'verde'], [1.213, 'verde'],
+      [1.327, 'azul'], [1.341, 'azul'], [1.442, 'azul'],
+      [1.542, 'roxo'], [1.555, 'roxo'], [1.557, 'roxo'], [1.56, 'roxo'], [1.577, 'roxo'], [1.593, 'roxo'],
+      [1.72, 'dourado'], [1.771, 'dourado'],
+      [1.304, 'azul'], [1.426, 'azul'], [1.486, 'azul'], [1.499, 'azul'],
+      [1.514, 'roxo'], [1.568, 'roxo'], [1.581, 'roxo'], [1.588, 'roxo'], [1.592, 'roxo'], [1.595, 'roxo'],
+      [1.777, 'dourado'], [1.783, 'dourado'], [1.784, 'dourado'], [1.79, 'dourado'],
+      [1.302, 'azul'], [1.394, 'azul'], [1.419, 'azul'], [1.456, 'azul'], [1.484, 'azul'], [1.49, 'azul'], [1.495, 'azul'],
+      [1.509, 'roxo'], [1.518, 'roxo'], [1.534, 'roxo'], [1.535, 'roxo'], [1.536, 'roxo'], [1.564, 'roxo'], [1.569, 'roxo'],
+      [1.571, 'roxo'], [1.573, 'roxo'], [1.574, 'roxo'], [1.576, 'roxo'], [1.577, 'roxo'], [1.579, 'roxo'], [1.58, 'roxo'],
+      [1.585, 'roxo'], [1.599, 'roxo'],
+      [1.7, 'dourado'], [1.711, 'dourado'], [1.714, 'dourado'], [1.734, 'dourado'], [1.741, 'dourado'], [1.761, 'dourado'],
+      [1.768, 'dourado'], [1.787, 'dourado'], [1.8, 'dourado'],
+    ];
+    seen.forEach(([quality, color]) => expect([quality, name(qualityColor(quality))]).toEqual([quality, color]));
   });
 });

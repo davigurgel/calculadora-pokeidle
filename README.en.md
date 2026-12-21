@@ -2,7 +2,7 @@
 
 [Português](README.md) · **English** · [Español](README.es.md)
 
-Tools for players of [PokeIdle](https://pokeidle.io/?ref=82DYDX7), the idle pokemon MMO played at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), in three tabs.
+Tools for players of [PokeIdle](https://pokeidle.io/?ref=82DYDX7), the idle pokemon MMO played at [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), in four tabs.
 
 ## Languages
 
@@ -87,6 +87,28 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 - **Privacy:** the site doesn't collect data. The list, board, theme and language are saved only in the user's browser. The hosting (Vercel) and the images (GitHub) receive the technical access data, such as the IP address.
 - **License:** all rights reserved. The code is public to be read, but it may not be copied, modified or published without permission. See [LICENSE](LICENSE).
 
+## Market
+
+What a pokemon is worth, from real sales in the game's Market global history, in Coins and in Gems. The tab is under construction, and a notice at the top says prices come only from public data in the game's Market and may change as more sales come in.
+
+- **Sales:** a collector asks for the Market global history every 30 seconds and publishes the sales every 30 minutes to the [data repository](https://github.com/davigurgel/pokeidle-mercado-dados), keeping the last 30 days. The tab reads from there only the family of the pokemon on the sheet and the TM pieces, and shows when the data was updated.
+- **Cleanup:** trades between accounts of the same person (flagged by the collector) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
+- **Nicks:** the collector drops nicks before publishing. They're not in the repository and never reach the site.
+- **Price a pokemon:** paste the sheet and see the pokemon with everything it carries (types, score, ⚔ power, potency, quality with its "better than X%", total IV, Z-Move, AoE and the base, IV and value table of each stat) and, in Coins and in Gems (only the currencies the species sold in), the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars.
+- **Price:** sales without a TM of the species, in the same market (Coins, Gems or shiny), are brought to the sheet's score and level, and the price is their median; the likely range is the quartiles.
+  - **Score:** each extra score point multiplies the price by ~1.8.
+  - **Level:** up to Lv 400 the level barely changes the price (it rises fast with training); above it, each time the level doubles the price gets ~3× higher.
+  - Both factors were measured on real sales (1,198 pokemon sales on 12/21/2026), testing each sale against the others: in Coins, 81% of sales land within 25% of the estimate (75% before), and above Lv 400 the typical error dropped from ×1.86 to ×1.55. Gems still has few sales, and the estimate uses the same factors.
+  - Other species of the family (evolution chain, with Outland and Mega apart) count with weight 0.1, and a sale from a week ago counts half. With no sale of the species itself, the price comes only from the family and the site warns it may be further off.
+- **Compared with sales:** each card shows the species' cheapest, middle and priciest sale, with level, score and potency, whether your score is higher, similar or lower, and what each sale would be worth with your score and level.
+- **Charts:** for each currency with sales, two charts of the species' sales: **score × price** (each sale at the price it would have at the sheet's level) and **level × price** (each sale at the price it would have at the sheet's score). That way each one shows a single effect. The dashed line is the estimate rule, the diamond is the sheet's pokemon and Lv 400 is marked. Hovering (or tabbing to) a sale shows its details, and the same sales are in a table right below.
+- **Z-Move and AoE:** a Z-Move and an AoE are made of 10 fragments each, so each one raises the price by 10 times the fragment's median sale price, in the same currency. The **Z-Move and AoE** box shows the math (10 fragments × fragment price) for each one. If the sheet has the TM, it says how much it adds to the price ("The AoE adds ~3.5K Gems to the pokemon's price"; with both, also the combined amount); if not, how much it would add ("With AoE the price tends to go up by ~3.5K Gems"). Only the sheet's TMs go into the total, which shows the price without TM and with the sheet's TMs. The base uses only sales without TM. With no fragment sales in that currency, the site warns. When the species has sales with the same TMs, their price shows up for comparison.
+- **Shiny apart:** with a shiny sheet, the price, the same-TM comparison and the top sale use only shiny sales (and only in Gems); without shiny, only non-shiny sales.
+- **Top sale:** the species' most expensive sale in the last 30 days, in Coins and in Gems, with the date, level, score, potency, quality, TMs and the IV, value and refinement of each stat of the pokemon sold.
+- **Non-shiny Gems:** prices vary a lot for the same pokemon, so the site warns the value is only a reference.
+- **Gems floor:** many players sell common pokemon for up to 5 Gems. Those sales are counted separately, so they don't drag down the price of real sellers.
+- **Outland:** Outland variants are worth much less than the normal form and are recognized by name (Ancient Pupitar, Furious Gyarados…). An Outland-looking name the site doesn't know triggers a warning.
+
 ## Development
 
     npm install
@@ -99,18 +121,21 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
     public/              # favicon, home screen icons, manifest and the link preview image (og-image.png)
     src/
-    ├── index.tsx        # title, tabs, footer and the active tab (kept in the URL: #comparar, #xp, #time)
+    ├── index.tsx        # title, tabs, footer and the active tab (kept in the URL: #comparar, #xp, #time, #mercado)
     ├── styles/
     │   ├── index.css    # puts the global styles together, in order
     │   ├── tokens.css   # what doesn't change with the theme (font, corners, timings) and the list of color variables
     │   ├── themes/      # one file per theme: light.css and dark.css
     │   └── base.css     # page and field base styles, using only the variables
     ├── hooks/
-    │   └── useTheme.ts  # active theme: saved choice or the system's
+    │   ├── useTheme.ts  # active theme: saved choice or the system's
+    │   ├── useSpeciesMarket.ts # sales of a species' family and the data repository index
+    │   └── useElementWidth.ts # width of an element, so charts draw at the size they have
     ├── pages/           # one folder per tab
     │   ├── Compare/     # ComparePage.tsx and, in components/, the parts only the Compare tab uses
     │   ├── Xp/          # XpPage.tsx and the parts of the XP calculator tab
-    │   └── Team/        # TeamPage.tsx and the parts of the Build a team tab
+    │   ├── Team/        # TeamPage.tsx and the parts of the Build a team tab
+    │   └── Market/      # MarketPage.tsx and the parts of the Market tab
     ├── layout/          # the site's frame: Header, Footer and what only they use
     ├── components/      # generic, reusable components (icons, Modal, Toast, Tabs, types…)
     ├── i18n/
@@ -131,6 +156,14 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── language.ts  # the site's languages, each one's address and picking the browser's language
         ├── meta.ts      # title, description and link preview for each language (vite.config.ts generates en/ and es/)
         ├── theme.ts     # site themes, saved choice and the system theme
+        ├── market.ts    # Outland, TM piece names, short prices and sale dates
+        ├── marketRepo.ts # reads the data repository's index and files
+        ├── marketLoader.ts # fetches from the data repository, cached: only today's file is fetched again
+        ├── family.ts    # price family: evolution chain, with Outland and Mega apart
+        ├── evolutionChains.ts # evolution chain of each species (from PokeAPI)
+        ├── pricing.ts   # price: sales adjusted by score and level, and TM value
+        ├── priceChart.ts # Market charts: scales, ticks and the rule line
+        ├── commission.ts # Market commission and the Gems withdrawal value
         ├── share.ts     # home link in the open language and the route: system share sheet or copy
         └── *.test.ts    # tests
 

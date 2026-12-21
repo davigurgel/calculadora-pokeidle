@@ -45,7 +45,7 @@ export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
 
 // ---------- Abas ----------
 
-export const TAB_IDS: TabId[] = ['comparar', 'xp', 'time'];
+export const TAB_IDS: TabId[] = ['comparar', 'xp', 'time', 'mercado'];
 
 export const tabFromHash = (hash: string): TabId => {
   const id = hash.replace(/^#/, '');
@@ -75,6 +75,36 @@ export const formatGrade = (grade: number, locale: string): string =>
 export const GRADE_BANDS = 10;
 export const gradeBand = (grade: number): number =>
   Math.min(GRADE_BANDS - 1, Math.max(0, Math.ceil(grade) - 1));
+
+// Cores das faixas do jogo, da pior para a melhor: cinza, verde, azul, roxo e dourado.
+// Potência, qualidade e IV usam as mesmas cinco.
+export const TIERS = 5;
+
+const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.max(1, tier))})`;
+
+// Onde começa cada cor depois do cinza: verde, azul, roxo e dourado. Deduzido de mais de 90 selos do Mercado
+// do jogo (21/12/2026).
+// Qualidade em degraus de 0,2: 1,094 cinza, 1,129 verde, 1,499 azul, 1,509 roxo, 1,599 roxo, 1,700 dourado.
+export const QUALITY_CUTS = [1.1, 1.3, 1.5, 1.7];
+// IV somado: 94 cinza e 102 verde, 136 verde e 137 azul, 163 azul e 166 roxo, 182 roxo e 184 dourado. O 183 não
+// apareceu em nenhum selo; fica roxo, como o 182.
+export const IV_TOTAL_CUTS = [99, 137, 165, 184];
+
+// Folga pequena para que um valor bem no corte (1,7) não caia na faixa de baixo por arredondamento.
+const TIER_EPSILON = 1e-9;
+
+// Em que faixa (1 a 5) um valor cai: quantos cortes ele já passou, mais um.
+export const cutTier = (value: number, cuts: number[]): number =>
+  1 + cuts.filter((cut) => value + TIER_EPSILON >= cut).length;
+
+// P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
+export const potencyColor = (potency: number): string => tierColor(Math.round(potency));
+
+// Qualidade: cinza, verde a partir de 1,1, azul de 1,3, roxo de 1,5 e dourado de 1,7.
+export const qualityColor = (quality: number): string => tierColor(cutTier(quality, QUALITY_CUTS));
+
+// IV somado: cinza, verde a partir de 99, azul de 137, roxo de 165 e dourado de 184.
+export const ivTotalColor = (total: number): string => tierColor(cutTier(total, IV_TOTAL_CUTS));
 
 // ---------- Réguas de nível ----------
 
@@ -115,13 +145,15 @@ export const parseFicha = (text: string): Pokemon | null => {
   const level = parseNumber(levelMatch[1]);
   const stats: Partial<Record<Stat, number>> = {};
   const baseStats: Partial<Record<Stat, number>> = {};
+  const ivs: Partial<Record<Stat, number>> = {};
   // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |
-  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([\d.,]+)\s*\|/g;
+  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
   let statMatch: RegExpExecArray | null;
   while ((statMatch = statPattern.exec(text))) {
     if (isStat(statMatch[1])) {
       baseStats[statMatch[1]] = parseNumber(statMatch[2]);
-      stats[statMatch[1]] = parseNumber(statMatch[3]);
+      ivs[statMatch[1]] = Number(statMatch[3]);
+      stats[statMatch[1]] = parseNumber(statMatch[4]);
     }
   }
   if (!level || ALL_STATS.some((stat) => !(stat in stats))) return null;
@@ -133,6 +165,10 @@ export const parseFicha = (text: string): Pokemon | null => {
   const powerMatch = /(?:Poder|Power) \(⚔\):\s*([\d.,]+)/i.exec(text);
   const gradeMatch = /(?:Nota da Calculadora|Calculator Score|Nota de la Calculadora):\s*(\d+(?:\.\d+)?)/i.exec(text);
   const zMoveMatch = /Z-Move:\s*([^\n]*)/i.exec(text);
+  // "Qualidade: 1.302 (melhor que 74% dos nascimentos)", "Quality: 1.461 (better than 90% of births)".
+  const qualityMatch = /(?:Qualidade|Quality|Calidad):\s*(\d+(?:\.\d+)?)(?:\s*\((?:melhor que|better than|mejor que(?: el)?)\s*(\d+)%)?/i.exec(text);
+  // "IV somado: 139 de 192", "Total IV: 127 of 192", "IV total: 127 de 192".
+  const ivTotalMatch = /(?:IV somado|Total IV|IV total):\s*(\d+)(?:\s*(?:de|of)\s*(\d+))?/i.exec(text);
   return {
     level,
     stats: stats as Record<Stat, number>,
@@ -146,6 +182,11 @@ export const parseFicha = (text: string): Pokemon | null => {
     grade: gradeMatch ? Number(gradeMatch[1]) : null,
     zMove: zMoveMatch ? !/^\s*(nenhum|n[ãa]o|none|no|ninguno)\b/i.test(zMoveMatch[1]) : false,
     aoe: new RegExp(`(?:TM AoE|AoE TM):\\s*${YES}`, 'iu').test(text),
+    quality: qualityMatch ? Number(qualityMatch[1]) : null,
+    qualityRank: qualityMatch?.[2] ? Number(qualityMatch[2]) : null,
+    ivTotal: ivTotalMatch ? Number(ivTotalMatch[1]) : null,
+    ivMax: ivTotalMatch?.[2] ? Number(ivTotalMatch[2]) : null,
+    ivs: ALL_STATS.every((stat) => stat in ivs) ? ivs as Record<Stat, number> : null,
   };
 };
 

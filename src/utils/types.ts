@@ -39,6 +39,11 @@ export type Pokemon = {
   grade: number | null; // Nota da Calculadora, de 0 a 10; lendário e mítico não têm
   zMove: boolean;
   aoe: boolean;
+  quality: number | null; // de 0,8 a 1,8
+  qualityRank: number | null; // "melhor que 74% dos nascimentos": 74
+  ivTotal: number | null; // IV somado, de 6 a 192
+  ivMax: number | null; // o máximo do IV somado que a ficha diz (192)
+  ivs: Record<Stat, number> | null; // IV de cada stat, de 1 a 32
 };
 
 export type ComparedPokemon = Pokemon & {
@@ -95,7 +100,7 @@ export type Row = {
 
 // ---------- Abas ----------
 
-export type TabId = 'comparar' | 'xp' | 'time';
+export type TabId = 'comparar' | 'xp' | 'time' | 'mercado';
 
 // ---------- XP ----------
 
@@ -276,3 +281,94 @@ export type AddResult =
 
 // Por que um pokemon não pode lutar no Showdown; o texto fica em team.blockers.<código>.
 export type ShowdownBlocker = 'shiny' | 'p5' | 'outland' | 'zMove' | 'aoe';
+
+// ---------- Mercado ----------
+
+export type Currency = 'coins' | 'gems';
+
+// Um valor por stat, como veio da ficha da venda; null quando o jogo não mandou.
+export type SaleStats = Record<Stat, number | null>;
+
+// Uma venda de pokemon do Histórico global do Mercado, lida do repositório de dados do coletor.
+// Nunca tem nick: o coletor já tira vendedor, comprador e quem capturou.
+export type MarketSale = {
+  id: number; // número da venda no jogo, sequencial
+  at: number; // quando foi vendida, em ms
+  species: string;
+  level: number;
+  currency: Currency;
+  price: number;
+  shiny: boolean;
+  grade: number; // a nota do jogo, a mesma da Nota da Calculadora
+  ivTotal: number;
+  potency: number;
+  quality: number;
+  zMove: string | null; // o tipo do Z-Move (FIRE, ICE…); null sem Z-Move
+  aoe: boolean;
+  ivs: SaleStats;
+  stats: SaleStats;
+  refine: Record<CombatStat, number | null>;
+  refineTotal: number;
+};
+
+// AoE e Z-Move vêm de 10 peças iguais, vendidas no Mercado (aba Fragmentos).
+export type FragmentKind = 'zMove' | 'aoe';
+
+// Uma venda de fragmento: o preço é o de uma peça (o lote dividido pela quantidade).
+export type FragmentSale = {
+  id: number;
+  at: number;
+  kind: FragmentKind;
+  currency: Currency;
+  price: number;
+  quantity: number;
+};
+
+// As vendas que valem para um pokemon: as da família dele e as dos fragmentos de TM.
+export type MarketData = {
+  sales: MarketSale[];
+  fragments: FragmentSale[];
+};
+
+export type PriceQuery = {
+  species: string;
+  level: number;
+  shiny: boolean;
+  potency: number | null;
+  grade: number | null;
+  zMove: boolean;
+  aoe: boolean;
+};
+
+// O que um TM soma: 10 peças pelo preço do fragmento.
+export type TmValue = {
+  kind: FragmentKind;
+  fragmentPrice: number;
+  total: number;
+  count: number; // vendas do fragmento usadas
+  onSheet: boolean; // a ficha tem esse TM: entra no total
+};
+
+export type PriceRange = {
+  median: number;
+  low: number;
+  high: number;
+};
+
+export type PriceEstimate = PriceRange & {
+  currency: Currency;
+  speciesCount: number; // vendas da mesma espécie
+  familyCount: number; // vendas das outras espécies da família (cadeia evolutiva)
+  distant: boolean; // nenhuma venda da própria espécie: o preço vem só da família
+  lastSale: number; // quando foi a venda mais nova que entrou na conta, em ms
+  base: PriceRange; // o pokemon sem TM
+  tms: TmValue[]; // quanto cada TM sobe o preço, tenha a ficha ou não esse TM
+  missingTms: FragmentKind[]; // TMs da ficha sem venda de fragmento nesta moeda
+  // Vendas de verdade da espécie com os mesmos TMs, para comparar com a conta.
+  sameTms: (PriceRange & { count: number }) | null;
+  floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
+  sales: MarketSale[]; // as vendas da espécie (sem TM) que entraram na conta
+  // Vendas da espécie (sem TM) para comparar com a ficha: a mais barata, a do meio e a mais cara.
+  references: MarketSale[];
+};
+

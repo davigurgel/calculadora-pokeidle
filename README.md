@@ -2,7 +2,7 @@
 
 **Português** · [English](README.en.md) · [Español](README.es.md)
 
-Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em três abas.
+Ferramentas para jogadores do [PokeIdle](https://pokeidle.io/?ref=82DYDX7), o MMO idle de pokemon jogado em [pokeidle.io](https://pokeidle.io/?ref=82DYDX7), em quatro abas.
 
 ## Idiomas
 
@@ -87,6 +87,28 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 - **Privacidade:** o site não coleta dados. A lista, o tabuleiro, o tema e o idioma ficam salvos só no navegador de quem usa. A hospedagem (Vercel) e as imagens (GitHub) recebem os dados técnicos de acesso, como o IP.
 - **Licença:** todos os direitos reservados. O código é público para ser lido, mas não pode ser copiado, alterado nem publicado sem permissão. Veja o [LICENSE](LICENSE).
 
+## Mercado
+
+Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado do jogo, em Coins e em Gemas. A aba está em construção, e um aviso no topo diz que os preços saem só de dados públicos do Mercado do jogo e podem mudar conforme entram mais vendas.
+
+- **Vendas:** um coletor pede o Histórico global do Mercado a cada 30 segundos e publica as vendas a cada 30 minutos no [repositório de dados](https://github.com/davigurgel/pokeidle-mercado-dados), com os últimos 30 dias. A aba lê de lá só a família do pokemon da ficha e as peças de TM, e mostra quando os dados foram atualizados.
+- **Limpeza:** ficam de fora as trocas entre contas da mesma pessoa (marcadas pelo coletor) e as vendas em Coins abaixo de 1M, que são ouro passado de mão, não preço.
+- **Nicks:** o coletor descarta os nicks antes de publicar. Eles não estão no repositório nem passam pelo site.
+- **Avaliar:** cole a ficha e veja o pokemon com tudo o que ela traz (tipos, nota, poder ⚔, potência, qualidade com o "melhor que X%", IV somado, Z-Move, AoE e a tabela de base, IV e valor de cada stat) e, em Coins e em Gemas (só as moedas em que a espécie teve venda), o preço provável, a faixa onde ficou a metade delas (de 25% a 75%) e quanto você recebe depois da comissão (15% em Coins; em Gemas, 13% até 500, 10% até 5.000 e 7,5% acima, por faixa), com o valor do saque em dólar.
+- **Preço:** as vendas sem TM da espécie, no mesmo mercado (Coins, Gemas ou shiny), são trazidas para a nota e o nível da ficha, e o preço é a mediana delas; a faixa provável são os quartis.
+  - **Nota:** cada ponto de nota a mais multiplica o preço por ~1,8.
+  - **Nível:** até o Nv 400 o nível quase não muda o preço (sobe rápido treinando); acima dele, cada vez que o nível dobra o preço fica ~3× maior.
+  - Os dois fatores foram medidos nas vendas reais (1.198 vendas de pokemon em 21/12/2026), testando cada venda contra as outras: em Coins, 81% das vendas ficam a até 25% da conta (antes, 75%), e acima do Nv 400 o erro típico caiu de ×1,86 para ×1,55. Em Gemas ainda há poucas vendas, e a conta usa os mesmos fatores.
+  - Outras espécies da família (cadeia evolutiva, com Outland e Mega à parte) entram com peso 0,1, e venda de uma semana atrás vale metade. Sem nenhuma venda da própria espécie, o preço vem só da família e o site avisa que pode errar mais.
+- **Comparado com vendas:** cada card mostra a venda mais barata, a do meio e a mais cara da espécie, com nível, nota e potência, se a nota do seu é maior, parecida ou menor, e quanto cada venda valeria com a nota e o nível do seu.
+- **Gráficos:** em cada moeda com venda, dois gráficos com as vendas da espécie: **nota × preço** (cada venda com o preço que teria no nível da ficha) e **nível × preço** (cada venda com o preço que teria na nota da ficha). Assim cada um mostra um efeito só. A linha tracejada é a regra da conta, o losango é o pokemon da ficha e o Nv 400 fica marcado. Passar o mouse (ou o Tab) numa venda mostra os dados dela, e as mesmas vendas ficam numa tabela logo abaixo.
+- **Z-Move e AoE:** um Z-Move e um AoE são feitos com 10 fragmentos cada, então cada um sobe o preço em 10 vezes o preço mediano do fragmento nas vendas, na mesma moeda. O quadro **Z-Move e AoE** mostra a conta (10 fragmentos × preço do fragmento) de cada um. Se a ficha tem o TM, diz quanto ele impacta no preço ("O AoE impacta em ~3,5K Gemas no preço do pokemon"; com os dois, também o impacto somado); se não tem, quanto ele somaria ("Com AoE o preço tende a subir em ~3,5K Gemas"). Só os da ficha entram no total, que mostra o preço sem TM e com os TMs da ficha. A base usa só vendas sem TM. Sem venda do fragmento naquela moeda, o site avisa. Quando há vendas da espécie com os mesmos TMs, o preço delas aparece para comparar.
+- **Shiny à parte:** com uma ficha shiny, o preço, a comparação com os mesmos TMs e a maior venda usam só vendas shiny (e só em Gemas); sem shiny, só vendas sem shiny.
+- **Maior venda:** a venda mais cara da espécie nos últimos 30 dias, em Coins e em Gemas, com a data, o nível, a nota, a potência, a qualidade, os TMs e o IV, o valor e o refino de cada stat do pokemon vendido.
+- **Gemas sem shiny:** os preços variam muito para o mesmo pokemon, então o site avisa que o valor é só referência.
+- **Piso em Gemas:** muita gente vende pokemon comum por até 5 Gemas. Essas vendas são contadas à parte, para não derrubar o preço de quem vende de verdade.
+- **Outland:** as variantes de Outland valem bem menos que a forma normal e são reconhecidas pelo nome (Ancient Pupitar, Furious Gyarados…). Um nome com cara de Outland que o site não conhece gera um aviso.
+
 ## Desenvolvimento
 
     npm install
@@ -99,18 +121,21 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
     public/              # favicon, ícones da tela inicial, manifesto e a imagem da prévia do link (og-image.png)
     src/
-    ├── index.tsx        # título, abas, rodapé e a aba ativa (guardada na URL: #comparar, #xp, #time)
+    ├── index.tsx        # título, abas, rodapé e a aba ativa (guardada na URL: #comparar, #xp, #time, #mercado)
     ├── styles/
     │   ├── index.css    # junta os estilos globais, na ordem
     │   ├── tokens.css   # o que não muda com o tema (fonte, cantos, tempos) e a lista das variáveis de cor
     │   ├── themes/      # um arquivo por tema: light.css e dark.css
     │   └── base.css     # base da página e dos campos, só com as variáveis
     ├── hooks/
-    │   └── useTheme.ts  # tema ativo: escolha salva ou o do sistema
+    │   ├── useTheme.ts  # tema ativo: escolha salva ou o do sistema
+    │   ├── useSpeciesMarket.ts # vendas da família de uma espécie e o índice do repositório de dados
+    │   └── useElementWidth.ts # largura de um elemento, para os gráficos desenharem no tamanho que têm
     ├── pages/           # uma pasta por aba
     │   ├── Compare/     # ComparePage.tsx e, em components/, as partes que só a aba Comparar usa
     │   ├── Xp/          # XpPage.tsx e as partes da aba Calcular XP
-    │   └── Team/        # TeamPage.tsx e as partes da aba Montar time
+    │   ├── Team/        # TeamPage.tsx e as partes da aba Montar time
+    │   └── Market/      # MarketPage.tsx e as partes da aba Mercado
     ├── layout/          # moldura do site: Header, Footer e o que só eles usam
     ├── components/      # componentes genéricos e reutilizáveis (ícones, Modal, Toast, Tabs, tipos…)
     ├── i18n/
@@ -131,6 +156,14 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── language.ts  # idiomas do site, o endereço de cada um e a escolha do idioma do navegador
         ├── meta.ts      # título, descrição e prévia do link de cada idioma (o vite.config.ts gera en/ e es/)
         ├── theme.ts     # temas do site, escolha salva e o tema do sistema
+        ├── market.ts    # Outland, nome das peças de TM, preço curto e data da venda
+        ├── marketRepo.ts # leitura do índice e dos arquivos do repositório de dados
+        ├── marketLoader.ts # busca no repositório, com cache: só o arquivo de hoje é buscado de novo
+        ├── family.ts    # família de preço: cadeia evolutiva, com Outland e Mega à parte
+        ├── evolutionChains.ts # cadeia evolutiva de cada espécie (do PokeAPI)
+        ├── pricing.ts   # preço: vendas ajustadas pela nota e pelo nível, e o valor dos TMs
+        ├── priceChart.ts # gráficos do Mercado: escalas, marcas e a linha da regra
+        ├── commission.ts # comissão do Mercado e o valor do saque das Gemas
         ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar
         └── *.test.ts    # testes
 

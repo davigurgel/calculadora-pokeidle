@@ -1,0 +1,56 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.text {
+  width: 100%;
+  margin: 4px 0 12px;
+  padding: 8px;
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.status {
+  padding: 14px 0;
+  margin: 0;
+  color: var(--muted);
+}
+
+.result {
+  margin-top: 16px;
+}
+
+
+
+
+.note {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.estimates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.subheading {
+  margin: 24px 0 4px;
+  font-size: 1rem;
+}

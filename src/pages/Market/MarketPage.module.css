@@ -1,0 +1,5 @@
+.intro {
+  max-width: 62ch;
+  margin: 0 0 16px;
+  color: var(--muted);
+}

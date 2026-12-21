@@ -1,0 +1,76 @@
+.card {
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-small);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.price {
+  margin: 2px 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  margin: 2px 0 0;
+}
+
+.muted {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.parts {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.warning {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--loss);
+}
+
+.calculation {
+  margin: 10px 0 4px;
+  padding: 8px 10px;
+  background: var(--background);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-small);
+}
+
+.calculationHeading {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pieces {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.combined {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.total {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}

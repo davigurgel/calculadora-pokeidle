@@ -4,6 +4,9 @@ export const POKEMON_TYPES = [
   'FLYING', 'PSYCHIC', 'BUG', 'ROCK', 'GHOST', 'DRAGON', 'DARK', 'STEEL', 'FAIRY',
 ] as const;
 
+// O texto é um dos 18 tipos, como a ficha escreve ("ROCK")?
+export const isPokemonType = (value: string): value is PokemonType => (POKEMON_TYPES as readonly string[]).includes(value);
+
 export type PokemonType = (typeof POKEMON_TYPES)[number];
 
 // Linha = tipo do golpe; cada par é o tipo do defensor e o multiplicador. O que não está aqui é neutro (×1).

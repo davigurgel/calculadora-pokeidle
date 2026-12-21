@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Comparar pokemon",
     "xp": "Calcular XP",
-    "time": "Montar time"
+    "time": "Montar time",
+    "mercado": "Mercado"
   },
   "arenas": {
     "hunt": {
@@ -396,6 +397,133 @@
       }
     }
   },
+  "market": {
+    "intro": "Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado, em Coins e em Gemas.",
+    "data": {
+      "loading": "Buscando as vendas do mercado…",
+      "error": "Não consegui buscar as vendas do mercado. Confira a internet e tente de novo.",
+      "retry": "Tentar de novo",
+      "updated": "Vendas dos últimos 30 dias, atualizadas em {{date}}: {{species, integer}} espécies e {{items, integer}} itens com venda.",
+      "source": "As vendas são coletadas automaticamente a cada 30 minutos, sem nicks, e ficam no <repo>repositório de dados</repo>."
+    },
+    "evaluate": {
+      "heading": "Avaliar um pokemon",
+      "waitingFicha": "Cole a ficha para ver quanto o pokemon vale.",
+      "unreadable": "Não consegui ler essa ficha.",
+      "loading": "Buscando as vendas de {{name}}…",
+      "error": "Não consegui buscar as vendas de {{name}}. Confira a internet e tente de novo.",
+      "outland": "Variante de Outland: vale bem menos que a forma normal, e só entram vendas dela mesma.",
+      "shiny": "Shiny só se vende em Gemas."
+    },
+    "result": {
+      "in_coins": "Em Coins",
+      "in_gems": "Em Gemas",
+      "range": "Faixa provável: de {{low}} a {{high}}",
+      "receivesCoins": "Você recebe ~{{net}} (comissão de 15%)",
+      "receivesGems": "Você recebe ~{{net}} Gemas (≈ US$ {{usd}} no saque)",
+      "few": "Poucas vendas: use como referência, não como preço certo.",
+      "floor": "Outras {{count, integer}} saíram por até {{max}} Gemas: é o piso de quem compra qualquer coisa barata.",
+      "noSales": "Nenhuma venda de {{name}} em {{currency}} nos últimos 30 dias.",
+      "noSalesShiny": "Nenhuma venda de {{name}} shiny em {{currency}} nos últimos 30 dias. Shiny só é comparado com shiny.",
+      "tmHeading": "Z-Move e AoE",
+      "tmZMove": "Com Z-Move o preço tende a subir em ~{{total}} {{currency}}.",
+      "tmAoe": "Com AoE o preço tende a subir em ~{{total}} {{currency}}.",
+      "tmZMoveImpact": "O Z-Move impacta em ~{{total}} {{currency}} no preço do pokemon.",
+      "tmAoeImpact": "O AoE impacta em ~{{total}} {{currency}} no preço do pokemon.",
+      "tmsImpact": "O Z-Move e o AoE impactam juntos em ~{{total}} {{currency}} no preço do pokemon.",
+      "tmPieces_one": "{{pieces}} fragmentos × {{fragment}} (preço de 1 venda do fragmento)",
+      "tmPieces_many": "{{pieces}} fragmentos × {{fragment}} (mediana de {{count, integer}} vendas do fragmento)",
+      "tmPieces_other": "{{pieces}} fragmentos × {{fragment}} (mediana de {{count, integer}} vendas do fragmento)",
+      "withTms": "Sem TM: ~{{base}} · com os TMs desta ficha: ~{{total}}",
+      "missingZMove": "Sem venda do fragmento de Z-Move em {{currency}} nos últimos 30 dias: o Z-Move ficou fora da conta.",
+      "missingAoe": "Sem venda do fragmento de AoE em {{currency}} nos últimos 30 dias: o AoE ficou fora da conta.",
+      "tmNote": "Um Z-Move e um AoE são feitos com 10 fragmentos cada: cada um soma 10 vezes o preço mediano do fragmento nas vendas. O preço sem TM usa só vendas de pokemon sem TM.",
+      "sameTms": "Para comparar: {{name}} com os mesmos TMs saiu por ~{{median}} (de {{low}} a {{high}}). Vendas: {{count, integer}}.",
+      "gemsSpread": "Em Gemas, pokemon que não é shiny sai por preços muito diferentes: use como referência.",
+      "basis": "Vendas sem TM da espécie: {{species, integer}} · da família: {{family, integer}} · última em {{date}}",
+      "distant": "Nenhuma venda da própria espécie: o preço vem das outras espécies da família e pode errar mais."
+    },
+    "top": {
+      "heading": "Maior venda de {{name}}",
+      "intro": "A venda mais cara dos últimos 30 dias em cada moeda, só entre os que não são shiny, com ou sem TM, e a ficha do pokemon que foi vendido.",
+      "introShiny": "A venda mais cara dos últimos 30 dias, só entre os shiny, com ou sem TM, e a ficha do pokemon que foi vendido.",
+      "none": "Nenhuma venda em {{currency}}.",
+      "noneShiny": "Nenhuma venda shiny em {{currency}}.",
+      "soldAt": "Vendido em {{date}}",
+      "grade": "Nota {{grade}}",
+      "quality": "Qualidade {{quality}}",
+      "ivTotal": "IV total {{total, integer}}",
+      "refine": "Refino +{{total, integer}}",
+      "shiny": "Shiny",
+      "caption": "IV, valor e refino de cada stat do pokemon vendido",
+      "stat": "Stat",
+      "iv": "IV",
+      "value": "Valor",
+      "refineColumn": "Refino"
+    },
+    "compare": {
+      "heading": "Comparado com vendas de {{name}}",
+      "only": "Única venda",
+      "cheapest": "Mais barata",
+      "middle": "Do meio",
+      "priciest": "Mais cara",
+      "better": "nota do seu: maior",
+      "similar": "nota do seu: parecida",
+      "worse": "nota do seu: menor",
+      "adjusted": "com a nota e o nível do seu: ~{{price}}"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gemas"
+    },
+    "method": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais: cada ponto de nota multiplica o preço por ~1,8; até o Nv 400 o nível quase não muda o preço, e acima dele cada vez que o nível dobra o preço fica ~3× maior.",
+    "chart": {
+      "heading": "Como a nota e o nível mexem no preço de {{name}}",
+      "intro": "Cada ponto é uma venda de {{name}} sem TM. No gráfico da nota, cada venda aparece com o preço que teria no nível do seu; no do nível, com o preço que teria na nota do seu. Assim cada gráfico mostra um efeito só. A linha tracejada é a conta: cada ponto de nota ≈ ×1,8 e, acima do Nv 400, cada vez que o nível dobra ≈ ×3. Ponto longe da linha é venda que saiu mais cara ou mais barata que a conta.",
+      "legendSales": "Vendas de {{name}}",
+      "legendYours": "O seu (preço da conta, sem TM)",
+      "legendRule": "Regra da conta",
+      "gradeTitle": "Nota × preço",
+      "gradeCaption": "Preço de cada venda no Nv {{level}} do seu",
+      "levelTitle": "Nível × preço",
+      "levelCaption": "Preço de cada venda na nota {{grade}} do seu",
+      "levelCaptionNoGrade": "Preço de cada venda",
+      "yours": "o seu",
+      "knee": "Nv 400",
+      "paid": "Vendido por {{price}}",
+      "saleDetails": "Nota {{grade}} · Nv {{level}} · P{{potency}}",
+      "atYourLevel": "No nível do seu: ~{{price}}",
+      "atYourGrade": "Na nota do seu: ~{{price}}",
+      "asSold": "No gráfico: ~{{price}}",
+      "table_one": "Ver a venda em tabela",
+      "table_many": "Ver as {{count}} vendas em tabela",
+      "table_other": "Ver as {{count}} vendas em tabela",
+      "columnPrice": "Preço",
+      "columnGrade": "Nota",
+      "columnLevel": "Nível",
+      "columnPotency": "Potência",
+      "columnDate": "Data"
+    },
+    "summary": {
+      "shiny": "shiny",
+      "grade": "Nota",
+      "power": "Poder (⚔)",
+      "potency": "Potência",
+      "quality": "Qualidade",
+      "qualityRank": "Melhor que {{rank}}% dos nascimentos.",
+      "iv": "IV",
+      "yes": "Sim",
+      "no": "Não",
+      "caption": "Base, IV e valor de cada stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Valor (Nv {{level}})"
+    },
+    "notice": {
+      "title": "Em construção.",
+      "text": "A aba Mercado ainda está sendo construída. Os preços saem só de dados públicos: as vendas que aparecem no Histórico global do Mercado do jogo, que ainda estamos coletando. Conforme entram mais vendas, os preços e a conta podem mudar. Use como referência, não como preço certo."
+    }
+  },
   "types": {
     "label": "Tipos",
     "title": "Tipos: forças e fraquezas",
@@ -412,7 +540,7 @@
     "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).",
     "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
     "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
-    "privacy": "Privacidade: o site não coleta dados. A sua lista, o tema e o idioma ficam salvos só neste navegador. A hospedagem (Vercel) e as imagens (GitHub) recebem os dados técnicos de acesso, como o IP.",
+    "privacy": "Privacidade: o site não coleta dados. A sua lista, o tema e o idioma ficam salvos só neste navegador. A hospedagem (Vercel), as imagens e as vendas do Mercado (GitHub) recebem os dados técnicos de acesso, como o IP.",
     "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados."
   }
 }

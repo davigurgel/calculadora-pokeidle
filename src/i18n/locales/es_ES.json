@@ -25,7 +25,8 @@
   "tabs": {
     "comparar": "Comparar pokemon",
     "xp": "Calcular XP",
-    "time": "Armar equipo"
+    "time": "Armar equipo",
+    "mercado": "Mercado"
   },
   "arenas": {
     "hunt": {
@@ -340,7 +341,7 @@
       "En el Showdown no entran shiny, P5, legendarios y míticos, variantes de Outland, ni pokemon con Z-Move o TM AoE. La ficha no dice si el pokemon es legendario, así que ese caso no se filtra."
     ],
     "sheet": {
-      "export": "Exportar hoja de cálculo",
+      "export": "Exportar planilla de cálculo",
       "import": "Importar hoja de cálculo",
       "exportHint": "Descarga la lista y la configuración en un archivo .xlsx (Excel o Google Sheets).",
       "importHint": "Carga una hoja de cálculo exportada por este sitio, por ejemplo en otro navegador.",
@@ -396,6 +397,133 @@
       }
     }
   },
+  "market": {
+    "intro": "Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado, en Coins y en Gemas.",
+    "data": {
+      "loading": "Buscando las ventas del mercado…",
+      "error": "No pude buscar las ventas del mercado. Revisa la conexión e inténtalo de nuevo.",
+      "retry": "Intentar de nuevo",
+      "updated": "Ventas de los últimos 30 días, actualizadas el {{date}}: {{species, integer}} especies y {{items, integer}} ítems con ventas.",
+      "source": "Las ventas se recogen automáticamente cada 30 minutos, sin nicks, y quedan en el <repo>repositorio de datos</repo>."
+    },
+    "evaluate": {
+      "heading": "Valorar un pokemon",
+      "waitingFicha": "Pega la ficha para ver cuánto vale el pokemon.",
+      "unreadable": "No pude leer esa ficha.",
+      "loading": "Buscando las ventas de {{name}}…",
+      "error": "No pude buscar las ventas de {{name}}. Revisa la conexión e inténtalo de nuevo.",
+      "outland": "Variante de Outland: vale mucho menos que la forma normal, y solo cuentan sus propias ventas.",
+      "shiny": "Los shiny solo se venden en Gemas."
+    },
+    "result": {
+      "in_coins": "En Coins",
+      "in_gems": "En Gemas",
+      "range": "Rango probable: de {{low}} a {{high}}",
+      "receivesCoins": "Recibes ~{{net}} (comisión del 15%)",
+      "receivesGems": "Recibes ~{{net}} Gemas (≈ US$ {{usd}} al retirar)",
+      "few": "Pocas ventas: úsalo como referencia, no como precio exacto.",
+      "floor": "Otras {{count, integer}} salieron por hasta {{max}} Gemas: es el piso de quien compra cualquier cosa barata.",
+      "noSales": "Ninguna venta de {{name}} en {{currency}} en los últimos 30 días.",
+      "noSalesShiny": "Ninguna venta de {{name}} shiny en {{currency}} en los últimos 30 días. Shiny solo se compara con shiny.",
+      "tmHeading": "Z-Move y AoE",
+      "tmZMove": "Con Z-Move el precio tiende a subir ~{{total}} {{currency}}.",
+      "tmAoe": "Con AoE el precio tiende a subir ~{{total}} {{currency}}.",
+      "tmZMoveImpact": "El Z-Move impacta en ~{{total}} {{currency}} en el precio del pokemon.",
+      "tmAoeImpact": "El AoE impacta en ~{{total}} {{currency}} en el precio del pokemon.",
+      "tmsImpact": "El Z-Move y el AoE impactan juntos en ~{{total}} {{currency}} en el precio del pokemon.",
+      "tmPieces_one": "{{pieces}} fragmentos × {{fragment}} (precio de 1 venta del fragmento)",
+      "tmPieces_many": "{{pieces}} fragmentos × {{fragment}} (mediana de {{count, integer}} ventas del fragmento)",
+      "tmPieces_other": "{{pieces}} fragmentos × {{fragment}} (mediana de {{count, integer}} ventas del fragmento)",
+      "withTms": "Sin TM: ~{{base}} · con los TMs de esta ficha: ~{{total}}",
+      "missingZMove": "Ninguna venta del fragmento de Z-Move en {{currency}} en los últimos 30 días: el Z-Move quedó fuera de la cuenta.",
+      "missingAoe": "Ninguna venta del fragmento de AoE en {{currency}} en los últimos 30 días: el AoE quedó fuera de la cuenta.",
+      "tmNote": "Un Z-Move y un AoE se hacen con 10 fragmentos cada uno: cada uno suma 10 veces el precio mediano del fragmento en las ventas. El precio sin TM usa solo ventas de pokemon sin TM.",
+      "sameTms": "Para comparar: {{name}} con los mismos TMs salió por ~{{median}} (de {{low}} a {{high}}). Ventas: {{count, integer}}.",
+      "gemsSpread": "En Gemas, los pokemon que no son shiny salen a precios muy distintos: úsalo como referencia.",
+      "basis": "Ventas sin TM de la especie: {{species, integer}} · de la familia: {{family, integer}} · última el {{date}}",
+      "distant": "Ninguna venta de la propia especie: el precio viene de las otras especies de la familia y puede fallar más."
+    },
+    "top": {
+      "heading": "Mayor venta de {{name}}",
+      "intro": "La venta más cara de los últimos 30 días en cada moneda, solo entre los que no son shiny, con o sin TM, y la ficha del pokemon que se vendió.",
+      "introShiny": "La venta más cara de los últimos 30 días, solo entre los shiny, con o sin TM, y la ficha del pokemon que se vendió.",
+      "none": "Ninguna venta en {{currency}}.",
+      "noneShiny": "Ninguna venta shiny en {{currency}}.",
+      "soldAt": "Vendido el {{date}}",
+      "grade": "Nota {{grade}}",
+      "quality": "Calidad {{quality}}",
+      "ivTotal": "IV total {{total, integer}}",
+      "refine": "Refino +{{total, integer}}",
+      "shiny": "Shiny",
+      "caption": "IV, valor y refino de cada stat del pokemon vendido",
+      "stat": "Stat",
+      "iv": "IV",
+      "value": "Valor",
+      "refineColumn": "Refino"
+    },
+    "compare": {
+      "heading": "Comparado con ventas de {{name}}",
+      "only": "Única venta",
+      "cheapest": "Más barata",
+      "middle": "Del medio",
+      "priciest": "Más cara",
+      "better": "nota del tuyo: mayor",
+      "similar": "nota del tuyo: parecida",
+      "worse": "nota del tuyo: menor",
+      "adjusted": "con la nota y el nivel del tuyo: ~{{price}}"
+    },
+    "currency": {
+      "coins": "Coins",
+      "gems": "Gemas"
+    },
+    "method": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales: cada punto de nota multiplica el precio por ~1,8; hasta el Nv 400 el nivel casi no cambia el precio, y por encima cada vez que el nivel se duplica el precio queda ~3× mayor.",
+    "chart": {
+      "heading": "Cómo la nota y el nivel mueven el precio de {{name}}",
+      "intro": "Cada punto es una venta de {{name}} sin TM. En el gráfico de la nota, cada venta aparece con el precio que tendría en el nivel del tuyo; en el del nivel, con el precio que tendría en la nota del tuyo. Así cada gráfico muestra un solo efecto. La línea discontinua es la cuenta: cada punto de nota ≈ ×1,8 y, por encima del Nv 400, cada vez que el nivel se duplica ≈ ×3. Un punto lejos de la línea es una venta que salió más cara o más barata que la cuenta.",
+      "legendSales": "Ventas de {{name}}",
+      "legendYours": "El tuyo (precio de la cuenta, sin TM)",
+      "legendRule": "Regla de la cuenta",
+      "gradeTitle": "Nota × precio",
+      "gradeCaption": "Precio de cada venta en el Nv {{level}} del tuyo",
+      "levelTitle": "Nivel × precio",
+      "levelCaption": "Precio de cada venta en la nota {{grade}} del tuyo",
+      "levelCaptionNoGrade": "Precio de cada venta",
+      "yours": "el tuyo",
+      "knee": "Nv 400",
+      "paid": "Vendido por {{price}}",
+      "saleDetails": "Nota {{grade}} · Nv {{level}} · P{{potency}}",
+      "atYourLevel": "En el nivel del tuyo: ~{{price}}",
+      "atYourGrade": "En la nota del tuyo: ~{{price}}",
+      "asSold": "En el gráfico: ~{{price}}",
+      "table_one": "Ver la venta en tabla",
+      "table_many": "Ver las {{count}} ventas en tabla",
+      "table_other": "Ver las {{count}} ventas en tabla",
+      "columnPrice": "Precio",
+      "columnGrade": "Nota",
+      "columnLevel": "Nivel",
+      "columnPotency": "Potencia",
+      "columnDate": "Fecha"
+    },
+    "summary": {
+      "shiny": "shiny",
+      "grade": "Nota",
+      "power": "Poder (⚔)",
+      "potency": "Potencia",
+      "quality": "Calidad",
+      "qualityRank": "Mejor que el {{rank}}% de los nacimientos.",
+      "iv": "IV",
+      "yes": "Sí",
+      "no": "No",
+      "caption": "Base, IV y valor de cada stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Valor (Nv {{level}})"
+    },
+    "notice": {
+      "title": "En construcción.",
+      "text": "La pestaña Mercado todavía se está construyendo. Los precios salen solo de datos públicos: las ventas que aparecen en el Historial global del Mercado del juego, que aún estamos recopilando. A medida que entren más ventas, los precios y la cuenta pueden cambiar. Úsalos como referencia, no como precio exacto."
+    }
+  },
   "types": {
     "label": "Tipos",
     "title": "Tipos: fortalezas y debilidades",
@@ -412,7 +540,7 @@
     "sprites": "Imágenes de los pokemon: <pokeapi>PokeAPI</pokeapi>, por el número de la Pokédex de la ficha (la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y usan la de la especie normal (Ancient Pupitar muestra a Pupitar).",
     "trademark": "Pokémon y los nombres de los pokemon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc. Las imágenes pertenecen a sus dueños y aparecen aquí solo para identificar cada pokemon.",
     "unofficial": "Sitio de fans, no oficial: no tiene relación con PokeIdle, Nintendo ni The Pokémon Company. Las reglas vienen de la wiki del juego, y los valores son estimaciones, sin garantía.",
-    "privacy": "Privacidad: el sitio no recoge datos. Tu lista, el tema y el idioma se guardan solo en este navegador. El alojamiento (Vercel) y las imágenes (GitHub) reciben los datos técnicos de acceso, como la IP.",
+    "privacy": "Privacidad: el sitio no recoge datos. Tu lista, el tema y el idioma se guardan solo en este navegador. El alojamiento (Vercel), las imágenes y las ventas del Mercado (GitHub) reciben los datos técnicos de acceso, como la IP.",
     "copyright": "© {{year}} Davi Gurgel. Todos los derechos reservados."
   }
 }

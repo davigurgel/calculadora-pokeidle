@@ -45,5 +45,14 @@
   --type-dark: #bba492;
   --type-steel: #bac8d5;
   --type-fairy: #f6a6d8;
+  /* Cores das faixas de potência, qualidade e IV, as do jogo (cinza, verde, azul, roxo, dourado), clareadas para ler no fundo escuro. */
+  --tier-1: #b0b5bc;
+  --tier-2: #4fd18b;
+  --tier-3: #5ea8ff;
+  --tier-4: #b98cff;
+  --tier-5: #f2c14e;
+  /* Gráficos do Mercado: as vendas em azul, o pokemon da ficha em laranja (testadas para daltonismo neste fundo). */
+  --chart-sale: #338ced;
+  --chart-yours: #e76624;
   color-scheme: dark;
 }
