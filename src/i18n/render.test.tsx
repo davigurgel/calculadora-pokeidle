@@ -33,6 +33,7 @@ const entry = (text: string, overrides: Partial<RosterEntry> = {}): RosterEntry 
 const roster = [
   entry(gengar),
   entry(gengar.replace('Nível: 1,273', 'Nível: 900'), { tag: 'alt', aoe: true }),
+  entry(gengar.replace('Gengar (#94) — GHOST / POISON', 'Ancient Pupitar (#2010) — ROCK / DARK').replace('Shiny: sim', 'Shiny: não')),
 ];
 
 const renderAll = (): string => {
@@ -90,6 +91,7 @@ describe('telas traduzidas', () => {
     expect(portuguese).toContain('Time sugerido no PvP Ranqueado, Ginásio e Mundial');
     // O link do rodapé leva o texto da tradução.
     expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);
+    expect(portuguese).toContain('Variante de Outland: só é capturada na Outland');
     expect(portuguese).toContain('© 2026 Davi Gurgel. Todos os direitos reservados.');
 
     const english = await renderIn('en-US');

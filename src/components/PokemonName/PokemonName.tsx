@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ComparedPokemon } from '../../utils/types';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
 import styles from './PokemonName.module.css';
 
 type PokemonNameProps = {
@@ -12,6 +13,7 @@ const PokemonName = ({ pokemon }: PokemonNameProps) => {
     <>
       {pokemon.name}
       {pokemon.shiny ? ' ✨' : ''}
+      <OutlandBadge dexNumber={pokemon.dexNumber} />
       <span className={styles.tag}>{pokemon.tag || t('common.pokemonNumber', { number: pokemon.number })}</span>
     </>
   );

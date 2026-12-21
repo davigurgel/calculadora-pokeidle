@@ -50,6 +50,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Variante de Outland",
+    "outlandInfo": "Variante de Outland: só é capturada na Outland, não evolui, nunca é shiny e não entra no Showdown. A imagem é a da espécie normal.",
     "level": "Nível",
     "levelShort": "Nv {{level, integer}}",
     "tag": "Identificação",

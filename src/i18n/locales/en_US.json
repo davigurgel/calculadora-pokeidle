@@ -50,6 +50,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Outland variant",
+    "outlandInfo": "Outland variant: only caught in the Outland, it doesn't evolve, is never shiny and can't enter the Showdown. The image is the normal species' one.",
     "level": "Level",
     "levelShort": "Lv {{level, integer}}",
     "tag": "Label",

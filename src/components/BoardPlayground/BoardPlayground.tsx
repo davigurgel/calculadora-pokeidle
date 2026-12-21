@@ -11,6 +11,7 @@ import { rangeLabel } from '../../utils/team';
 import type { Arena, TeamCandidate } from '../../utils/types';
 import BoardGrid from '../BoardGrid/BoardGrid';
 import CloseIcon from '../CloseIcon/CloseIcon';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import styles from './BoardPlayground.module.css';
 
@@ -162,6 +163,7 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
                     onDoubleClick={() => toggle(id)}
                   >
                     <PokemonSprite pokemon={candidate.pokemon} />
+                    {/* Sem o ícone de Outland aqui: o card inteiro é um botão, e o balão também é. */}
                     <span className={styles.benchText}>
                       <strong className={styles.benchName}>{candidate.pokemon.name}</strong>
                       <span className={styles.benchDetail}>
@@ -196,7 +198,10 @@ const BoardPlayground = ({ candidates, team, arena, layout, onChange }: BoardPla
                 <div className={styles.pieceHeader}>
                   <PokemonSprite pokemon={piece.candidate.pokemon} />
                   <p className={styles.pieceTitle}>
-                    <strong>{piece.candidate.pokemon.name}</strong>
+                    <strong>
+                      {piece.candidate.pokemon.name}
+                      <OutlandBadge dexNumber={piece.candidate.pokemon.dexNumber} />
+                    </strong>
                     <span className={styles.pieceCell}>
                       {t('team.board.row', { row: piece.cell.row + 1 })}
                     </span>

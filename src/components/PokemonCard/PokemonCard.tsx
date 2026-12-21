@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { pokemonTypes } from '../../utils/typeChart';
 import type { Card } from '../../utils/types';
 import { cardStatus, parseCard } from '../../utils/utils';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TypeBadge from '../TypeBadge/TypeBadge';
 import styles from './PokemonCard.module.css';
@@ -38,7 +39,10 @@ const PokemonCard = ({ index, card, onChange, onRemove }: PokemonCardProps) => {
         <div className={styles.summary}>
           <PokemonSprite pokemon={pokemon} />
           <div className={styles.summaryText}>
-            <p className={`${styles.status} ${styles.ok}`}>{status.text}</p>
+            <p className={`${styles.status} ${styles.ok}`}>
+              {status.text}
+              <OutlandBadge dexNumber={pokemon.dexNumber} />
+            </p>
             {types.length > 0 && (
               <div className={styles.types} aria-label={t('types.label')}>
                 {types.map((type) => <TypeBadge key={type} type={type} />)}
