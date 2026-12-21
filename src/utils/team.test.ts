@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '../i18n/i18n';
 import gengar from './fixtures/gengar.txt?raw';
+import megaDragonite from './fixtures/mega-dragonite.txt?raw';
+import { isOutlandDex, spriteDexNumber } from './outland';
 import {
   DEFAULT_BAND_SIZE, DEFAULT_ROLE_COUNTS, STRONGEST_ROLE_COUNTS, adviceText, clampBandSize, huntScore, huntScoreDetail, outOfRoleText, spriteUrl, teamShape, adviseCandidate, candidateLabel, buildTeam, buildTeamPlan, createRosterEntry,
   freeSlots, makeCandidate, powerAt, rangeOf, removeRosterEntry, restoreRosterEntry, setRoleCount, suggestRole, updateRosterEntry,
@@ -204,12 +206,22 @@ describe('Showdown (wiki: não entram shiny, P5, Outland, Z-Move e TM AoE)', () 
       entry(carry({ name: 'Outland', power: 9000, dex: 2001 })),
       entry(carry({ name: 'Com AoE', power: 9000 }), { aoe: true }),
       entry(carry({ name: 'Liberado', power: 1000 })),
+      entry(carry({ name: 'Mega Garchomp', power: 500, dex: 3445 })),
     ];
     const candidates = candidatesOf(roster, 'showdown');
-    expect(names(buildTeam(candidates, STRONGEST_ROLE_COUNTS))).toEqual(['Liberado']);
+    expect(names(buildTeam(candidates, STRONGEST_ROLE_COUNTS))).toEqual(['Liberado', 'Mega Garchomp']);
+    expect(candidates[5].blockers).toEqual([]);
     expect(adviseCandidate(candidates, candidates[0], STRONGEST_ROLE_COUNTS, 'showdown'))
       .toEqual({ kind: 'blocked', reasons: ['shiny'] });
     expect(candidates[3].blockers).toEqual(['aoe']);
+  });
+
+  it('a ficha de uma Mega não é variante de Outland: fica de fora por ser shiny e ter Z-Move', () => {
+    const [candidate] = candidatesOf([entry(megaDragonite)], 'showdown');
+    expect(candidate.pokemon.dexNumber).toBe(3149);
+    expect(isOutlandDex(candidate.pokemon.dexNumber)).toBe(false);
+    expect(spriteDexNumber(candidate.pokemon.name, candidate.pokemon.dexNumber)).toBe(149);
+    expect(candidate.blockers).toEqual(['shiny', 'zMove']);
   });
 
   it('fora do Showdown todos podem', () => {
@@ -423,6 +435,7 @@ describe('sprite', () => {
     expect(spriteUrl(null, false)).toBeNull();
     expect(spriteUrl(0, false)).toBeNull();
     expect(spriteUrl(2001, true)).toBeNull();
+    expect(spriteUrl(3149, true)).toBeNull();
   });
 });
 

@@ -7,6 +7,7 @@ import {
 import i18n from '../i18n/i18n';
 import gengarEnglish from './fixtures/gengar.en.txt?raw';
 import gengarSpanish from './fixtures/gengar.es.txt?raw';
+import megaDragonite from './fixtures/mega-dragonite.txt?raw';
 import gengar from './fixtures/gengar.txt?raw';
 import type { Card, Stat } from './types';
 
@@ -165,6 +166,36 @@ describe('parseFicha', () => {
       ivs: { HP: 22, ATK: 19, DEF: 27, 'SP.ATK': 20, 'SP.DEF': 22, SPD: 17 },
       stats: { HP: 5694, ATK: 5327, DEF: 5896, 'SP.ATK': 8793, 'SP.DEF': 6155, SPD: 7884 },
       baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
+    });
+  });
+
+  it('lê a ficha com a coluna Refino (Mega Dragonite refinado)', () => {
+    expect(parseFicha(megaDragonite)).toEqual({
+      level: 4129,
+      name: 'Mega Dragonite',
+      dexNumber: 3149,
+      types: ['DRAGON', 'FLYING'],
+      shiny: true,
+      potency: 1,
+      power: 26516,
+      grade: 5.929,
+      zMove: true,
+      aoe: false,
+      quality: 0.979,
+      qualityRank: 9,
+      ivTotal: 137,
+      ivMax: 192,
+      ivs: { HP: 7, ATK: 17, DEF: 29, 'SP.ATK': 32, 'SP.DEF': 26, SPD: 26 },
+      stats: { HP: 12868, ATK: 19242, DEF: 21191, 'SP.ATK': 25575, 'SP.DEF': 21556, SPD: 18452 },
+      baseStats: { HP: 91, ATK: 124, DEF: 115, 'SP.ATK': 145, 'SP.DEF': 125, SPD: 100 },
+    });
+  });
+
+  it('sem a coluna Refino, não confunde o IV com o refino', () => {
+    const row = '| HP | 50 | 15 | 179 |';
+    const withoutRefine = megaDragonite.replace(/\| HP \| 91 \| \+1 \| 7 \| 12,868 \|/, row);
+    expect(parseFicha(withoutRefine)).toMatchObject({
+      baseStats: { HP: 50 }, ivs: { HP: 15 }, stats: { HP: 179 },
     });
   });
 

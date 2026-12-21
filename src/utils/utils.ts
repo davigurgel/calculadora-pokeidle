@@ -146,8 +146,9 @@ export const parseFicha = (text: string): Pokemon | null => {
   const stats: Partial<Record<Stat, number>> = {};
   const baseStats: Partial<Record<Stat, number>> = {};
   const ivs: Partial<Record<Stat, number>> = {};
-  // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |
-  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
+  // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |. A ficha de pokemon refinado traz
+  // a coluna Refino ("+1" ou "0") depois da base; ela já entra no stat atual, então só é pulada.
+  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|(?:\s*[+-]?\d+\s*\|)?\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
   let statMatch: RegExpExecArray | null;
   while ((statMatch = statPattern.exec(text))) {
     if (isStat(statMatch[1])) {
