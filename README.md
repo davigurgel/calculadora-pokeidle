@@ -34,6 +34,7 @@ Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e v
   | Showdown | trava em 150 | Nv 1.000 luta como 150 |
 
 - **Nível usado:** o de cada ficha ou um nível igual para todos.
+- **Ficha lida:** cada card mostra a imagem do pokemon e os tipos dele em etiquetas coloridas.
 - **Resultado:**
   - o vencedor e a diferença para o 2º colocado;
   - um ranking com uma barra do poder total, as etiquetas dos stats em que cada um é o melhor e o nível em que cada um empataria com o 1º;
@@ -77,6 +78,13 @@ Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela 
 
 As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um "?".
 
+## Avisos e licença
+
+- O rodapé de todas as abas diz de onde vêm as imagens e traz os avisos abaixo.
+- Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos.
+- Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. Os valores são estimativas, sem garantia.
+- **Licença:** todos os direitos reservados. O código é público para ser lido, mas não pode ser copiado, alterado nem publicado sem permissão. Veja o [LICENSE](LICENSE).
+
 ## Desenvolvimento
 
     npm install
@@ -89,7 +97,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
     public/              # favicon, ícones da tela inicial, manifesto e a imagem da prévia do link (og-image.png)
     src/
-    ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp, #time)
+    ├── index.tsx        # título, abas, rodapé e a aba ativa (guardada na URL: #comparar, #xp, #time)
     ├── styles/
     │   ├── index.css    # junta os estilos globais, na ordem
     │   ├── tokens.css   # o que não muda com o tema (fonte, cantos, tempos) e a lista das variáveis de cor

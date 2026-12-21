@@ -1,7 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import { afterAll, describe, expect, it } from 'vitest';
 import ComparePage from '../components/ComparePage/ComparePage';
+import Footer from '../components/Footer/Footer';
 import Header from '../components/Header/Header';
+import PokemonCard from '../components/PokemonCard/PokemonCard';
 import RosterList from '../components/RosterList/RosterList';
 import TeamPage from '../components/TeamPage/TeamPage';
 import TeamResult from '../components/TeamResult/TeamResult';
@@ -18,7 +20,7 @@ import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
-const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team|types)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
+const RAW_KEY = /\b(app|share|language|theme|tabs|arenas|common|compare|xp|team|types|footer)\.[a-zA-Z]+(\.[a-zA-Z]+)*\b/;
 
 const textOf = (html: string): string => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -52,6 +54,7 @@ const renderAll = (): string => {
     <>
       <Header />
       <ComparePage />
+      <PokemonCard index={0} card={{ text: gengar, tag: 'alt' }} onChange={() => {}} onRemove={() => {}} />
       <Verdict entries={entries} bestIndex={bestIndex} arena="pvp" />
       <XpPage />
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
@@ -62,6 +65,7 @@ const renderAll = (): string => {
           <RosterList roster={roster} plan={plan} arena={arena} bandSize={5} onUpdate={() => {}} onRemove={() => {}} />
         </div>
       ))}
+      <Footer />
     </>,
   );
 };
@@ -84,6 +88,9 @@ describe('telas traduzidas', () => {
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
     expect(portuguese).toContain('Time sugerido no PvP Ranqueado, Ginásio e Mundial');
+    // Os links do rodapé levam o texto da tradução.
+    expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);
+    expect(portuguese).toMatch(/O código ?pode ser lido/);
 
     const english = await renderIn('en-US');
     expect(english).toContain('Waiting for the sheet.');

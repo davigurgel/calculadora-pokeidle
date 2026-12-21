@@ -34,6 +34,7 @@ Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the 
   | Showdown | capped at 150 | Lv 1,000 fights as 150 |
 
 - **Level used:** each sheet's own level, or the same level for everyone.
+- **Sheet read:** each card shows the pokemon's image and its types as colored tags.
 - **Result:**
   - the winner and how far ahead of the runner-up it is;
   - a ranking with a total power bar, tags for the stats where each one is best, and the level at which each one would tie with #1;
@@ -77,6 +78,13 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 
 The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and show a "?".
 
+## Notices and license
+
+- The footer on every tab says where the images come from and carries the notices below.
+- Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners.
+- Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The values are estimates, with no guarantee.
+- **License:** all rights reserved. The code is public to be read, but it may not be copied, modified or published without permission. See [LICENSE](LICENSE).
+
 ## Development
 
     npm install
@@ -89,7 +97,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
     public/              # favicon, home screen icons, manifest and the link preview image (og-image.png)
     src/
-    ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time)
+    ├── index.tsx        # title, tabs, footer and the active tab (kept in the URL: #comparar, #xp, #time)
     ├── styles/
     │   ├── index.css    # puts the global styles together, in order
     │   ├── tokens.css   # what doesn't change with the theme (font, corners, timings) and the list of color variables

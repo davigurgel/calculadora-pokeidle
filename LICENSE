@@ -1,0 +1,46 @@
+Copyright (c) 2026 Davi Gurgel. All rights reserved.
+
+This repository is public so that its code can be read. Being public does not
+grant any license. No part of this code may be copied, modified, distributed,
+published, sublicensed, sold or used to build other works, in whole or in part,
+without the prior written permission of the copyright holder.
+
+GitHub's Terms of Service let GitHub users view and fork this repository on
+GitHub. That does not give permission to use the code anywhere else.
+
+Third-party material keeps its own terms and is not covered by this notice:
+- the dependencies listed in package.json;
+- the pokemon images, loaded from PokeAPI (https://pokeapi.co);
+- Pokémon and the pokemon names, trademarks of Nintendo, Creatures Inc. and
+  GAME FREAK inc.
+
+This is an unofficial fan site, not affiliated with PokeIdle, Nintendo or
+The Pokémon Company.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+--------------------------------------------------------------------------------
+
+Português
+
+Copyright (c) 2026 Davi Gurgel. Todos os direitos reservados.
+
+Este repositório é público para que o código possa ser lido. Ser público não
+concede nenhuma licença. Nenhuma parte deste código pode ser copiada, alterada,
+distribuída, publicada, sublicenciada, vendida ou usada para criar outros
+trabalhos, no todo ou em parte, sem a permissão prévia e por escrito do titular
+dos direitos.
+
+Os Termos de Serviço do GitHub deixam os usuários do GitHub ver este repositório
+e fazer fork dele no GitHub. Isso não dá permissão para usar o código em
+nenhum outro lugar.
+
+Material de terceiros segue os próprios termos e não entra neste aviso: as
+dependências do package.json; as imagens dos pokemon, carregadas da PokeAPI
+(https://pokeapi.co); Pokémon e os nomes dos pokemon, marcas da Nintendo,
+Creatures Inc. e GAME FREAK inc.
+
+Este é um site de fã, não oficial, sem ligação com o PokeIdle, a Nintendo ou a
+The Pokémon Company.
+
+O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE NENHUM TIPO.

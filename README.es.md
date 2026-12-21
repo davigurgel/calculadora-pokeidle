@@ -34,6 +34,7 @@ Pega la ficha de cada pokemon (botón **Copiar p/ ChatGPT** de la ficha en el ju
   | Showdown | tope en 150 | Nv 1000 lucha como 150 |
 
 - **Nivel usado:** el de cada ficha o el mismo nivel para todos.
+- **Ficha leída:** cada card muestra la imagen del pokemon y sus tipos en etiquetas de color.
 - **Resultado:**
   - el ganador y la diferencia con el 2.º;
   - un ranking con una barra del poder total, las etiquetas de los stats en los que cada uno es el mejor y el nivel en el que cada uno empataría con el 1.º;
@@ -77,6 +78,13 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 
 Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
 
+## Avisos y licencia
+
+- El pie de página de todas las pestañas dice de dónde vienen las imágenes y lleva los avisos de abajo.
+- Pokémon y los nombres de los pokemon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc. Las imágenes pertenecen a sus dueños.
+- Sitio de fans, no oficial: no tiene relación con PokeIdle, Nintendo ni The Pokémon Company. Los valores son estimaciones, sin garantía.
+- **Licencia:** todos los derechos reservados. El código es público para leerlo, pero no se puede copiar, modificar ni publicar sin permiso. Mira el [LICENSE](LICENSE).
+
 ## Desarrollo
 
     npm install
@@ -89,7 +97,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
 
     public/              # favicon, íconos de la pantalla de inicio, manifiesto y la imagen de la vista previa del enlace (og-image.png)
     src/
-    ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time)
+    ├── index.tsx        # título, pestañas, pie de página y la pestaña activa (guardada en la URL: #comparar, #xp, #time)
     ├── styles/
     │   ├── index.css    # junta los estilos globales, en orden
     │   ├── tokens.css   # lo que no cambia con el tema (fuente, esquinas, tiempos) y la lista de variables de color

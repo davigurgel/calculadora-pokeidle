@@ -314,7 +314,6 @@
     },
     "notes": [
       "A lista fica salva neste navegador. Ela não vai para a sua conta do jogo nem para outros aparelhos.",
-      "As imagens dos pokemon vêm do projeto PokeAPI, pelo número da Pokédex da ficha. Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
       "O ⚔ dos cards é um valor estimado. Ele parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemon entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
       "Na hunt só o pokemon ativo luta, então o site aponta um único caçador. A wiki diz que o TM AoE acerta tudo numa área 11×11 e que o golpe em área limpa um bando, por isso quem tem AoE pontua o ⚔ vezes o número de selvagens por bando. A wiki não diz o tamanho do bando: o padrão é 5 e você ajusta no campo. A composição não vale na hunt.",
       "O alcance segue a regra do tabuleiro do PvP: folga = SP.ATK − o maior entre ATK e HP, pelos stats base da espécie. Folga zero ou negativa é corpo a corpo; de 1 a 24, 2 casas; de 25 a 49, 3; 50 ou mais, 4.",
@@ -389,5 +388,11 @@
     "strongAgainst": "Forte contra",
     "weakAgainst": "Fraco contra",
     "huntNote": "Na hunt o efeito é maior: ×2 vira ×2,5, ×4 vira ×5,5, ×0,5 vira ×0,33 e ×0,25 vira ×0,17."
+  },
+  "footer": {
+    "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
+    "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
+    "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
+    "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados. O <repository>código</repository> pode ser lido no GitHub, mas não pode ser copiado, alterado nem publicado sem permissão."
   }
 }
