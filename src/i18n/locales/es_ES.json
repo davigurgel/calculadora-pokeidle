@@ -50,6 +50,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Variante de Outland",
+    "outlandInfo": "Variante de Outland: solo se captura en la Outland, no evoluciona, nunca es shiny y no entra en el Showdown. La imagen es la de la especie normal.",
     "level": "Nivel",
     "levelShort": "Nv {{level, integer}}",
     "tag": "Identificación",
@@ -314,7 +316,6 @@
     },
     "notes": [
       "La lista se guarda en este navegador. No va a tu cuenta del juego ni a otros dispositivos.",
-      "Las imágenes de los pokemon vienen del proyecto PokeAPI, por el número de la Pokédex de la ficha. Las variantes de Outland no tienen imagen allí y aparecen con un \"?\".",
       "El ⚔ de las tarjetas es un valor estimado. Parte del ⚔ de la ficha, el del ranking \"Pokemon Fuerte\". Como ⚔ = nivel × 10 × score, el sitio cambia el nivel real por el nivel con el que el pokemon lucha en cada arena. Es una estimación para comparar tus pokemon entre sí: el Poder en PvP y el Poder en PvE de la tarjeta del juego usan otra cuenta, que la wiki no publica y la ficha copiada no trae. Una ficha sin ⚔ usa la suma de HP, ATK, DEF, SP.ATK y SP.DEF. Z-Move y AoE desempatan poderes iguales.",
       "En la hunt solo lucha el pokemon activo, así que el sitio señala a un único cazador. La wiki dice que el TM AoE golpea todo en un área de 11×11 y que el golpe en área limpia un grupo, por eso quien tiene AoE puntúa su ⚔ por el número de salvajes por grupo. La wiki no dice el tamaño del grupo: el valor por defecto es 5 y lo ajustas en el campo. La composición no vale en la hunt.",
       "El alcance sigue la regla del tablero del PvP: holgura = SP.ATK − el mayor entre ATK y HP, con los stats base de la especie. Holgura cero o negativa es cuerpo a cuerpo; de 1 a 24, 2 casillas; de 25 a 49, 3; 50 o más, 4.",
@@ -389,5 +390,11 @@
     "strongAgainst": "Fuerte contra",
     "weakAgainst": "Débil contra",
     "huntNote": "En la hunt el efecto es mayor: ×2 pasa a ×2,5, ×4 pasa a ×5,5, ×0,5 pasa a ×0,33 y ×0,25 pasa a ×0,17."
+  },
+  "footer": {
+    "sprites": "Imágenes de los pokemon: <pokeapi>PokeAPI</pokeapi>, por el número de la Pokédex de la ficha (la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y usan la de la especie normal (Ancient Pupitar muestra a Pupitar).",
+    "trademark": "Pokémon y los nombres de los pokemon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc. Las imágenes pertenecen a sus dueños y aparecen aquí solo para identificar cada pokemon.",
+    "unofficial": "Sitio de fans, no oficial: no tiene relación con PokeIdle, Nintendo ni The Pokémon Company. Las reglas vienen de la wiki del juego, y los valores son estimaciones, sin garantía.",
+    "copyright": "© {{year}} Davi Gurgel. Todos los derechos reservados."
   }
 }

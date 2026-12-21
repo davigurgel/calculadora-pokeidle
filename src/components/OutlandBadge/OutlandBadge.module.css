@@ -1,0 +1,10 @@
+.trigger {
+  margin: 0 2px 0 4px;
+  color: var(--accent);
+}
+
+.trigger:hover,
+.trigger:focus-visible {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}

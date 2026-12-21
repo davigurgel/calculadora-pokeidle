@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../i18n/useLocale';
 import type { TeamCandidate } from '../../utils/types';
 import { formatGrade, gradeBand } from '../../utils/utils';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
 import styles from './TeamPokemonName.module.css';
 
 type TeamPokemonNameProps = {
@@ -18,6 +19,7 @@ const TeamPokemonName = ({ candidate }: TeamPokemonNameProps) => {
     <span className={styles.name}>
       {candidate.pokemon.name}
       {candidate.pokemon.shiny ? ' ✨' : ''}
+      <OutlandBadge dexNumber={candidate.pokemon.dexNumber} />
       {grade !== null && (
         <>
           {' - '}

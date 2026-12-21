@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { spriteDexNumber } from '../../utils/outland';
 import { spriteUrl } from '../../utils/team';
 import type { Pokemon } from '../../utils/types';
 import styles from './PokemonSprite.module.css';
@@ -10,7 +11,8 @@ type PokemonSpriteProps = {
 
 // Imagem só decorativa: o nome já está ao lado. Sem sprite (ou se ele não carregar), fica um espaço vazio.
 const PokemonSprite = ({ pokemon, fill = false }: PokemonSpriteProps) => {
-  const url = spriteUrl(pokemon.dexNumber, pokemon.shiny);
+  // Variante de Outland usa a imagem da espécie normal (Ancient Pupitar → Pupitar).
+  const url = spriteUrl(spriteDexNumber(pokemon.name, pokemon.dexNumber), pokemon.shiny);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showImage = url !== null && failedUrl !== url;
 

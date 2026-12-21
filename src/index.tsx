@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n/i18n';
 import ComparePage from './components/ComparePage/ComparePage';
+import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
 import Tabs from './components/Tabs/Tabs';
 import TeamPage from './components/TeamPage/TeamPage';
@@ -38,10 +39,13 @@ const App = () => {
   const tabItems: TabItem<TabId>[] = TAB_IDS.map((id) => ({ id, label: t(`tabs.${id}`), content: PAGES[id] }));
 
   return (
-    <main className={styles.main}>
-      <Header />
-      <Tabs label={t('app.toolsLabel')} tabs={tabItems} activeId={activeTab} onChange={changeTab} />
-    </main>
+    <>
+      <main className={styles.main}>
+        <Header />
+        <Tabs label={t('app.toolsLabel')} tabs={tabItems} activeId={activeTab} onChange={changeTab} />
+      </main>
+      <Footer />
+    </>
   );
 };
 

@@ -4,6 +4,7 @@ import { placementText, planPositions } from '../../utils/positioning';
 import type { BoardCell } from '../../utils/positioning';
 import type { Arena, TeamCandidate } from '../../utils/types';
 import BoardGrid from '../BoardGrid/BoardGrid';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import styles from './PositionBoard.module.css';
 
@@ -46,7 +47,10 @@ const PositionBoard = ({ team, arena, onOpenBoard }: PositionBoardProps) => {
             <li key={placement.candidate.entry.id} className={styles.reason}>
               <span className={styles.sprite}><PokemonSprite pokemon={placement.candidate.pokemon} /></span>
               <p className={styles.text}>
-                <strong className={styles.name}>{placement.candidate.pokemon.name}</strong>
+                <strong className={styles.name}>
+                  {placement.candidate.pokemon.name}
+                  <OutlandBadge dexNumber={placement.candidate.pokemon.dexNumber} />
+                </strong>
                 <span>{placementText(placement, t)}</span>
               </p>
             </li>

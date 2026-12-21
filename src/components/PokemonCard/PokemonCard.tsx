@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { pokemonTypes } from '../../utils/typeChart';
 import type { Card } from '../../utils/types';
-import { cardStatus } from '../../utils/utils';
+import { cardStatus, parseCard } from '../../utils/utils';
+import OutlandBadge from '../OutlandBadge/OutlandBadge';
+import PokemonSprite from '../PokemonSprite/PokemonSprite';
+import TypeBadge from '../TypeBadge/TypeBadge';
 import styles from './PokemonCard.module.css';
 
 type PokemonCardProps = {
@@ -13,6 +17,8 @@ type PokemonCardProps = {
 const PokemonCard = ({ index, card, onChange, onRemove }: PokemonCardProps) => {
   const { t } = useTranslation();
   const status = cardStatus(card, t);
+  const pokemon = status.ok ? parseCard(card) : null;
+  const types = pokemon ? pokemonTypes(pokemon.types) : [];
   return (
     <div className={styles.card}>
       <div className={styles.top}>
@@ -29,7 +35,24 @@ const PokemonCard = ({ index, card, onChange, onRemove }: PokemonCardProps) => {
         placeholder={t('common.pastePlaceholder')}
         value={card.text} onChange={(event) => onChange({ text: event.target.value })}
       />
-      <p className={status.ok ? `${styles.status} ${styles.ok}` : styles.status}>{status.text}</p>
+      {pokemon ? (
+        <div className={styles.summary}>
+          <PokemonSprite pokemon={pokemon} />
+          <div className={styles.summaryText}>
+            <p className={`${styles.status} ${styles.ok}`}>
+              {status.text}
+              <OutlandBadge dexNumber={pokemon.dexNumber} />
+            </p>
+            {types.length > 0 && (
+              <div className={styles.types} aria-label={t('types.label')}>
+                {types.map((type) => <TypeBadge key={type} type={type} />)}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <p className={styles.status}>{status.text}</p>
+      )}
     </div>
   );
 };

@@ -46,3 +46,26 @@
 .ok {
   color: var(--ink);
 }
+
+/* Ficha lida: a imagem ao lado do nome, com os tipos embaixo. */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.summaryText {
+  min-width: 0;
+}
+
+.summaryText .status {
+  margin: 0;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}

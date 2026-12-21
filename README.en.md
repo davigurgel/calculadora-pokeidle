@@ -34,6 +34,7 @@ Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the 
   | Showdown | capped at 150 | Lv 1,000 fights as 150 |
 
 - **Level used:** each sheet's own level, or the same level for everyone.
+- **Sheet read:** each card shows the pokemon's image and its types as colored tags.
 - **Result:**
   - the winner and how far ahead of the runner-up it is;
   - a ranking with a total power bar, tags for the stats where each one is best, and the level at which each one would tie with #1;
@@ -75,7 +76,14 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 - **Positioning:** in PvP, Gym, World Championship and Showdown, the site draws your half of the board (the 30 squares: 6, 8, 8, 4 and 4) with a square for each team member, and explains why. Every pokemon attacks the nearest enemy, so whoever stands furthest forward gets hit first: the sturdiest one (HP × defense, at the level it fights at) goes in front, in the center. A melee pokemon that takes much less stands diagonally behind it, out of the first target but one square from the fight, and each ranged one goes on the row from which its range reaches the enemy's front. It doesn't account for the opponent's team, types or passives.
 - **Set up on the board:** the button in the Positioning section opens the board with your whole list so you can set it up your way: drag each pokemon to a square (up to 5; dropping on another one swaps them, dragging back to the list takes it off) or, on mobile, tap the pokemon and then the square. A double click takes whoever is on the board off it and puts whoever is off it on the best free square, given who is already there (on an empty board, the square its stats call for). Each one gets an evaluation (good, could be better or bad) with the pros and cons of its square, by the same rules as the suggestion, and the site tells you who will be the first target. The setup is saved in this browser; **Use the suggestion** and **Clear** start over.
 
-The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and show a "?".
+The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar). Their name gets a compass icon, with a tooltip that explains what an Outland variant is.
+
+## Notices and license
+
+- The footer on every tab says where the images come from and carries the notices below.
+- Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners.
+- Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The values are estimates, with no guarantee.
+- **License:** all rights reserved. The code is public to be read, but it may not be copied, modified or published without permission. See [LICENSE](LICENSE).
 
 ## Development
 
@@ -89,7 +97,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
     public/              # favicon, home screen icons, manifest and the link preview image (og-image.png)
     src/
-    ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time)
+    ├── index.tsx        # title, tabs, footer and the active tab (kept in the URL: #comparar, #xp, #time)
     ├── styles/
     │   ├── index.css    # puts the global styles together, in order
     │   ├── tokens.css   # what doesn't change with the theme (font, corners, timings) and the list of color variables
@@ -108,6 +116,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── xp.ts        # XP curve, bonuses and time
         ├── team.ts      # roles, range, power and team building
         ├── typeChart.ts # type chart and each pokemon's strengths and weaknesses
+        ├── outland.ts   # normal species of each Outland variant, for the image
         ├── storage.ts   # pokemon list saved in the browser
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── positioning.ts # PvP board and where each team member goes

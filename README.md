@@ -34,6 +34,7 @@ Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e v
   | Showdown | trava em 150 | Nv 1.000 luta como 150 |
 
 - **Nível usado:** o de cada ficha ou um nível igual para todos.
+- **Ficha lida:** cada card mostra a imagem do pokemon e os tipos dele em etiquetas coloridas.
 - **Resultado:**
   - o vencedor e a diferença para o 2º colocado;
   - um ranking com uma barra do poder total, as etiquetas dos stats em que cada um é o melhor e o nível em que cada um empataria com o 1º;
@@ -75,7 +76,14 @@ Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela 
 - **Posicionamento:** no PvP, no Ginásio, no Mundial e no Showdown, o site desenha a sua metade do tabuleiro (as 30 casas: 6, 8, 8, 4 e 4) com uma casa para cada um do time, e explica o motivo. Todo pokemon ataca o inimigo mais perto, então quem fica mais à frente apanha primeiro: na frente, no centro, vai quem mais aguenta (HP × defesa, no nível com que luta). O corpo a corpo que aguenta bem menos fica na diagonal atrás dele, fora do primeiro alvo mas a uma casa da briga, e cada atirador vai na fileira de onde o alcance chega à frente do inimigo. Não leva em conta o time do adversário, os tipos nem as passivas.
 - **Montar no tabuleiro:** o botão da seção Posicionamento abre o tabuleiro com a sua lista inteira para você montar do seu jeito: arraste cada pokemon para uma casa (até 5; soltar em cima de outro troca os dois, arrastar de volta para a lista tira) ou, no celular, toque no pokemon e depois na casa. Duplo clique tira do tabuleiro quem está nele e põe quem está fora na melhor casa livre, conforme quem já está lá (com o tabuleiro vazio, pela casa que os atributos dele pedem). Cada um recebe uma avaliação (boa, dá para melhorar ou ruim) com os prós e contras da casa, pelas mesmas regras da sugestão, e o site diz quem vai ser o primeiro alvo. A montagem fica salva neste navegador; **Usar a sugestão** e **Limpar** recomeçam.
 
-As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um "?".
+As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/sprites), pelo número da Pokédex da ficha (na versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar). O nome delas ganha um ícone de bússola, com um balão que explica o que é a variante de Outland.
+
+## Avisos e licença
+
+- O rodapé de todas as abas diz de onde vêm as imagens e traz os avisos abaixo.
+- Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos.
+- Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. Os valores são estimativas, sem garantia.
+- **Licença:** todos os direitos reservados. O código é público para ser lido, mas não pode ser copiado, alterado nem publicado sem permissão. Veja o [LICENSE](LICENSE).
 
 ## Desenvolvimento
 
@@ -89,7 +97,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
     public/              # favicon, ícones da tela inicial, manifesto e a imagem da prévia do link (og-image.png)
     src/
-    ├── index.tsx        # título, abas e a aba ativa (guardada na URL: #comparar, #xp, #time)
+    ├── index.tsx        # título, abas, rodapé e a aba ativa (guardada na URL: #comparar, #xp, #time)
     ├── styles/
     │   ├── index.css    # junta os estilos globais, na ordem
     │   ├── tokens.css   # o que não muda com o tema (fonte, cantos, tempos) e a lista das variáveis de cor
@@ -108,6 +116,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── xp.ts        # curva de XP, bônus e tempo
         ├── team.ts      # funções, alcance, poder e montagem do time
         ├── typeChart.ts # tabela de tipos e forças e fraquezas de cada pokemon
+        ├── outland.ts   # espécie normal de cada variante de Outland, para a imagem
         ├── storage.ts   # lista de pokemon salva no navegador
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
         ├── positioning.ts # tabuleiro do PvP e onde cada um do time fica

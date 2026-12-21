@@ -1,0 +1,21 @@
+.footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 18px 32px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* A linha de cima fica na largura do conteúdo das abas. */
+.content {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.content p {
+  margin: 0 0 6px;
+}
+
+.link {
+  color: var(--accent);
+}

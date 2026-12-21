@@ -50,6 +50,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Outland variant",
+    "outlandInfo": "Outland variant: only caught in the Outland, it doesn't evolve, is never shiny and can't enter the Showdown. The image is the normal species' one.",
     "level": "Level",
     "levelShort": "Lv {{level, integer}}",
     "tag": "Label",
@@ -309,7 +311,6 @@
     },
     "notes": [
       "The list is saved in this browser. It doesn't go to your game account or to other devices.",
-      "The pokemon images come from the PokeAPI project, by the sheet's Pokédex number. Outland variants have no image there and show a \"?\".",
       "The ⚔ on the cards is an estimated value. It starts from the sheet's ⚔, the one from the \"Strongest Pokemon\" ranking. Since ⚔ = level × 10 × score, the site swaps the real level for the level the pokemon fights at in each arena. It's an estimate for comparing your pokemon with each other: the PvP Power and the PvE Power on the game's card use a different formula, which the wiki doesn't publish and the copied sheet doesn't include. A sheet without ⚔ uses the sum of HP, ATK, DEF, SP.ATK and SP.DEF. Z-Move and AoE break ties between equal powers.",
       "In the hunt only the active pokemon fights, so the site points out a single hunter. The wiki says the AoE TM hits everything in an 11×11 area and that an area attack clears a pack, so whoever has AoE scores their ⚔ times the number of wild pokemon per pack. The wiki doesn't give the pack size: the default is 5 and you can adjust it in the field. The composition doesn't apply in the hunt.",
       "Range follows the PvP board rule: slack = SP.ATK − the higher of ATK and HP, from the species' base stats. Zero or negative slack is melee; 1 to 24, 2 squares; 25 to 49, 3; 50 or more, 4.",
@@ -380,5 +381,11 @@
     "strongAgainst": "Strong against",
     "weakAgainst": "Weak against",
     "huntNote": "In the hunt the effect is stronger: ×2 becomes ×2.5, ×4 becomes ×5.5, ×0.5 becomes ×0.33 and ×0.25 becomes ×0.17."
+  },
+  "footer": {
+    "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar).",
+    "trademark": "Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners and appear here only to identify each pokemon.",
+    "unofficial": "Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The rules come from the game's wiki, and the values are estimates, with no guarantee.",
+    "copyright": "© {{year}} Davi Gurgel. All rights reserved."
   }
 }

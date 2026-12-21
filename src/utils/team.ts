@@ -100,7 +100,8 @@ export const outOfRoleText = (member: TeamMember, translate: TFunction): string 
   return translate('team.result.outOfRole', { slot: ROLE_LABELS[member.slot], own: ROLE_LABELS[member.candidate.role] });
 };
 
-// Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá.
+// Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá:
+// quem desenha troca antes pelo número da espécie normal (utils/outland.ts).
 export const spriteUrl = (dexNumber: number | null, shiny: boolean): string | null => {
   if (dexNumber === null || dexNumber < 1 || dexNumber >= OUTLAND_FIRST_DEX) return null;
   return `${SPRITE_BASE_URL}/${shiny ? 'shiny/' : ''}${dexNumber}.png`;
