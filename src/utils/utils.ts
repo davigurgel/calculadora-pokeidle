@@ -82,33 +82,30 @@ export const TIERS = 5;
 
 const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.max(1, tier))})`;
 
-// Em que faixa (1 a 5) um valor cai, pela posição dele na escala: abaixo de 50% cinza, de 50% verde, de 70% azul,
-// de 85% roxo e de 90% dourado. Deduzido de mais de 60 selos do Mercado do jogo (21/12/2026). O IV usa a escala de
-// 6 a 192 (o 136 é verde e o 137 já é azul), e a qualidade, de 0 a 1,8 (1,495 azul, 1,536 roxo, 1,711 dourado).
-// O corte do dourado pode estar entre 90% e 95%: nenhum selo das imagens caiu nesse trecho.
-export const TIER_CUTS = [0.5, 0.7, 0.85, 0.9];
+// Onde começa cada cor depois do cinza: verde, azul, roxo e dourado. Deduzido de mais de 90 selos do Mercado
+// do jogo (21/12/2026).
+// Qualidade em degraus de 0,2: 1,495 azul, 1,509 roxo, 1,599 roxo, 1,700 dourado. O verde começa em algum ponto
+// abaixo de 1,159 (a menor vista, verde): 1,1 segue o degrau.
+export const QUALITY_CUTS = [1.1, 1.3, 1.5, 1.7];
+// IV somado: 94 cinza e 102 verde, 136 verde e 138 azul, 163 azul e 166 roxo, 179 ainda roxo. O dourado começa
+// acima de 179 (nenhum visto): 183 é 95% da escala de 6 a 192, seguindo os outros cortes (50%, 70% e 85%).
+export const IV_TOTAL_CUTS = [99, 137, 165, 183];
 
-// Folga pequena para que um valor bem no corte não caia na faixa de baixo por arredondamento.
+// Folga pequena para que um valor bem no corte (1,7) não caia na faixa de baixo por arredondamento.
 const TIER_EPSILON = 1e-9;
 
-export type TierScale = { min: number; max: number };
-
-export const scaleTier = (value: number, scale: TierScale): number => {
-  const position = (value - scale.min) / (scale.max - scale.min);
-  return 1 + TIER_CUTS.filter((cut) => position + TIER_EPSILON >= cut).length;
-};
-
-export const QUALITY_SCALE: TierScale = { min: 0, max: 1.8 };
-export const IV_TOTAL_SCALE: TierScale = { min: 6, max: 192 };
+// Em que faixa (1 a 5) um valor cai: quantos cortes ele já passou, mais um.
+export const cutTier = (value: number, cuts: number[]): number =>
+  1 + cuts.filter((cut) => value + TIER_EPSILON >= cut).length;
 
 // P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
 export const potencyColor = (potency: number): string => tierColor(Math.round(potency));
 
-// Qualidade na escala de 0 a 1,8: a 1,302 é azul.
-export const qualityColor = (quality: number): string => tierColor(scaleTier(quality, QUALITY_SCALE));
+// Qualidade: cinza, verde a partir de 1,1, azul de 1,3, roxo de 1,5 e dourado de 1,7.
+export const qualityColor = (quality: number): string => tierColor(cutTier(quality, QUALITY_CUTS));
 
-// IV somado na escala de 6 a 192: o 139 é azul.
-export const ivTotalColor = (total: number): string => tierColor(scaleTier(total, IV_TOTAL_SCALE));
+// IV somado: cinza, verde a partir de 99, azul de 137, roxo de 165 e dourado de 183.
+export const ivTotalColor = (total: number): string => tierColor(cutTier(total, IV_TOTAL_CUTS));
 
 // ---------- Réguas de nível ----------
 
