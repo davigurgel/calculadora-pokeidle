@@ -5,6 +5,7 @@ import Footer from '../layout/Footer/Footer';
 import Header from '../layout/Header/Header';
 import MarketEstimate from '../pages/Market/components/MarketEstimate/MarketEstimate';
 import MarketPage from '../pages/Market/MarketPage';
+import PriceCharts from '../pages/Market/components/PriceCharts/PriceCharts';
 import TopSale from '../pages/Market/components/TopSale/TopSale';
 import PokemonCard from '../pages/Compare/components/PokemonCard/PokemonCard';
 import RosterList from '../pages/Team/components/RosterList/RosterList';
@@ -76,6 +77,7 @@ const renderAll = (): string => {
             missingTms: ['zMove', 'aoe'],
             sameTms: { median: 2000, low: 1800, high: 2200, count: 2 },
             floor: { count: 3, median: 4 },
+            sales: [],
             references: [1, 2, 3].slice(0, count).map((id) => ({
               id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 100 * id, currency: 'gems', price: 500 * id, shiny: false,
               grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
@@ -84,6 +86,25 @@ const renderAll = (): string => {
               refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null }, refineTotal: 0,
             })),
           }}
+        />
+      ))}
+      {[5.5, null].map((grade) => (
+        <PriceCharts
+          key={String(grade)} name="Gengar" grade={grade} level={600}
+          estimates={[{ currency: 'coins', estimate: null }, {
+            currency: 'gems',
+            estimate: {
+              currency: 'gems', speciesCount: 3, familyCount: 0, distant: false, median: 900, low: 600, high: 1200, lastSale: 0,
+              base: { median: 900, low: 600, high: 1200 }, tms: [], missingTms: [], sameTms: null, floor: null, references: [],
+              sales: [1, 2, 3].map((id) => ({
+                id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 200 * id, currency: 'gems', price: 400 * id, shiny: false,
+                grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
+                ivs: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+                stats: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+                refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null }, refineTotal: 0,
+              })),
+            },
+          }]}
         />
       ))}
       <TopSale currency="coins" sale={null} shiny={false} />

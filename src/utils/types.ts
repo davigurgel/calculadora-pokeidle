@@ -362,6 +362,7 @@ export type PriceEstimate = PriceRange & {
   // Vendas de verdade da espécie com os mesmos TMs, para comparar com a conta.
   sameTms: (PriceRange & { count: number }) | null;
   floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
+  sales: MarketSale[]; // as vendas da espécie (sem TM) que entraram na conta
   // Vendas da espécie (sem TM) para comparar com a ficha: a mais barata, a do meio e a mais cara.
   references: MarketSale[];
 };

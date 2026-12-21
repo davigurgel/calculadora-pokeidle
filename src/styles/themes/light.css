@@ -46,5 +46,8 @@
   --type-dark: #4d3c30;
   --type-steel: #566a7c;
   --type-fairy: #b8387f;
+  /* Gráficos do Mercado: as vendas em azul, o pokemon da ficha em laranja (testadas para daltonismo neste fundo). */
+  --chart-sale: #257de0;
+  --chart-yours: #f47230;
   color-scheme: light;
 }

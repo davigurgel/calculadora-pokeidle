@@ -102,6 +102,7 @@ What a pokemon is worth, from real sales in the game's Market global history, in
   - Both factors were measured on real sales (1,198 pokemon sales on 12/21/2026), testing each sale against the others: in Coins, 81% of sales land within 25% of the estimate (75% before), and above Lv 400 the typical error dropped from ×1.86 to ×1.55. Gems still has few sales, and the estimate uses the same factors.
   - Other species of the family (evolution chain, with Outland and Mega apart) count with weight 0.1, and a sale from a week ago counts half. With no sale of the species itself, the price comes only from the family and the site warns it may be further off.
 - **Compared with sales:** each card shows the species' cheapest, middle and priciest sale, with level, score and potency, whether your score is higher, similar or lower, and what each sale would be worth with your score and level.
+- **Charts:** for each currency with sales, two charts of the species' sales: **score × price** (each sale at the price it would have at the sheet's level) and **level × price** (each sale at the price it would have at the sheet's score). That way each one shows a single effect. The dashed line is the estimate rule, the diamond is the sheet's pokemon and Lv 400 is marked. Hovering (or tabbing to) a sale shows its details, and the same sales are in a table right below.
 - **Z-Move and AoE:** a Z-Move and an AoE are made of 10 fragments each, so each one raises the price by 10 times the fragment's median sale price, in the same currency. The **Z-Move and AoE** box shows the math (10 fragments × fragment price) for each one. If the sheet has the TM, it says how much it adds to the price ("The AoE adds ~3.5K Gems to the pokemon's price"; with both, also the combined amount); if not, how much it would add ("With AoE the price tends to go up by ~3.5K Gems"). Only the sheet's TMs go into the total, which shows the price without TM and with the sheet's TMs. The base uses only sales without TM. With no fragment sales in that currency, the site warns. When the species has sales with the same TMs, their price shows up for comparison.
 - **Shiny apart:** with a shiny sheet, the price, the same-TM comparison and the top sale use only shiny sales (and only in Gems); without shiny, only non-shiny sales.
 - **Top sale:** the species' most expensive sale in the last 30 days, in Coins and in Gems, with the date, level, score, potency, quality, TMs and the IV, value and refinement of each stat of the pokemon sold.
@@ -129,7 +130,8 @@ What a pokemon is worth, from real sales in the game's Market global history, in
     │   └── base.css     # page and field base styles, using only the variables
     ├── hooks/
     │   ├── useTheme.ts  # active theme: saved choice or the system's
-    │   └── useSpeciesMarket.ts # sales of a species' family and the data repository index
+    │   ├── useSpeciesMarket.ts # sales of a species' family and the data repository index
+    │   └── useElementWidth.ts # width of an element, so charts draw at the size they have
     ├── pages/           # one folder per tab
     │   ├── Compare/     # ComparePage.tsx and, in components/, the parts only the Compare tab uses
     │   ├── Xp/          # XpPage.tsx and the parts of the XP calculator tab
@@ -161,6 +163,7 @@ What a pokemon is worth, from real sales in the game's Market global history, in
         ├── family.ts    # price family: evolution chain, with Outland and Mega apart
         ├── evolutionChains.ts # evolution chain of each species (from PokeAPI)
         ├── pricing.ts   # price: sales adjusted by score and level, and TM value
+        ├── priceChart.ts # Market charts: scales, ticks and the rule line
         ├── commission.ts # Market commission and the Gems withdrawal value
         ├── share.ts     # home link in the open language and the route: system share sheet or copy
         └── *.test.ts    # tests

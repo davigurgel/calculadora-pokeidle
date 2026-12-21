@@ -102,6 +102,7 @@ Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado 
   - Los dos factores se midieron en las ventas reales (1.198 ventas de pokemon el 21/12/2026), probando cada venta contra las demás: en Coins, el 81% de las ventas queda a menos del 25% de la cuenta (antes, 75%), y por encima del Nv 400 el error típico bajó de ×1,86 a ×1,55. En Gemas todavía hay pocas ventas, y la cuenta usa los mismos factores.
   - Las otras especies de la familia (cadena evolutiva, con Outland y Mega aparte) entran con peso 0,1, y una venta de hace una semana vale la mitad. Sin ninguna venta de la propia especie, el precio viene solo de la familia y el sitio avisa que puede fallar más.
 - **Comparado con ventas:** cada tarjeta muestra la venta más barata, la del medio y la más cara de la especie, con nivel, nota y potencia, si la nota del tuyo es mayor, parecida o menor, y cuánto valdría cada venta con la nota y el nivel del tuyo.
+- **Gráficos:** en cada moneda con ventas, dos gráficos con las ventas de la especie: **nota × precio** (cada venta con el precio que tendría en el nivel de la ficha) y **nivel × precio** (cada venta con el precio que tendría en la nota de la ficha). Así cada uno muestra un solo efecto. La línea discontinua es la regla de la cuenta, el rombo es el pokemon de la ficha y el Nv 400 queda marcado. Pasar el ratón (o el Tab) por una venta muestra sus datos, y las mismas ventas quedan en una tabla justo debajo.
 - **Z-Move y AoE:** un Z-Move y un AoE se hacen con 10 fragmentos cada uno, así que cada uno sube el precio 10 veces el precio mediano del fragmento en las ventas, en la misma moneda. El cuadro **Z-Move y AoE** muestra la cuenta (10 fragmentos × precio del fragmento) de cada uno. Si la ficha tiene el TM, dice cuánto impacta en el precio ("El AoE impacta en ~3,5K Gemas en el precio del pokemon"; con los dos, también el impacto sumado); si no, cuánto sumaría ("Con AoE el precio tiende a subir ~3,5K Gemas"). Solo los de la ficha entran en el total, que muestra el precio sin TM y con los TMs de la ficha. La base usa solo ventas sin TM. Sin ventas del fragmento en esa moneda, el sitio avisa. Cuando hay ventas de la especie con los mismos TMs, su precio aparece para comparar.
 - **Shiny aparte:** con una ficha shiny, el precio, la comparación con los mismos TMs y la mayor venta usan solo ventas shiny (y solo en Gemas); sin shiny, solo ventas sin shiny.
 - **Mayor venta:** la venta más cara de la especie en los últimos 30 días, en Coins y en Gemas, con la fecha, el nivel, la nota, la potencia, la calidad, los TMs y el IV, el valor y el refinamiento de cada stat del pokemon vendido.
@@ -129,7 +130,8 @@ Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado 
     │   └── base.css     # base de la página y de los campos, solo con las variables
     ├── hooks/
     │   ├── useTheme.ts  # tema activo: elección guardada o el del sistema
-    │   └── useSpeciesMarket.ts # ventas de la familia de una especie y el índice del repositorio de datos
+    │   ├── useSpeciesMarket.ts # ventas de la familia de una especie y el índice del repositorio de datos
+    │   └── useElementWidth.ts # ancho de un elemento, para que los gráficos dibujen al tamaño que tienen
     ├── pages/           # una carpeta por pestaña
     │   ├── Compare/     # ComparePage.tsx y, en components/, las partes que solo usa la pestaña Comparar
     │   ├── Xp/          # XpPage.tsx y las partes de la pestaña Calcular XP
@@ -161,6 +163,7 @@ Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado 
         ├── family.ts    # familia de precio: cadena evolutiva, con Outland y Mega aparte
         ├── evolutionChains.ts # cadena evolutiva de cada especie (del PokeAPI)
         ├── pricing.ts   # precio: ventas ajustadas por nota y nivel, y el valor de los TMs
+        ├── priceChart.ts # gráficos del Mercado: escalas, marcas y la línea de la regla
         ├── commission.ts # comisión del Mercado y el valor del retiro de las Gemas
         ├── share.ts     # enlace de inicio en el idioma abierto y el camino: ventana del sistema o copiar
         └── *.test.ts    # pruebas

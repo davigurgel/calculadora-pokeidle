@@ -102,6 +102,7 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
   - Os dois fatores foram medidos nas vendas reais (1.198 vendas de pokemon em 21/12/2026), testando cada venda contra as outras: em Coins, 81% das vendas ficam a até 25% da conta (antes, 75%), e acima do Nv 400 o erro típico caiu de ×1,86 para ×1,55. Em Gemas ainda há poucas vendas, e a conta usa os mesmos fatores.
   - Outras espécies da família (cadeia evolutiva, com Outland e Mega à parte) entram com peso 0,1, e venda de uma semana atrás vale metade. Sem nenhuma venda da própria espécie, o preço vem só da família e o site avisa que pode errar mais.
 - **Comparado com vendas:** cada card mostra a venda mais barata, a do meio e a mais cara da espécie, com nível, nota e potência, se a nota do seu é maior, parecida ou menor, e quanto cada venda valeria com a nota e o nível do seu.
+- **Gráficos:** em cada moeda com venda, dois gráficos com as vendas da espécie: **nota × preço** (cada venda com o preço que teria no nível da ficha) e **nível × preço** (cada venda com o preço que teria na nota da ficha). Assim cada um mostra um efeito só. A linha tracejada é a regra da conta, o losango é o pokemon da ficha e o Nv 400 fica marcado. Passar o mouse (ou o Tab) numa venda mostra os dados dela, e as mesmas vendas ficam numa tabela logo abaixo.
 - **Z-Move e AoE:** um Z-Move e um AoE são feitos com 10 fragmentos cada, então cada um sobe o preço em 10 vezes o preço mediano do fragmento nas vendas, na mesma moeda. O quadro **Z-Move e AoE** mostra a conta (10 fragmentos × preço do fragmento) de cada um. Se a ficha tem o TM, diz quanto ele impacta no preço ("O AoE impacta em ~3,5K Gemas no preço do pokemon"; com os dois, também o impacto somado); se não tem, quanto ele somaria ("Com AoE o preço tende a subir em ~3,5K Gemas"). Só os da ficha entram no total, que mostra o preço sem TM e com os TMs da ficha. A base usa só vendas sem TM. Sem venda do fragmento naquela moeda, o site avisa. Quando há vendas da espécie com os mesmos TMs, o preço delas aparece para comparar.
 - **Shiny à parte:** com uma ficha shiny, o preço, a comparação com os mesmos TMs e a maior venda usam só vendas shiny (e só em Gemas); sem shiny, só vendas sem shiny.
 - **Maior venda:** a venda mais cara da espécie nos últimos 30 dias, em Coins e em Gemas, com a data, o nível, a nota, a potência, a qualidade, os TMs e o IV, o valor e o refino de cada stat do pokemon vendido.
@@ -129,7 +130,8 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
     │   └── base.css     # base da página e dos campos, só com as variáveis
     ├── hooks/
     │   ├── useTheme.ts  # tema ativo: escolha salva ou o do sistema
-    │   └── useSpeciesMarket.ts # vendas da família de uma espécie e o índice do repositório de dados
+    │   ├── useSpeciesMarket.ts # vendas da família de uma espécie e o índice do repositório de dados
+    │   └── useElementWidth.ts # largura de um elemento, para os gráficos desenharem no tamanho que têm
     ├── pages/           # uma pasta por aba
     │   ├── Compare/     # ComparePage.tsx e, em components/, as partes que só a aba Comparar usa
     │   ├── Xp/          # XpPage.tsx e as partes da aba Calcular XP
@@ -161,6 +163,7 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
         ├── family.ts    # família de preço: cadeia evolutiva, com Outland e Mega à parte
         ├── evolutionChains.ts # cadeia evolutiva de cada espécie (do PokeAPI)
         ├── pricing.ts   # preço: vendas ajustadas pela nota e pelo nível, e o valor dos TMs
+        ├── priceChart.ts # gráficos do Mercado: escalas, marcas e a linha da regra
         ├── commission.ts # comissão do Mercado e o valor do saque das Gemas
         ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar
         └── *.test.ts    # testes

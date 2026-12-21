@@ -74,11 +74,17 @@ const hasGrade = (grade: number | null): grade is number => grade !== null && gr
 // Quanto o nível acima do joelho pesa, em log.
 const levelTerm = (level: number): number => LEVEL_FACTOR * Math.max(0, Math.log(Math.max(1, level) / LEVEL_KNEE));
 
-// O preço que a venda teria com a nota e o nível da ficha (sem nota na ficha, só o nível conta).
-export const adjustedPrice = (sale: MarketSale, grade: number | null, level: number): number => {
-  const gradeGap = hasGrade(grade) && hasGrade(sale.grade) ? grade - sale.grade : 0;
-  return sale.price * Math.exp(GRADE_FACTOR * gradeGap + levelTerm(level) - levelTerm(sale.level));
+export type GradeAndLevel = { grade: number | null; level: number };
+
+// Quanto o preço muda indo de uma nota e nível para outros, pela regra (sem nota num dos lados, só o nível conta).
+export const ruleRatio = (from: GradeAndLevel, to: GradeAndLevel): number => {
+  const gradeGap = hasGrade(to.grade) && hasGrade(from.grade) ? to.grade - from.grade : 0;
+  return Math.exp(GRADE_FACTOR * gradeGap + levelTerm(to.level) - levelTerm(from.level));
 };
+
+// O preço que a venda teria com a nota e o nível da ficha.
+export const adjustedPrice = (sale: MarketSale, grade: number | null, level: number): number =>
+  sale.price * ruleRatio(sale, { grade, level });
 
 // A mais barata, a do meio e a mais cara (sem repetir), da mais barata para a mais cara.
 export const referenceSales = (sales: MarketSale[]): MarketSale[] => {
@@ -181,6 +187,7 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     lastSale,
     sameTms: withSameTms.length > 0 ? { ...rangeOf(withSameTms), count: withSameTms.length } : null,
     floor: floor.length > 0 && priced.length > 0 ? { count: floor.length, median: median(floor.map((sale) => sale.price)) } : null,
+    sales: own,
     references: referenceSales(own),
   };
 };

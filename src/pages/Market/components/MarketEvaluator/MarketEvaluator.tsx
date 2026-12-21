@@ -9,6 +9,7 @@ import { estimatePrice, onlyWithSales, queryFromPokemon, topSale } from '../../.
 import type { Currency } from '../../../../utils/types';
 import { formatGrade, gradeBand, parseFicha } from '../../../../utils/utils';
 import MarketEstimate from '../MarketEstimate/MarketEstimate';
+import PriceCharts from '../PriceCharts/PriceCharts';
 import TopSale from '../TopSale/TopSale';
 import styles from './MarketEvaluator.module.css';
 
@@ -92,6 +93,8 @@ const MarketEvaluator = () => {
               />
             ))}
           </div>
+
+          <PriceCharts name={pokemon.name} grade={pokemon.grade} level={pokemon.level} estimates={estimates} />
 
           <h3 className={styles.subheading}>{t('market.top.heading', { name: pokemon.name })}</h3>
           <p className={styles.note}>{t(pokemon.shiny ? 'market.top.introShiny' : 'market.top.intro')}</p>
