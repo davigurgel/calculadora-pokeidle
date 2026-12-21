@@ -474,20 +474,14 @@
       "cheapest": "Cheapest",
       "middle": "Middle",
       "priciest": "Priciest",
-      "better": "Better than yours in:",
-      "worse": "Worse than yours in:",
-      "same": "Similar to yours in everything the sheet shows.",
-      "and": "and",
-      "traits": {
-        "level": "level",
-        "grade": "score",
-        "potency": "potency",
-        "quality": "quality",
-        "ivTotal": "IV",
-        "refine": "refine",
-        "power": "total power",
-        "allStats": "all stats"
-      },
+      "caption": "Sold pokemon's stats brought to your Lv {{level, integer}}",
+      "stat": "Stat",
+      "yours": "Yours",
+      "sold": "Sold",
+      "result": "Result",
+      "wins": "wins ({{gap}})",
+      "loses": "loses ({{gap}})",
+      "tie": "tie",
       "adjusted": "with your score and level: ~{{price}}"
     },
     "currency": {

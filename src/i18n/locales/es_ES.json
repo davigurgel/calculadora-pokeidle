@@ -484,20 +484,14 @@
       "cheapest": "Más barata",
       "middle": "Del medio",
       "priciest": "Más cara",
-      "better": "Mejor que el tuyo en:",
-      "worse": "Peor que el tuyo en:",
-      "same": "Parecido al tuyo en todo lo que muestra la ficha.",
-      "and": "y",
-      "traits": {
-        "level": "nivel",
-        "grade": "nota",
-        "potency": "potencia",
-        "quality": "calidad",
-        "ivTotal": "IV",
-        "refine": "refinado",
-        "power": "poder total",
-        "allStats": "todos los stats"
-      },
+      "caption": "Stats del vendido llevados al Nv {{level, integer}} del tuyo",
+      "stat": "Stat",
+      "yours": "El tuyo",
+      "sold": "Vendido",
+      "result": "Resultado",
+      "wins": "gana ({{gap}})",
+      "loses": "pierde ({{gap}})",
+      "tie": "empate",
       "adjusted": "con la nota y el nivel del tuyo: ~{{price}}"
     },
     "currency": {

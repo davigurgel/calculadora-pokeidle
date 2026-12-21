@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../../../i18n/useLocale';
 import { formatShortPrice } from '../../../../utils/market';
 import { adjustedPrice } from '../../../../utils/pricing';
-import { compareSale, joinWords } from '../../../../utils/saleComparison';
-import type { SaleTrait } from '../../../../utils/saleComparison';
+import { compareStats } from '../../../../utils/saleComparison';
+import type { StatDuel } from '../../../../utils/saleComparison';
 import type { MarketSale, Pokemon } from '../../../../utils/types';
 import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
 import styles from './SalesComparison.module.css';
@@ -17,34 +17,36 @@ type SalesComparisonProps = {
 // Nome de cada venda mostrada, pela quantidade: só uma, barata e cara, ou barata, do meio e cara.
 const LABELS = [['only'], ['cheapest', 'priciest'], ['cheapest', 'middle', 'priciest']] as const;
 
-// Os stats ficam com o nome do jogo; o resto é traduzido.
-const TRAIT_KEYS = {
-  level: 'market.compare.traits.level',
-  grade: 'market.compare.traits.grade',
-  potency: 'market.compare.traits.potency',
-  quality: 'market.compare.traits.quality',
-  ivTotal: 'market.compare.traits.ivTotal',
-  refine: 'market.compare.traits.refine',
-  power: 'market.compare.traits.power',
-  allStats: 'market.compare.traits.allStats',
-} as const;
+const RESULT_CLASSES: Record<StatDuel['result'], string> = {
+  wins: styles.wins,
+  loses: styles.loses,
+  tie: styles.tie,
+};
 
-// A ficha ao lado de vendas de verdade da espécie (a mais barata, a do meio e a mais cara): em que cada
-// pokemon vendido é melhor e em que é pior que o seu, como na aba Comparar, e quanto a venda valeria com a
-// nota e o nível da ficha.
+const RESULT_MARKS: Record<StatDuel['result'], string> = {
+  wins: '▲',
+  loses: '▼',
+  tie: '=',
+};
+
+// A ficha ao lado de vendas de verdade da espécie (a mais barata, a do meio e a mais cara): stat por stat,
+// como na aba Comparar, em que o seu ganha e em que perde do pokemon vendido (levado ao nível do seu), e
+// quanto a venda valeria com a nota e o nível da ficha.
 const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   if (references.length === 0) return null;
   const labels = LABELS[Math.min(references.length, 3) - 1];
-  const traitName = (trait: SaleTrait): string => (trait in TRAIT_KEYS ? t(TRAIT_KEYS[trait as keyof typeof TRAIT_KEYS]) : trait);
-  const names = (traits: SaleTrait[]): string => joinWords(traits.map(traitName), t('market.compare.and'));
+  const number = (value: number) => Math.round(value).toLocaleString(locale);
+  const percent = (gap: number) => `${gap > 0 ? '+' : '−'}${Math.round(Math.abs(gap) * 100)}%`;
+  const resultText = (duel: StatDuel) =>
+    (duel.result === 'tie' ? t('market.compare.tie') : t(`market.compare.${duel.result}`, { gap: percent(duel.gap) }));
   return (
     <div className={styles.box}>
       <p className={styles.heading}>{t('market.compare.heading', { name: pokemon.name })}</p>
       <ul className={styles.sales}>
         {references.map((sale, position) => {
-          const { better, worse } = compareSale(pokemon, sale);
+          const duels = compareStats(pokemon, sale);
           return (
             <li key={sale.id} className={styles.sale}>
               <span className={styles.label}>{t(`market.compare.${labels[position]}`)}</span>
@@ -58,27 +60,32 @@ const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
                 {' · '}
                 <span className={styles.tier} style={{ '--tier-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
               </span>
-              <span className={styles.versus}>
-                {better.length > 0 && (
-                  <span className={styles.line}>
-                    <span className={styles.betterMark} aria-hidden="true">▲</span>
-                    <strong>{t('market.compare.better')}</strong>
-                    {' '}
-                    {names(better)}
-                  </span>
-                )}
-                {worse.length > 0 && (
-                  <span className={styles.line}>
-                    <span className={styles.worseMark} aria-hidden="true">▼</span>
-                    <strong>{t('market.compare.worse')}</strong>
-                    {' '}
-                    {names(worse)}
-                  </span>
-                )}
-                {better.length === 0 && worse.length === 0 && (
-                  <span className={styles.line}>{t('market.compare.same')}</span>
-                )}
-              </span>
+              {duels.length > 0 && (
+                <table className={styles.duels}>
+                  <caption className={styles.caption}>{t('market.compare.caption', { level: pokemon.level })}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('market.compare.stat')}</th>
+                      <th scope="col">{t('market.compare.yours')}</th>
+                      <th scope="col">{t('market.compare.sold')}</th>
+                      <th scope="col">{t('market.compare.result')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {duels.map((duel) => (
+                      <tr key={duel.stat}>
+                        <th scope="row">{duel.stat}</th>
+                        <td>{number(duel.yours)}</td>
+                        <td>{number(duel.sold)}</td>
+                        <td className={RESULT_CLASSES[duel.result]}>
+                          <span className={styles.mark} aria-hidden="true">{RESULT_MARKS[duel.result]}</span>
+                          {resultText(duel)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
               <span className={styles.adjusted}>
                 {t('market.compare.adjusted', {
                   price: formatShortPrice(adjustedPrice(sale, pokemon.grade, pokemon.level), locale),
