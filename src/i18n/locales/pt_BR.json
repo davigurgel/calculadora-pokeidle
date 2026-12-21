@@ -484,9 +484,14 @@
       "cheapest": "Mais barata",
       "middle": "Do meio",
       "priciest": "Mais cara",
-      "better": "nota do seu: maior",
-      "similar": "nota do seu: parecida",
-      "worse": "nota do seu: menor",
+      "caption": "Os stats do vendido no Nv {{level, integer}} do seu, para ver quem nasceu melhor em cada um",
+      "stat": "Stat",
+      "yours": "O seu",
+      "sold": "O vendido",
+      "result": "Quem tem mais",
+      "tie": "Iguais",
+      "yoursBigger": "O seu +{{percent}}%",
+      "soldBigger": "O vendido +{{percent}}%",
       "adjusted": "com a nota e o nível do seu: ~{{price}}"
     },
     "currency": {

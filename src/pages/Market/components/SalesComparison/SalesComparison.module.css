@@ -20,17 +20,22 @@
   font-size: 0.9rem;
 }
 
+/* Cada venda: a linha com preço, nível, nota e potência; embaixo, a tabela dos stats e o preço ajustado. */
 .sale {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  padding: 4px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
 }
 
 .sale:first-child {
+  padding-top: 4px;
   border-top: none;
+}
+
+.saleHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
 }
 
 .label {
@@ -49,32 +54,102 @@
   font-size: 0.85rem;
 }
 
-.tag {
-  margin-left: auto;
-  padding: 0 6px;
+.tier {
+  color: var(--tier-color);
+}
+
+/* As três tabelas com as mesmas colunas, para dar para comparar uma venda com a outra. */
+.duels {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 8px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.statColumn {
+  width: 18%;
+}
+
+.valueColumn {
+  width: 21%;
+}
+
+.caption {
+  margin-bottom: 4px;
   font-size: 0.78rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-small);
-}
-
-.better {
-  color: var(--gain);
-}
-
-.similar {
+  text-align: left;
   color: var(--muted);
 }
 
-.worse {
+.duels th,
+.duels td {
+  padding: 3px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+
+.duels th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.duels th:last-child,
+.duels td:last-child {
+  text-align: left;
+}
+
+.duels thead th {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.duels th,
+.duels td:last-child {
+  white-space: nowrap;
+}
+
+/* O maior valor de cada linha fica em negrito, como o ★ da aba Comparar. */
+.bigger {
+  font-weight: 700;
+}
+
+.yoursWins {
+  color: var(--gain);
+}
+
+.soldWins {
   color: var(--loss);
 }
 
+.tie {
+  color: var(--muted);
+}
+
 .adjusted {
-  flex-basis: 100%;
+  margin: 6px 0 0;
   font-size: 0.85rem;
   color: var(--muted);
 }
 
-.tier {
-  color: var(--tier-color);
+/* Celular (até 600px): letra e espaço menores, para cada linha da tabela caber numa linha só. */
+@media (max-width: 600px) {
+  .duels {
+    font-size: 0.76rem;
+  }
+
+  .duels th,
+  .duels td {
+    padding: 3px 4px;
+  }
+
+  .statColumn {
+    width: 17%;
+  }
+
+  .valueColumn {
+    width: 22%;
+  }
 }

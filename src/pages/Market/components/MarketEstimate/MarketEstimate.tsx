@@ -3,17 +3,14 @@ import { useLocale } from '../../../../i18n/useLocale';
 import { gemsToUsd, sellerReceives } from '../../../../utils/commission';
 import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../../../utils/market';
 import { FRAGMENTS_PER_TM, ruleMultipliers } from '../../../../utils/pricing';
-import type { Currency, FragmentKind, PriceEstimate } from '../../../../utils/types';
+import type { Currency, FragmentKind, Pokemon, PriceEstimate } from '../../../../utils/types';
 import SalesComparison from '../SalesComparison/SalesComparison';
 import styles from './MarketEstimate.module.css';
 
 type MarketEstimateProps = {
   currency: Currency;
   estimate: PriceEstimate | null;
-  name: string;
-  grade: number | null;
-  level: number;
-  shiny: boolean;
+  pokemon: Pokemon; // o da ficha colada
 };
 
 // Com menos vendas que isso, a mediana da espécie é só uma pista.
@@ -31,8 +28,9 @@ const MISSING_KEYS = {
 } as const satisfies Record<FragmentKind, string>;
 
 // O preço numa moeda: a mediana, a faixa do meio, o que cada TM soma, o que cai para quem vende e de onde veio a conta.
-const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: MarketEstimateProps) => {
+const MarketEstimate = ({ currency, estimate, pokemon }: MarketEstimateProps) => {
   const { t } = useTranslation();
+  const { name, shiny } = pokemon;
   const locale = useLocale();
   const short = (value: number) => formatShortPrice(value, locale);
   const oneDecimal = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
@@ -57,7 +55,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: Marke
       {title}
       <p className={styles.price}>~{short(estimate.median)}</p>
       <p className={styles.detail}>{t('market.result.range', { low: short(estimate.low), high: short(estimate.high) })}</p>
-      <SalesComparison name={name} grade={grade} level={level} references={estimate.references} />
+      <SalesComparison pokemon={pokemon} references={estimate.references} />
       {hasTms && (
         <div className={styles.calculation}>
           <p className={styles.calculationHeading}>{t('market.result.tmHeading')}</p>

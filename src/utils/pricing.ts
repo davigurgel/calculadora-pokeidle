@@ -107,16 +107,6 @@ export const referenceSales = (sales: MarketSale[]): MarketSale[] => {
   return [sorted[0], sorted[Math.floor((sorted.length - 1) / 2)], sorted[sorted.length - 1]];
 };
 
-// Nota da ficha contra a de uma venda: diferença de até 0,1 é parecida. null sem nota para comparar.
-export const SIMILAR_GRADE = 0.1;
-
-export const gradeComparison = (grade: number | null, saleGrade: number): 'better' | 'similar' | 'worse' | null => {
-  if (!hasGrade(grade) || !hasGrade(saleGrade)) return null;
-  if (grade - saleGrade > SIMILAR_GRADE) return 'better';
-  if (saleGrade - grade > SIMILAR_GRADE) return 'worse';
-  return 'similar';
-};
-
 // A idade de uma venda, em dias.
 const saleDay = (at: number): number => at / 86_400_000;
 

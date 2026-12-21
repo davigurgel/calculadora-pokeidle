@@ -66,8 +66,7 @@ const MarketEvaluator = () => {
           <div className={styles.estimates}>
             {estimates.map(({ currency, estimate }) => (
               <MarketEstimate
-                key={currency} currency={currency} estimate={estimate} name={pokemon.name} shiny={pokemon.shiny}
-                grade={pokemon.grade} level={pokemon.level}
+                key={currency} currency={currency} estimate={estimate} pokemon={pokemon}
               />
             ))}
           </div>
