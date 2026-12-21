@@ -521,7 +521,7 @@
     },
     "notice": {
       "title": "En construcción.",
-      "text": "La pestaña Mercado todavía se está construyendo. Los precios salen de las ventas reales del mercado público del juego (el Historial global), que aún estamos recopilando. A medida que entren más ventas, los precios y la cuenta pueden cambiar. Úsalos como referencia, no como precio exacto."
+      "text": "La pestaña Mercado todavía se está construyendo. Los precios salen solo de datos públicos: las ventas que aparecen en el Historial global del Mercado del juego, que aún estamos recopilando. A medida que entren más ventas, los precios y la cuenta pueden cambiar. Úsalos como referencia, no como precio exacto."
     }
   },
   "types": {

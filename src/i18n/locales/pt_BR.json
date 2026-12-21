@@ -521,7 +521,7 @@
     },
     "notice": {
       "title": "Em construção.",
-      "text": "A aba Mercado ainda está sendo construída. Os preços saem das vendas reais do mercado público do jogo (o Histórico global), que ainda estamos coletando. Conforme entram mais vendas, os preços e a conta podem mudar. Use como referência, não como preço certo."
+      "text": "A aba Mercado ainda está sendo construída. Os preços saem só de dados públicos: as vendas que aparecem no Histórico global do Mercado do jogo, que ainda estamos coletando. Conforme entram mais vendas, os preços e a conta podem mudar. Use como referência, não como preço certo."
     }
   },
   "types": {
