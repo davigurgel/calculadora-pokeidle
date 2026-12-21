@@ -450,7 +450,7 @@ describe('cores das faixas', () => {
     expect(cutTier(1.0, [1.1, 1.3, 1.5, 1.7])).toBe(1);
     expect(cutTier(1.3, [1.1, 1.3, 1.5, 1.7])).toBe(3);
     expect(cutTier(0.8 + 0.9, [1.1, 1.3, 1.5, 1.7])).toBe(5);
-    expect(cutTier(192, [99, 137, 165, 183])).toBe(5);
+    expect(cutTier(192, [99, 137, 165, 184])).toBe(5);
   });
 
   // Os selos das vendas do Mercado do jogo de 21/12/2026: cada valor com a cor que o jogo mostrou.
@@ -467,7 +467,7 @@ describe('cores das faixas', () => {
       [134, 'verde'], [135, 'verde'], [136, 'verde'],
       [137, 'azul'], [138, 'azul'], [139, 'azul'], [141, 'azul'], [158, 'azul'], [143, 'azul'], [144, 'azul'], [146, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'],
       [152, 'azul'], [153, 'azul'], [161, 'azul'], [163, 'azul'],
-      [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'], [180, 'roxo'], [181, 'roxo'],
+      [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'], [180, 'roxo'], [181, 'roxo'], [182, 'roxo'],
       [184, 'dourado'], [188, 'dourado'],
     ];
     seen.forEach(([total, color]) => expect([total, name(ivTotalColor(total))]).toEqual([total, color]));
@@ -475,7 +475,7 @@ describe('cores das faixas', () => {
 
   it('bate com os selos de qualidade do jogo', () => {
     const seen: [number, string][] = [
-      [0.946, 'cinza'], [1.038, 'cinza'], [1.043, 'cinza'], [1.044, 'cinza'], [1.06, 'cinza'], [1.076, 'cinza'], [1.094, 'cinza'],
+      [0.892, 'cinza'], [0.946, 'cinza'], [1.038, 'cinza'], [1.043, 'cinza'], [1.044, 'cinza'], [1.06, 'cinza'], [1.076, 'cinza'], [1.094, 'cinza'],
       [1.129, 'verde'], [1.159, 'verde'], [1.213, 'verde'],
       [1.327, 'azul'], [1.341, 'azul'], [1.442, 'azul'],
       [1.542, 'roxo'], [1.555, 'roxo'], [1.557, 'roxo'], [1.56, 'roxo'], [1.577, 'roxo'], [1.593, 'roxo'],
