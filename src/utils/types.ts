@@ -39,6 +39,11 @@ export type Pokemon = {
   grade: number | null; // Nota da Calculadora, de 0 a 10; lendário e mítico não têm
   zMove: boolean;
   aoe: boolean;
+  quality: number | null; // de 0,8 a 1,8
+  qualityRank: number | null; // "melhor que 74% dos nascimentos": 74
+  ivTotal: number | null; // IV somado, de 6 a 192
+  ivMax: number | null; // o máximo do IV somado que a ficha diz (192)
+  ivs: Record<Stat, number> | null; // IV de cada stat, de 1 a 32
 };
 
 export type ComparedPokemon = Pokemon & {

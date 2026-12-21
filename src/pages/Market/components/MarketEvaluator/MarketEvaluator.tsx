@@ -1,14 +1,13 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import OutlandBadge from '../../../../components/OutlandBadge/OutlandBadge';
-import PokemonSprite from '../../../../components/PokemonSprite/PokemonSprite';
 import { useSpeciesMarket } from '../../../../hooks/useSpeciesMarket';
 import { useLocale } from '../../../../i18n/useLocale';
 import { isOutlandSpecies } from '../../../../utils/market';
 import { estimatePrice, onlyWithSales, queryFromPokemon, topSale } from '../../../../utils/pricing';
 import type { Currency } from '../../../../utils/types';
-import { formatGrade, gradeBand, parseFicha } from '../../../../utils/utils';
+import { parseFicha } from '../../../../utils/utils';
 import MarketEstimate from '../MarketEstimate/MarketEstimate';
+import PokemonSummary from '../PokemonSummary/PokemonSummary';
 import PriceCharts from '../PriceCharts/PriceCharts';
 import TopSale from '../TopSale/TopSale';
 import styles from './MarketEvaluator.module.css';
@@ -61,28 +60,7 @@ const MarketEvaluator = () => {
 
       {!status && pokemon && (
         <div className={styles.result}>
-          <div className={styles.pokemon}>
-            <PokemonSprite pokemon={pokemon} />
-            <div>
-              <p className={styles.name}>
-                {pokemon.name}
-                {pokemon.shiny ? ' ✨' : ''}
-                {pokemon.grade !== null && (
-                  <>
-                    {' - '}
-                    <span style={{ color: `var(--grade-${gradeBand(pokemon.grade)})` }}>{formatGrade(pokemon.grade, locale)}</span>
-                  </>
-                )}
-                <OutlandBadge dexNumber={pokemon.dexNumber} />
-              </p>
-              <p className={styles.meta}>
-                {t('common.levelShort', { level: pokemon.level })}
-                {pokemon.potency !== null ? ` · P${pokemon.potency}` : ''}
-                {pokemon.zMove ? ' · Z-Move' : ''}
-                {pokemon.aoe ? ' · AoE' : ''}
-              </p>
-            </div>
-          </div>
+          <PokemonSummary pokemon={pokemon} />
           {isOutlandSpecies(pokemon.name) && <p className={styles.note}>{t('market.evaluate.outland')}</p>}
           {pokemon.shiny && <p className={styles.note}>{t('market.evaluate.shiny')}</p>}
           <div className={styles.estimates}>

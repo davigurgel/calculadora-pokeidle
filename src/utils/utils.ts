@@ -115,13 +115,15 @@ export const parseFicha = (text: string): Pokemon | null => {
   const level = parseNumber(levelMatch[1]);
   const stats: Partial<Record<Stat, number>> = {};
   const baseStats: Partial<Record<Stat, number>> = {};
+  const ivs: Partial<Record<Stat, number>> = {};
   // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |
-  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([\d.,]+)\s*\|/g;
+  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
   let statMatch: RegExpExecArray | null;
   while ((statMatch = statPattern.exec(text))) {
     if (isStat(statMatch[1])) {
       baseStats[statMatch[1]] = parseNumber(statMatch[2]);
-      stats[statMatch[1]] = parseNumber(statMatch[3]);
+      ivs[statMatch[1]] = Number(statMatch[3]);
+      stats[statMatch[1]] = parseNumber(statMatch[4]);
     }
   }
   if (!level || ALL_STATS.some((stat) => !(stat in stats))) return null;
@@ -133,6 +135,10 @@ export const parseFicha = (text: string): Pokemon | null => {
   const powerMatch = /(?:Poder|Power) \(⚔\):\s*([\d.,]+)/i.exec(text);
   const gradeMatch = /(?:Nota da Calculadora|Calculator Score|Nota de la Calculadora):\s*(\d+(?:\.\d+)?)/i.exec(text);
   const zMoveMatch = /Z-Move:\s*([^\n]*)/i.exec(text);
+  // "Qualidade: 1.302 (melhor que 74% dos nascimentos)", "Quality: 1.461 (better than 90% of births)".
+  const qualityMatch = /(?:Qualidade|Quality|Calidad):\s*(\d+(?:\.\d+)?)(?:\s*\((?:melhor que|better than|mejor que(?: el)?)\s*(\d+)%)?/i.exec(text);
+  // "IV somado: 139 de 192", "Total IV: 127 of 192", "IV total: 127 de 192".
+  const ivTotalMatch = /(?:IV somado|Total IV|IV total):\s*(\d+)(?:\s*(?:de|of)\s*(\d+))?/i.exec(text);
   return {
     level,
     stats: stats as Record<Stat, number>,
@@ -146,6 +152,11 @@ export const parseFicha = (text: string): Pokemon | null => {
     grade: gradeMatch ? Number(gradeMatch[1]) : null,
     zMove: zMoveMatch ? !/^\s*(nenhum|n[ãa]o|none|no|ninguno)\b/i.test(zMoveMatch[1]) : false,
     aoe: new RegExp(`(?:TM AoE|AoE TM):\\s*${YES}`, 'iu').test(text),
+    quality: qualityMatch ? Number(qualityMatch[1]) : null,
+    qualityRank: qualityMatch?.[2] ? Number(qualityMatch[2]) : null,
+    ivTotal: ivTotalMatch ? Number(ivTotalMatch[1]) : null,
+    ivMax: ivTotalMatch?.[2] ? Number(ivTotalMatch[2]) : null,
+    ivs: ALL_STATS.every((stat) => stat in ivs) ? ivs as Record<Stat, number> : null,
   };
 };
 

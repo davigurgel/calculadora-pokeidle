@@ -34,24 +34,8 @@
   margin-top: 16px;
 }
 
-.pokemon {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-}
 
-.name {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
 
-.meta {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
 
 .note {
   margin: 0 0 8px;

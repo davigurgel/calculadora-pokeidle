@@ -505,6 +505,21 @@
       "columnLevel": "Nível",
       "columnPotency": "Potência",
       "columnDate": "Data"
+    },
+    "summary": {
+      "shiny": "shiny",
+      "grade": "Nota",
+      "power": "Poder (⚔)",
+      "potency": "Potência",
+      "quality": "Qualidade",
+      "qualityRank": "melhor que {{rank}}% dos nascimentos",
+      "iv": "IV",
+      "yes": "Sim",
+      "no": "Não",
+      "caption": "Base, IV e valor de cada stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Valor (Nv {{level}})"
     }
   },
   "types": {

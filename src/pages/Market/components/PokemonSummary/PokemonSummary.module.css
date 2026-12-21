@@ -1,0 +1,78 @@
+.summary {
+  margin-bottom: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.shiny {
+  font-weight: 600;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gradeDot {
+  width: 9px;
+  height: 9px;
+  background: var(--grade-color);
+  border-radius: 50%;
+}
+
+.stats {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.stats th,
+.stats td {
+  padding: 3px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats th:first-child {
+  text-align: left;
+}
+
+.stats thead th {
+  font-weight: 600;
+  color: var(--muted);
+}

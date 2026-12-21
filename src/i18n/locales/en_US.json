@@ -494,6 +494,21 @@
       "columnLevel": "Level",
       "columnPotency": "Potency",
       "columnDate": "Date"
+    },
+    "summary": {
+      "shiny": "shiny",
+      "grade": "Score",
+      "power": "Power (⚔)",
+      "potency": "Potency",
+      "quality": "Quality",
+      "qualityRank": "better than {{rank}}% of births",
+      "iv": "IV",
+      "yes": "Yes",
+      "no": "No",
+      "caption": "Base, IV and value of each stat",
+      "stat": "Stat",
+      "base": "Base",
+      "value": "Value (Lv {{level}})"
     }
   },
   "types": {

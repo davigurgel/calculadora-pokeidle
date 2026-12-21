@@ -158,6 +158,11 @@ describe('parseFicha', () => {
       grade: 6.647,
       zMove: false,
       aoe: false,
+      quality: 1.461,
+      qualityRank: 90,
+      ivTotal: 127,
+      ivMax: 192,
+      ivs: { HP: 22, ATK: 19, DEF: 27, 'SP.ATK': 20, 'SP.DEF': 22, SPD: 17 },
       stats: { HP: 5694, ATK: 5327, DEF: 5896, 'SP.ATK': 8793, 'SP.DEF': 6155, SPD: 7884 },
       baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
     });
@@ -175,6 +180,11 @@ describe('parseFicha', () => {
       grade: 6.647,
       zMove: false,
       aoe: false,
+      quality: 1.461,
+      qualityRank: 90,
+      ivTotal: 127,
+      ivMax: 192,
+      ivs: { HP: 22, ATK: 19, DEF: 27, 'SP.ATK': 20, 'SP.DEF': 22, SPD: 17 },
       stats: { HP: 5707, ATK: 5340, DEF: 5910, 'SP.ATK': 8813, 'SP.DEF': 6169, SPD: 7902 },
       baseStats: { HP: 60, ATK: 65, DEF: 60, 'SP.ATK': 130, 'SP.DEF': 75, SPD: 110 },
     };

@@ -5,6 +5,7 @@ import Footer from '../layout/Footer/Footer';
 import Header from '../layout/Header/Header';
 import MarketEstimate from '../pages/Market/components/MarketEstimate/MarketEstimate';
 import MarketPage from '../pages/Market/MarketPage';
+import PokemonSummary from '../pages/Market/components/PokemonSummary/PokemonSummary';
 import PriceCharts from '../pages/Market/components/PriceCharts/PriceCharts';
 import TopSale from '../pages/Market/components/TopSale/TopSale';
 import PokemonCard from '../pages/Compare/components/PokemonCard/PokemonCard';
@@ -19,7 +20,7 @@ import { LANGUAGES } from '../utils/language';
 import type { Language } from '../utils/language';
 import { buildTeamPlan, createRosterEntry } from '../utils/team';
 import type { RosterEntry } from '../utils/types';
-import { compare } from '../utils/utils';
+import { compare, parseFicha } from '../utils/utils';
 import { computeXpPlan } from '../utils/xp';
 import i18n from './i18n';
 
@@ -88,6 +89,10 @@ const renderAll = (): string => {
           }}
         />
       ))}
+      {[gengar, gengar.replace(/- Qualidade:[^\n]*\n/, '').replace(/- IV somado:[^\n]*\n/, '')].map((text) => {
+        const pokemon = parseFicha(text);
+        return pokemon ? <PokemonSummary key={text.length} pokemon={pokemon} /> : null;
+      })}
       {[5.5, null].map((grade) => (
         <PriceCharts
           key={String(grade)} name="Gengar" grade={grade} level={600}

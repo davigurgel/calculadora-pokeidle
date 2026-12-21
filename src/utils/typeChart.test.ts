@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  POKEMON_TYPES, defensiveMultiplier, effectiveness, formatMultiplier, huntMultiplier, pokemonTypes, toPokemonType, typeColorVariable,
+  POKEMON_TYPES, defensiveMultiplier, isPokemonType, effectiveness, formatMultiplier, huntMultiplier, pokemonTypes, toPokemonType, typeColorVariable,
   typeMatchups,
 } from './typeChart';
 
@@ -91,5 +91,13 @@ describe('formatação', () => {
 
   it('dá o nome da variável de cor do tipo', () => {
     expect(typeColorVariable('FAIRY')).toBe('--type-fairy');
+  });
+});
+
+describe('isPokemonType', () => {
+  it('aceita só os 18 tipos, como a ficha escreve', () => {
+    expect(isPokemonType('ROCK')).toBe(true);
+    expect(isPokemonType('rock')).toBe(false);
+    expect(isPokemonType('SOUND')).toBe(false);
   });
 });

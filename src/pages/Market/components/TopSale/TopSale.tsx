@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next';
 import TypeBadge from '../../../../components/TypeBadge/TypeBadge';
 import { useLocale } from '../../../../i18n/useLocale';
 import { formatSaleDate, formatShortPrice } from '../../../../utils/market';
-import { POKEMON_TYPES } from '../../../../utils/typeChart';
-import type { PokemonType } from '../../../../utils/typeChart';
+import { isPokemonType } from '../../../../utils/typeChart';
 import type { CombatStat, Currency, MarketSale, Stat } from '../../../../utils/types';
 import { formatGrade, gradeBand } from '../../../../utils/utils';
 import styles from './TopSale.module.css';
@@ -15,8 +14,6 @@ type TopSaleProps = {
 };
 
 const STATS: Stat[] = ['HP', 'ATK', 'DEF', 'SP.ATK', 'SP.DEF', 'SPD'];
-
-const isPokemonType = (value: string): value is PokemonType => (POKEMON_TYPES as readonly string[]).includes(value);
 
 const show = (value: number | null, locale: string) => (value === null ? '–' : value.toLocaleString(locale));
 
