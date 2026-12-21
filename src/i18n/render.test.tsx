@@ -17,6 +17,7 @@ import Verdict from '../pages/Compare/components/Verdict/Verdict';
 import XpPage from '../pages/Xp/XpPage';
 import XpResult from '../pages/Xp/components/XpResult/XpResult';
 import gengar from '../utils/fixtures/gengar.txt?raw';
+import megaDragonite from '../utils/fixtures/mega-dragonite.txt?raw';
 import { LANGUAGES } from '../utils/language';
 import type { Language } from '../utils/language';
 import { buildTeamPlan, createRosterEntry } from '../utils/team';
@@ -177,6 +178,17 @@ describe('telas traduzidas', () => {
     expect(spanish).toContain('Registra tus pokemon');
     expect(spanish).toContain('Boost de los Rezagados');
     expect(spanish).toContain('No puede luchar en el Showdown');
+  });
+
+  it('o resumo da Mega mostra o nível inteiro, sem o ícone da Outland', async () => {
+    const pokemon = parseFicha(megaDragonite);
+    if (!pokemon) throw new Error('ficha inválida');
+    await i18n.changeLanguage('pt-BR');
+    const portuguese = textOf(renderToString(<PokemonSummary pokemon={pokemon} />));
+    expect(portuguese).toContain('Nv 4.129');
+    expect(portuguese).not.toContain('Variante de Outland');
+    await i18n.changeLanguage('en-US');
+    expect(textOf(renderToString(<PokemonSummary pokemon={pokemon} />))).toContain('Lv 4,129');
   });
 
   it('o veredito põe o nome do 2º no meio da frase traduzida', async () => {

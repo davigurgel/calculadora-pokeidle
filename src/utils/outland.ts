@@ -1,4 +1,14 @@
-import { OUTLAND_FIRST_DEX } from './team';
+// Faixas da Pokédex do jogo (wiki): as nove gerações vão até o #1025, as variantes de Outland ficam
+// na faixa #2000 (hoje #2001 a #2058) e as Mega Evoluções na faixa #3000, em 3000 + o número da
+// espécie normal (Mega Gengar é o #3094). As duas faixas ficam abertas até o fim do milhar, para
+// que variantes e megas novas caiam no lugar certo.
+export const OUTLAND_FIRST_DEX = 2001;
+export const OUTLAND_LAST_DEX = 2999;
+export const MEGA_DEX_OFFSET = 3000;
+export const MEGA_LAST_DEX = 3999;
+
+const inRange = (dexNumber: number | null, first: number, last: number): boolean =>
+  dexNumber !== null && dexNumber >= first && dexNumber <= last;
 
 // Número da Pokédex da espécie normal de cada variante de Outland (#2001 a #2058), pelo nome sem o
 // prefixo: "Ancient Pupitar" é o Pupitar (#247), "Milch-Miltank" é o Miltank (#241). A PokeAPI não tem
@@ -15,14 +25,19 @@ const BASE_DEX: Record<string, number> = {
   wigglytuff: 40, xatu: 178,
 };
 
-export const isOutlandDex = (dexNumber: number | null): boolean => dexNumber !== null && dexNumber >= OUTLAND_FIRST_DEX;
+export const isOutlandDex = (dexNumber: number | null): boolean =>
+  inRange(dexNumber, OUTLAND_FIRST_DEX, OUTLAND_LAST_DEX);
+
+export const isMegaDex = (dexNumber: number | null): boolean =>
+  inRange(dexNumber, MEGA_DEX_OFFSET + 1, MEGA_LAST_DEX);
 
 // Nome da espécie normal: tira o prefixo da variante ("Ancient", "Milch-").
 export const outlandBaseName = (name: string): string => name.trim().split(/[\s-]+/).slice(1).join(' ');
 
-// Número da Pokédex para a imagem: o da ficha ou, na variante de Outland, o da espécie normal.
-// null quando a variante não é conhecida.
+// Número da Pokédex para a imagem: o da ficha ou, na variante de Outland e na Mega, o da espécie
+// normal (a PokeAPI não tem a arte delas pelo número do jogo). null quando a variante não é conhecida.
 export const spriteDexNumber = (name: string, dexNumber: number | null): number | null => {
+  if (dexNumber !== null && isMegaDex(dexNumber)) return dexNumber - MEGA_DEX_OFFSET;
   if (!isOutlandDex(dexNumber)) return dexNumber;
   return BASE_DEX[outlandBaseName(name).toLowerCase()] ?? null;
 };

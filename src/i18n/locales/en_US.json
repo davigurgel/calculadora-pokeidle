@@ -531,7 +531,7 @@
     "huntNote": "In the hunt the effect is stronger: ×2 becomes ×2.5, ×4 becomes ×5.5, ×0.5 becomes ×0.33 and ×0.25 becomes ×0.17."
   },
   "footer": {
-    "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar).",
+    "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar). Megas also use the normal species' one (Mega Dragonite shows Dragonite).",
     "trademark": "Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners and appear here only to identify each pokemon.",
     "unofficial": "Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The rules come from the game's wiki, and the values are estimates, with no guarantee.",
     "privacy": "Privacy: the site doesn't collect data. Your list, theme and language are saved only in this browser. The hosting (Vercel), the images and the Market sales (GitHub) receive the technical access data, such as the IP address.",

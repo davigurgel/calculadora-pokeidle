@@ -8,7 +8,7 @@ type OutlandBadgeProps = {
   dexNumber: number | null;
 };
 
-// Ícone ao lado do nome da variante de Outland (#2001 em diante), com um balão que explica o que ela é.
+// Ícone ao lado do nome da variante de Outland (faixa #2000 da Pokédex; as Megas, na faixa #3000, não ganham o ícone), com um balão que explica o que ela é.
 const OutlandBadge = ({ dexNumber }: OutlandBadgeProps) => {
   const { t } = useTranslation();
   if (!isOutlandDex(dexNumber)) return null;

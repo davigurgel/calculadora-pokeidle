@@ -3,6 +3,7 @@ import type {
   AddResult, Advice, Arena, Pokemon, Range, Role, RoleCounts, RosterEntry, ShowdownBlocker, Stat, TeamCandidate, TeamMember,
   TeamPlan,
 } from './types';
+import { OUTLAND_FIRST_DEX, isOutlandDex } from './outland';
 import { COMBAT_STATS, arenaLevel, parseFicha } from './utils';
 
 // ---------- Constantes ----------
@@ -13,7 +14,6 @@ export const DEFAULT_BAND_SIZE = 5; // estimativa: a wiki não diz quantos selva
 export const MAX_BAND_SIZE = 30;
 export const ROLES: Role[] = ['tank', 'bruiser', 'carry'];
 export const MAX_SEARCH_LEVEL = 10_000_000;
-export const OUTLAND_FIRST_DEX = 2001; // variantes de Outland: #2001 em diante
 export const SPRITE_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 
 // Tank, Bruiser e Carry são jargão de jogo, iguais nos três idiomas.
@@ -86,10 +86,11 @@ export const powerAt = (pokemon: Pokemon, level: number, arena: Arena): number =
 };
 
 // Wiki (Showdown): não entram shiny, P5, variante de Outland, nem quem tem Z-Move ou TM AoE.
+// Mega pode, sem limite.
 export const showdownBlockers = (pokemon: Pokemon, entry: RosterEntry): ShowdownBlocker[] => [
   ...(pokemon.shiny ? ['shiny' as const] : []),
   ...(pokemon.potency === 5 ? ['p5' as const] : []),
-  ...(pokemon.dexNumber !== null && pokemon.dexNumber >= OUTLAND_FIRST_DEX ? ['outland' as const] : []),
+  ...(isOutlandDex(pokemon.dexNumber) ? ['outland' as const] : []),
   ...(entry.zMove ? ['zMove' as const] : []),
   ...(entry.aoe ? ['aoe' as const] : []),
 ];
@@ -100,8 +101,8 @@ export const outOfRoleText = (member: TeamMember, translate: TFunction): string 
   return translate('team.result.outOfRole', { slot: ROLE_LABELS[member.slot], own: ROLE_LABELS[member.candidate.role] });
 };
 
-// Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland não tem sprite lá:
-// quem desenha troca antes pelo número da espécie normal (utils/outland.ts).
+// Sprite em pixel art do PokeAPI pelo número da Pokédex. Variante de Outland e Mega não têm sprite lá
+// pelo número do jogo: quem desenha troca antes pelo número da espécie normal (utils/outland.ts).
 export const spriteUrl = (dexNumber: number | null, shiny: boolean): string | null => {
   if (dexNumber === null || dexNumber < 1 || dexNumber >= OUTLAND_FIRST_DEX) return null;
   return `${SPRITE_BASE_URL}/${shiny ? 'shiny/' : ''}${dexNumber}.png`;
