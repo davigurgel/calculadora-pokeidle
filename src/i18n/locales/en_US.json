@@ -474,15 +474,14 @@
       "cheapest": "Cheapest",
       "middle": "Middle",
       "priciest": "Priciest",
-      "caption": "The sold pokemon's stats at your Lv {{level, integer}}, to see which one was born better in each",
+      "caption": "Each sold pokemon's stats at your Lv {{level, integer}}; under each value, which one has more and by how much",
       "stat": "Stat",
       "yours": "Yours",
-      "sold": "Sold",
-      "result": "Which has more",
       "tie": "Equal",
       "yoursBigger": "Yours +{{percent}}%",
       "soldBigger": "Sold +{{percent}}%",
-      "adjusted": "with your score and level: ~{{price}}"
+      "adjusted": "With your score and level",
+      "pick": "Choose the sale to compare"
     },
     "currency": {
       "coins": "Coins",

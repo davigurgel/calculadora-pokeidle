@@ -484,15 +484,14 @@
       "cheapest": "Más barata",
       "middle": "Del medio",
       "priciest": "Más cara",
-      "caption": "Los stats del vendido en el Nv {{level, integer}} del tuyo, para ver quién nació mejor en cada uno",
+      "caption": "Los stats de cada vendido en el Nv {{level, integer}} del tuyo; debajo de cada valor, quién tiene más y cuánto más",
       "stat": "Stat",
       "yours": "El tuyo",
-      "sold": "El vendido",
-      "result": "Quién tiene más",
       "tie": "Iguales",
       "yoursBigger": "El tuyo +{{percent}}%",
       "soldBigger": "El vendido +{{percent}}%",
-      "adjusted": "con la nota y el nivel del tuyo: ~{{price}}"
+      "adjusted": "Con la nota y el nivel del tuyo",
+      "pick": "Elige la venta para comparar"
     },
     "currency": {
       "coins": "Coins",
