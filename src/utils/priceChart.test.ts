@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gradeChart, gradeDomain, levelChart, linearTicks, logDomain, logTicks, scaleFraction } from './priceChart';
+import { COINS_RULE } from './pricing';
 import type { MarketSale, PriceEstimate } from './types';
 
 const NO_STATS = { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null };
@@ -39,6 +40,7 @@ const estimate = (sales: MarketSale[], median: number): PriceEstimate => ({
   tms: [],
   missingTms: [],
   lastSale: 0,
+  rule: COINS_RULE,
   sameTms: null,
   floor: null,
   sales,

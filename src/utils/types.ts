@@ -361,6 +361,7 @@ export type PriceEstimate = PriceRange & {
   familyCount: number; // vendas das outras espécies da família (cadeia evolutiva)
   distant: boolean; // nenhuma venda da própria espécie: o preço vem só da família
   lastSale: number; // quando foi a venda mais nova que entrou na conta, em ms
+  rule: { grade: number; level: number }; // a regra de nota e nível do mercado (ver pricing.ts)
   base: PriceRange; // o pokemon sem TM
   tms: TmValue[]; // quanto cada TM sobe o preço, tenha a ficha ou não esse TM
   missingTms: FragmentKind[]; // TMs da ficha sem venda de fragmento nesta moeda

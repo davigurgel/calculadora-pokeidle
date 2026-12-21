@@ -52,14 +52,27 @@ const rangeOf = (prices: number[]): PriceRange => {
 // ---------- Ajuste pela nota e pelo nível ----------
 
 // Cada venda é trazida para a nota e o nível da ficha, e o preço é a mediana dessas vendas ajustadas.
-// Os fatores vêm das vendas reais do Histórico global (21/12/2026, 1.198 vendas de pokemon), escolhidos por
-// quanto acertam cada venda a partir das outras (ver o README):
-// - Nota: cada ponto a mais multiplica o preço por e^0,6 ≈ 1,8.
-// - Nível: até o Nv 400 quase não muda o preço (sobe rápido treinando); acima dele, cada vez que o nível
-//   dobra o preço multiplica por 2^1,6 ≈ 3.
-export const GRADE_FACTOR = 0.6;
+// Os fatores vêm das vendas reais do Histórico global, escolhidos por quanto acertam cada venda a partir
+// das outras da mesma espécie (ver o README). Cada mercado tem a sua regra:
+// - Coins (e Gemas sem shiny, que ainda tem vendas demais no ruído para medir a própria): cada ponto de
+//   nota multiplica o preço por e^0,6 ≈ 1,8; até o Nv 400 o nível quase não muda o preço (sobe rápido
+//   treinando) e, acima dele, cada vez que o nível dobra o preço multiplica por 2^1,6 ≈ 3.
+// - Shiny em Gemas: a nota pesa mais (e^1,2 ≈ 3,3 por ponto) e o nível quase nada (2^0,3 ≈ 1,2 por dobra).
+//   Com a regra de Coins, um shiny Nv 80 levado ao Nv 3.000 saía ~27× mais caro; nas 4.392 vendas de
+//   21/12/2026, a regra própria acerta 39% dos shiny a até 25% (antes, 15%), com erro típico de ×1,45 (antes, ×2,11).
+export type PriceRule = { grade: number; level: number };
 export const LEVEL_KNEE = 400;
-export const LEVEL_FACTOR = 1.6;
+export const COINS_RULE: PriceRule = { grade: 0.6, level: 1.6 };
+export const SHINY_GEMS_RULE: PriceRule = { grade: 1.2, level: 0.3 };
+
+export const priceRule = (currency: Currency, shiny: boolean): PriceRule =>
+  (currency === 'gems' && shiny ? SHINY_GEMS_RULE : COINS_RULE);
+
+// O que a regra faz com o preço: por ponto de nota e por dobra de nível acima do Nv 400.
+export const ruleMultipliers = (rule: PriceRule): { perGrade: number; perDoubling: number } => ({
+  perGrade: Math.exp(rule.grade),
+  perDoubling: 2 ** rule.level,
+});
 
 // Peso de cada venda: a mesma espécie pesa tudo, outra espécie da família (cadeia evolutiva, com Outland e
 // Mega à parte) pesa pouco, e venda de uma semana atrás vale metade.
@@ -72,19 +85,20 @@ export const WEIGHTS = {
 const hasGrade = (grade: number | null): grade is number => grade !== null && grade > 0;
 
 // Quanto o nível acima do joelho pesa, em log.
-const levelTerm = (level: number): number => LEVEL_FACTOR * Math.max(0, Math.log(Math.max(1, level) / LEVEL_KNEE));
+const levelTerm = (level: number, rule: PriceRule): number =>
+  rule.level * Math.max(0, Math.log(Math.max(1, level) / LEVEL_KNEE));
 
 export type GradeAndLevel = { grade: number | null; level: number };
 
 // Quanto o preço muda indo de uma nota e nível para outros, pela regra (sem nota num dos lados, só o nível conta).
-export const ruleRatio = (from: GradeAndLevel, to: GradeAndLevel): number => {
+export const ruleRatio = (from: GradeAndLevel, to: GradeAndLevel, rule: PriceRule = COINS_RULE): number => {
   const gradeGap = hasGrade(to.grade) && hasGrade(from.grade) ? to.grade - from.grade : 0;
-  return Math.exp(GRADE_FACTOR * gradeGap + levelTerm(to.level) - levelTerm(from.level));
+  return Math.exp(rule.grade * gradeGap + levelTerm(to.level, rule) - levelTerm(from.level, rule));
 };
 
-// O preço que a venda teria com a nota e o nível da ficha.
+// O preço que a venda teria com a nota e o nível da ficha, pela regra do mercado dela.
 export const adjustedPrice = (sale: MarketSale, grade: number | null, level: number): number =>
-  sale.price * ruleRatio(sale, { grade, level });
+  sale.price * ruleRatio(sale, { grade, level }, priceRule(sale.currency, sale.shiny));
 
 // A mais barata, a do meio e a mais cara (sem repetir), da mais barata para a mais cara.
 export const referenceSales = (sales: MarketSale[]): MarketSale[] => {
@@ -185,6 +199,7 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     tms,
     missingTms,
     lastSale,
+    rule: priceRule(currency, query.shiny),
     sameTms: withSameTms.length > 0 ? { ...rangeOf(withSameTms), count: withSameTms.length } : null,
     floor: floor.length > 0 && priced.length > 0 ? { count: floor.length, median: median(floor.map((sale) => sale.price)) } : null,
     sales: own,

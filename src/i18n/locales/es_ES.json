@@ -493,10 +493,11 @@
       "coins": "Coins",
       "gems": "Gemas"
     },
-    "method": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales: cada punto de nota multiplica el precio por ~1,8; hasta el Nv 400 el nivel casi no cambia el precio, y por encima cada vez que el nivel se duplica el precio queda ~3× mayor.",
+    "method": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales de este mercado: cada punto de nota multiplica el precio por ~{{perGrade}}; hasta el Nv 400 el nivel casi no cambia el precio, y por encima cada vez que el nivel se duplica el precio queda ~{{perDoubling}}× mayor.",
+    "methodFlat": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales de shiny en Gemas, la nota es lo que más pesa: cada punto multiplica el precio por ~{{perGrade}}. El nivel casi no cambia el precio: por encima del Nv 400, cada vez que se duplica el precio sube solo ~{{perDoubling}}×.",
     "chart": {
       "heading": "Cómo la nota y el nivel mueven el precio de {{name}}",
-      "intro": "Cada punto es una venta de {{name}} sin TM. En el gráfico de la nota, cada venta aparece con el precio que tendría en el nivel del tuyo; en el del nivel, con el precio que tendría en la nota del tuyo. Así cada gráfico muestra un solo efecto. La línea discontinua es la cuenta: cada punto de nota ≈ ×1,8 y, por encima del Nv 400, cada vez que el nivel se duplica ≈ ×3. Un punto lejos de la línea es una venta que salió más cara o más barata que la cuenta.",
+      "intro": "Cada punto es una venta de {{name}} sin TM. En el gráfico de la nota, cada venta aparece con el precio que tendría en el nivel del tuyo; en el del nivel, con el precio que tendría en la nota del tuyo. Así cada gráfico muestra un solo efecto. La línea discontinua es la cuenta, con la regla de nota y nivel del mercado de cada gráfico (explicada en el precio, arriba). Un punto lejos de la línea es una venta que salió más cara o más barata que la cuenta.",
       "legendSales": "Ventas de {{name}}",
       "legendYours": "El tuyo (precio de la cuenta, sin TM)",
       "legendRule": "Regla de la cuenta",

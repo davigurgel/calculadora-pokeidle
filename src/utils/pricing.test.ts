@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, median, onlyWithSales, referenceSales, topSale,
+  COINS_RULE, SHINY_GEMS_RULE, adjustedPrice, estimatePrice, priceRule, ruleMultipliers, fragmentPrice, gradeComparison, median, onlyWithSales, referenceSales, topSale,
   weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
@@ -244,9 +244,50 @@ describe('comparação com as vendas da espécie', () => {
   it('o Larvitar sai pela mediana das três vendas ajustadas', () => {
     const estimate = estimatePrice(market(larvitar), larvitarQuery, 'gems');
     expect(estimate?.references.map((item) => item.price)).toEqual([1000, 2500, 21_780]);
-    // Ajustadas para nota 5,945: ~1.470, ~3.700 e ~14.100 (a cara tem nota maior que a dele).
+    // Shiny em Gemas: ajustadas para nota 5,945, ~2.160, ~5.470 e ~15.700 (a cara tem nota maior que a dele).
     expect(estimate?.median).toBe(Math.round(adjustedPrice(larvitar[1], 5.945, 58)));
-    expect(estimate?.median).toBeGreaterThan(3500);
-    expect(estimate?.median).toBeLessThan(4000);
+    expect(estimate?.median).toBeGreaterThan(5000);
+    expect(estimate?.median).toBeLessThan(6000);
+  });
+});
+
+describe('regra de cada mercado', () => {
+  it('shiny em Gemas tem a regra própria; Coins e Gemas sem shiny usam a de Coins', () => {
+    expect(priceRule('gems', true)).toBe(SHINY_GEMS_RULE);
+    expect(priceRule('gems', false)).toBe(COINS_RULE);
+    expect(priceRule('coins', false)).toBe(COINS_RULE);
+  });
+
+  it('diz quanto cada ponto de nota e cada dobra de nível multiplicam o preço', () => {
+    expect(ruleMultipliers(COINS_RULE).perGrade).toBeCloseTo(1.82, 2);
+    expect(ruleMultipliers(COINS_RULE).perDoubling).toBeCloseTo(3.03, 2);
+    expect(ruleMultipliers(SHINY_GEMS_RULE).perGrade).toBeCloseTo(3.32, 2);
+    expect(ruleMultipliers(SHINY_GEMS_RULE).perDoubling).toBeCloseTo(1.23, 2);
+  });
+
+  it('cada venda é ajustada pela regra do mercado dela', () => {
+    const coins = sale({ currency: 'coins', price: 1000, level: 400, grade: 5 });
+    const shiny = sale({ currency: 'gems', shiny: true, price: 1000, level: 400, grade: 5 });
+    expect(adjustedPrice(coins, 5, 800)).toBeCloseTo(1000 * 2 ** 1.6);
+    expect(adjustedPrice(shiny, 5, 800)).toBeCloseTo(1000 * 2 ** 0.3);
+    expect(adjustedPrice(shiny, 6, 400)).toBeCloseTo(1000 * Math.exp(1.2));
+  });
+
+  // Vendas reais de 21/12/2026. Com a regra de Coins, o Nv 80 de 30K virava ~415K no Nv 3.191 e o preço
+  // saía ~17K sem o AoE; o Charizard Nv 3.446 de nota parecida tinha saído por 6,4K.
+  const charizard = [
+    sale({ species: 'Charizard', currency: 'gems', shiny: true, level: 2000, grade: 6.015, price: 3281 }),
+    sale({ species: 'Charizard', currency: 'gems', shiny: true, level: 80, grade: 7.113, potency: 3, price: 30_000 }),
+    sale({ species: 'Charizard', currency: 'gems', shiny: true, level: 3446, grade: 5.908, price: 6422 }),
+    sale({ species: 'Charizard', currency: 'gems', shiny: true, level: 81, grade: 5.689, price: 2000 }),
+    sale({ species: 'Charizard', currency: 'gems', shiny: true, level: 1287, grade: 6.484, price: 5600 }),
+  ];
+
+  it('o Charizard shiny Nv 3.191 não sobe com as vendas de nível baixo', () => {
+    const query: PriceQuery = { species: 'Charizard', level: 3191, shiny: true, potency: 1, grade: 5.952, zMove: false, aoe: false };
+    const estimate = estimatePrice(market(charizard), query, 'gems');
+    expect(estimate?.rule).toBe(SHINY_GEMS_RULE);
+    expect(estimate?.base.median).toBeGreaterThan(4000);
+    expect(estimate?.base.median).toBeLessThan(7000);
   });
 });
