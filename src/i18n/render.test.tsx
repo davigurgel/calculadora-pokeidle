@@ -173,8 +173,8 @@ describe('telas traduzidas', () => {
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
     // Cada venda de referência vem com o stat por stat contra a ficha, no nível dela.
-    expect(portuguese).toContain('Stats do vendido levados ao Nv 300 do seu Stat O seu Vendido Resultado');
-    expect(portuguese).toContain('HP 5.694 17.082 ▼ perde (−67%) ATK 5.327 5.327 = empate DEF 5.896 1.965 ▲ ganha (+200%)');
+    expect(portuguese).toContain('Os stats do vendido no Nv 300 do seu, para ver quem nasceu melhor em cada um Stat O seu O vendido Quem tem mais');
+    expect(portuguese).toContain('HP 5.694 17.082 O vendido +200% ATK 5.327 5.327 Iguais DEF 5.896 1.965 O seu +200%');
     // Os fatores da conta vêm da regra do mercado: shiny em Gemas e o resto.
     expect(portuguese).toContain('cada ponto multiplica o preço por ~3,3');
     expect(portuguese).toContain('o preço fica ~3× maior');

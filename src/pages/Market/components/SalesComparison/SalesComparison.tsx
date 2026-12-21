@@ -17,20 +17,20 @@ type SalesComparisonProps = {
 // Nome de cada venda mostrada, pela quantidade: só uma, barata e cara, ou barata, do meio e cara.
 const LABELS = [['only'], ['cheapest', 'priciest'], ['cheapest', 'middle', 'priciest']] as const;
 
-const RESULT_CLASSES: Record<StatDuel['result'], string> = {
-  wins: styles.wins,
-  loses: styles.loses,
+const WINNER_CLASSES: Record<StatDuel['winner'], string> = {
+  yours: styles.yoursWins,
+  sold: styles.soldWins,
   tie: styles.tie,
 };
 
-const RESULT_MARKS: Record<StatDuel['result'], string> = {
-  wins: '▲',
-  loses: '▼',
-  tie: '=',
-};
+const WINNER_KEYS = {
+  yours: 'market.compare.yoursBigger',
+  sold: 'market.compare.soldBigger',
+  tie: 'market.compare.tie',
+} as const satisfies Record<StatDuel['winner'], string>;
 
 // A ficha ao lado de vendas de verdade da espécie (a mais barata, a do meio e a mais cara): stat por stat,
-// como na aba Comparar, em que o seu ganha e em que perde do pokemon vendido (levado ao nível do seu), e
+// como na aba Comparar, quem tem mais (o seu ou o vendido, levado ao nível do seu) e quanto a mais, e
 // quanto a venda valeria com a nota e o nível da ficha.
 const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
   const { t } = useTranslation();
@@ -38,9 +38,7 @@ const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
   if (references.length === 0) return null;
   const labels = LABELS[Math.min(references.length, 3) - 1];
   const number = (value: number) => Math.round(value).toLocaleString(locale);
-  const percent = (gap: number) => `${gap > 0 ? '+' : '−'}${Math.round(Math.abs(gap) * 100)}%`;
-  const resultText = (duel: StatDuel) =>
-    (duel.result === 'tie' ? t('market.compare.tie') : t(`market.compare.${duel.result}`, { gap: percent(duel.gap) }));
+  const valueClass = (duel: StatDuel, side: 'yours' | 'sold') => (duel.winner === side ? styles.bigger : undefined);
   return (
     <div className={styles.box}>
       <p className={styles.heading}>{t('market.compare.heading', { name: pokemon.name })}</p>
@@ -49,20 +47,28 @@ const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
           const duels = compareStats(pokemon, sale);
           return (
             <li key={sale.id} className={styles.sale}>
-              <span className={styles.label}>{t(`market.compare.${labels[position]}`)}</span>
-              <span className={styles.price}>{formatShortPrice(sale.price, locale)}</span>
-              <span className={styles.details}>
-                {t('common.levelShort', { level: sale.level })}
-                {' · '}
-                <span style={{ color: `var(--grade-${gradeBand(sale.grade)})` }}>
-                  {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
+              <div className={styles.saleHeader}>
+                <span className={styles.label}>{t(`market.compare.${labels[position]}`)}</span>
+                <span className={styles.price}>{formatShortPrice(sale.price, locale)}</span>
+                <span className={styles.details}>
+                  {t('common.levelShort', { level: sale.level })}
+                  {' · '}
+                  <span style={{ color: `var(--grade-${gradeBand(sale.grade)})` }}>
+                    {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
+                  </span>
+                  {' · '}
+                  <span className={styles.tier} style={{ '--tier-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
                 </span>
-                {' · '}
-                <span className={styles.tier} style={{ '--tier-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
-              </span>
+              </div>
               {duels.length > 0 && (
                 <table className={styles.duels}>
                   <caption className={styles.caption}>{t('market.compare.caption', { level: pokemon.level })}</caption>
+                  <colgroup>
+                    <col className={styles.statColumn} />
+                    <col className={styles.valueColumn} />
+                    <col className={styles.valueColumn} />
+                    <col />
+                  </colgroup>
                   <thead>
                     <tr>
                       <th scope="col">{t('market.compare.stat')}</th>
@@ -75,22 +81,21 @@ const SalesComparison = ({ pokemon, references }: SalesComparisonProps) => {
                     {duels.map((duel) => (
                       <tr key={duel.stat}>
                         <th scope="row">{duel.stat}</th>
-                        <td>{number(duel.yours)}</td>
-                        <td>{number(duel.sold)}</td>
-                        <td className={RESULT_CLASSES[duel.result]}>
-                          <span className={styles.mark} aria-hidden="true">{RESULT_MARKS[duel.result]}</span>
-                          {resultText(duel)}
+                        <td className={valueClass(duel, 'yours')}>{number(duel.yours)}</td>
+                        <td className={valueClass(duel, 'sold')}>{number(duel.sold)}</td>
+                        <td className={WINNER_CLASSES[duel.winner]}>
+                          {t(WINNER_KEYS[duel.winner], { percent: Math.round(duel.gap * 100) })}
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               )}
-              <span className={styles.adjusted}>
+              <p className={styles.adjusted}>
                 {t('market.compare.adjusted', {
                   price: formatShortPrice(adjustedPrice(sale, pokemon.grade, pokemon.level), locale),
                 })}
-              </span>
+              </p>
             </li>
           );
         })}

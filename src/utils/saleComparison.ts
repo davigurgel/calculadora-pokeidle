@@ -8,8 +8,8 @@ export type StatDuel = {
   stat: Stat;
   yours: number;
   sold: number; // o stat do pokemon vendido levado ao nível do seu
-  result: 'wins' | 'loses' | 'tie'; // do ponto de vista do seu
-  gap: number; // quanto o seu tem a mais (positivo) ou a menos (negativo), em fração do vendido
+  winner: 'yours' | 'sold' | 'tie'; // quem tem mais nesse stat
+  gap: number; // quanto o maior tem a mais que o menor, em fração do menor (0,32 = 32% maior)
 };
 
 // Stat por stat, como na aba Comparar: o seu contra o pokemon vendido. O stat é proporcional ao nível
@@ -22,8 +22,8 @@ export const compareStats = (pokemon: Pokemon, sale: MarketSale): StatDuel[] =>
     if (soldStat === null || soldStat <= 0 || sale.level <= 0) return [];
     const yours = pokemon.stats[stat];
     const sold = (soldStat * pokemon.level) / sale.level;
-    const gap = yours / sold - 1;
+    const gap = Math.max(yours, sold) / Math.min(yours, sold) - 1;
     const tie = Math.abs(yours - sold) <= Math.max(yours, sold) * SAME_STAT_SHARE;
-    const result: StatDuel['result'] = tie ? 'tie' : gap > 0 ? 'wins' : 'loses';
-    return [{ stat, yours, sold, result, gap }];
+    const winner: StatDuel['winner'] = tie ? 'tie' : yours > sold ? 'yours' : 'sold';
+    return [{ stat, yours, sold, winner, gap }];
   });
