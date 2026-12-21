@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../../../i18n/useLocale';
 import { gemsToUsd, sellerReceives } from '../../../../utils/commission';
 import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../../../utils/market';
-import { FRAGMENTS_PER_TM } from '../../../../utils/pricing';
+import { FRAGMENTS_PER_TM, ruleMultipliers } from '../../../../utils/pricing';
 import type { Currency, FragmentKind, PriceEstimate } from '../../../../utils/types';
 import SalesComparison from '../SalesComparison/SalesComparison';
 import styles from './MarketEstimate.module.css';
@@ -35,6 +35,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: Marke
   const { t } = useTranslation();
   const locale = useLocale();
   const short = (value: number) => formatShortPrice(value, locale);
+  const oneDecimal = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
   const currencyName = t(`market.currency.${currency}`);
   const title = <p className={styles.label}>{t(`market.result.in_${currency}`)}</p>;
 
@@ -48,6 +49,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: Marke
   }
 
   const net = sellerReceives(estimate.median, currency);
+  const multipliers = ruleMultipliers(estimate.rule);
   const hasTms = estimate.tms.length > 0 || estimate.missingTms.length > 0;
   const sheetTms = estimate.tms.filter((tm) => tm.onSheet);
   return (
@@ -108,7 +110,13 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: Marke
           })}
       </p>
       {estimate.distant && <p className={styles.warning}>{t('market.result.distant')}</p>}
-      <p className={styles.muted}>{t('market.method')}</p>
+      <p className={styles.muted}>
+        {/* Shiny em Gemas tem a regra própria, em que o nível quase não pesa (ver pricing.ts). */}
+        {t(currency === 'gems' && shiny ? 'market.methodFlat' : 'market.method', {
+          perGrade: oneDecimal(multipliers.perGrade),
+          perDoubling: oneDecimal(multipliers.perDoubling),
+        })}
+      </p>
       <p className={styles.muted}>
         {t('market.result.basis', {
           species: estimate.speciesCount,

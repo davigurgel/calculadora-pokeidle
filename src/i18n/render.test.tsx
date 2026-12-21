@@ -24,6 +24,7 @@ import { buildTeamPlan, createRosterEntry } from '../utils/team';
 import type { RosterEntry } from '../utils/types';
 import { compare, parseFicha } from '../utils/utils';
 import { computeXpPlan } from '../utils/xp';
+import { COINS_RULE, SHINY_GEMS_RULE } from '../utils/pricing';
 import i18n from './i18n';
 
 // Chave sem tradução aparece crua na tela ("team.list.heading"): nenhuma pode sobrar.
@@ -72,9 +73,9 @@ const renderAll = (): string => {
       <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny />
       {([1, 3] as const).map((count) => (
         <MarketEstimate
-          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={false}
+          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={count === 3}
           estimate={{
-            currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
+            currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10), rule: count === 3 ? SHINY_GEMS_RULE : COINS_RULE,
             base: { median: 250, low: 200, high: 280 },
             tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: count === 1 }],
             missingTms: ['zMove', 'aoe'],
@@ -105,7 +106,7 @@ const renderAll = (): string => {
           estimates={[{ currency: 'coins', estimate: null }, {
             currency: 'gems',
             estimate: {
-              currency: 'gems', speciesCount: 3, familyCount: 0, distant: false, median: 900, low: 600, high: 1200, lastSale: 0,
+              currency: 'gems', speciesCount: 3, familyCount: 0, distant: false, median: 900, low: 600, high: 1200, lastSale: 0, rule: COINS_RULE,
               base: { median: 900, low: 600, high: 1200 }, tms: [], missingTms: [], sameTms: null, floor: null, references: [],
               sales: [1, 2, 3].map((id) => ({
                 id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 200 * id, currency: 'gems', price: 400 * id, shiny: false,
@@ -160,6 +161,9 @@ describe('telas traduzidas', () => {
     const portuguese = await renderIn('pt-BR');
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
+    // Os fatores da conta vêm da regra do mercado: shiny em Gemas e o resto.
+    expect(portuguese).toContain('cada ponto multiplica o preço por ~3,3');
+    expect(portuguese).toContain('o preço fica ~3× maior');
     expect(portuguese).toContain('Time sugerido no PvP Ranqueado, Ginásio e Mundial');
     // O link do rodapé leva o texto da tradução.
     expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);

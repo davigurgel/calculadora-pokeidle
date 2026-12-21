@@ -120,13 +120,13 @@ export const gradeChart = (estimate: PriceEstimate, grade: number | null, level:
   if (sales.length === 0) return null;
   const points = sales.map((sale) => ({
     x: sale.grade,
-    y: sale.price * ruleRatio({ grade: null, level: sale.level }, { grade: null, level }),
+    y: sale.price * ruleRatio({ grade: null, level: sale.level }, { grade: null, level }, estimate.rule),
     sale,
   }));
   const base = estimate.base.median;
   const hasYours = grade !== null && grade > 0;
   const xDomain = gradeDomain([...points.map((point) => point.x), ...(hasYours ? [grade] : [])]);
-  const priceAt = hasYours ? (x: number) => base * ruleRatio({ grade, level }, { grade: x, level }) : null;
+  const priceAt = hasYours ? (x: number) => base * ruleRatio({ grade, level }, { grade: x, level }, estimate.rule) : null;
   return buildChart('linear', xDomain, points, hasYours ? { x: grade, y: base } : null, priceAt, null);
 };
 
@@ -135,12 +135,12 @@ export const levelChart = (estimate: PriceEstimate, grade: number | null, level:
   if (estimate.sales.length === 0) return null;
   const points = estimate.sales.map((sale) => ({
     x: Math.max(1, sale.level),
-    y: sale.price * ruleRatio({ grade: sale.grade, level: 1 }, { grade, level: 1 }),
+    y: sale.price * ruleRatio({ grade: sale.grade, level: 1 }, { grade, level: 1 }, estimate.rule),
     sale,
   }));
   const base = estimate.base.median;
   const xDomain = logDomain([...points.map((point) => point.x), level], 1);
-  const priceAt = (x: number) => base * ruleRatio({ grade, level }, { grade, level: x });
+  const priceAt = (x: number) => base * ruleRatio({ grade, level }, { grade, level: x }, estimate.rule);
   const knee = LEVEL_KNEE >= xDomain.min && LEVEL_KNEE <= xDomain.max ? LEVEL_KNEE : null;
   return buildChart('log', xDomain, points, { x: Math.max(1, level), y: base }, priceAt, knee);
 };

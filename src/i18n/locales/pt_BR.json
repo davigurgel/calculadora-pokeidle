@@ -493,10 +493,11 @@
       "coins": "Coins",
       "gems": "Gemas"
     },
-    "method": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais: cada ponto de nota multiplica o preço por ~1,8; até o Nv 400 o nível quase não muda o preço, e acima dele cada vez que o nível dobra o preço fica ~3× maior.",
+    "method": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais deste mercado: cada ponto de nota multiplica o preço por ~{{perGrade}}; até o Nv 400 o nível quase não muda o preço, e acima dele cada vez que o nível dobra o preço fica ~{{perDoubling}}× maior.",
+    "methodFlat": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais de shiny em Gemas, a nota é o que mais pesa: cada ponto multiplica o preço por ~{{perGrade}}. O nível quase não muda o preço: acima do Nv 400, cada vez que ele dobra o preço sobe só ~{{perDoubling}}×.",
     "chart": {
       "heading": "Como a nota e o nível mexem no preço de {{name}}",
-      "intro": "Cada ponto é uma venda de {{name}} sem TM. No gráfico da nota, cada venda aparece com o preço que teria no nível do seu; no do nível, com o preço que teria na nota do seu. Assim cada gráfico mostra um efeito só. A linha tracejada é a conta: cada ponto de nota ≈ ×1,8 e, acima do Nv 400, cada vez que o nível dobra ≈ ×3. Ponto longe da linha é venda que saiu mais cara ou mais barata que a conta.",
+      "intro": "Cada ponto é uma venda de {{name}} sem TM. No gráfico da nota, cada venda aparece com o preço que teria no nível do seu; no do nível, com o preço que teria na nota do seu. Assim cada gráfico mostra um efeito só. A linha tracejada é a conta, com a regra de nota e nível do mercado de cada gráfico (explicada no preço, acima). Ponto longe da linha é venda que saiu mais cara ou mais barata que a conta.",
       "legendSales": "Vendas de {{name}}",
       "legendYours": "O seu (preço da conta, sem TM)",
       "legendRule": "Regra da conta",
