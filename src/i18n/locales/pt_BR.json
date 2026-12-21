@@ -476,8 +476,6 @@
       "coins": "Coins",
       "gems": "Gemas"
     },
-    "worth": "Vale ~{{price}} {{currency}}",
-    "worthTitle": "Estimado com {{count, integer}} vendas da espécie nos últimos 30 dias (aba Mercado)",
     "method": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais: cada ponto de nota multiplica o preço por ~1,8; até o Nv 400 o nível quase não muda o preço, e acima dele cada vez que o nível dobra o preço fica ~3× maior.",
     "chart": {
       "heading": "Como a nota e o nível mexem no preço de {{name}}",

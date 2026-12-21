@@ -11,7 +11,6 @@ import TrashIcon from '../../../../components/TrashIcon/TrashIcon';
 import TypeBadge from '../../../../components/TypeBadge/TypeBadge';
 import TypeMatchups from '../../../../components/TypeMatchups/TypeMatchups';
 import EstimatedPower from '../EstimatedPower/EstimatedPower';
-import MarketWorth from '../MarketWorth/MarketWorth';
 import styles from './RosterItem.module.css';
 
 type RosterItemProps = {
@@ -99,7 +98,6 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
             </div>
           )}
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
-          <MarketWorth pokemon={candidate.pokemon} level={entry.level} zMove={entry.zMove} aoe={entry.aoe} />
 
           <div className={styles.fields}>
             <label className={styles.field}>{t('common.level')}

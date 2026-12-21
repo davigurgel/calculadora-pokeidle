@@ -203,13 +203,6 @@ export const queryFromPokemon = (pokemon: Pokemon): PriceQuery => ({
   aoe: pokemon.aoe,
 });
 
-// O quanto vale "de cara", para o card do Montar time: shiny só se vende em Gemas; os outros, em Coins
-// quando há vendas em Coins.
-export const headlineEstimate = (data: MarketData, query: PriceQuery): PriceEstimate | null => {
-  if (query.shiny) return estimatePrice(data, query, 'gems');
-  return estimatePrice(data, query, 'coins') ?? estimatePrice(data, query, 'gems');
-};
-
 // Só as moedas com venda; sem venda em nenhuma, ficam todas, para os cards dizerem que faltou venda.
 export const onlyWithSales = <Item,>(items: Item[], hasSales: (item: Item) => boolean): Item[] => {
   const found = items.filter(hasSales);

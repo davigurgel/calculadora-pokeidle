@@ -476,8 +476,6 @@
       "coins": "Coins",
       "gems": "Gemas"
     },
-    "worth": "Vale ~{{price}} {{currency}}",
-    "worthTitle": "Estimado con {{count, integer}} ventas de la especie en los últimos 30 días (pestaña Mercado)",
     "method": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales: cada punto de nota multiplica el precio por ~1,8; hasta el Nv 400 el nivel casi no cambia el precio, y por encima cada vez que el nivel se duplica el precio queda ~3× mayor.",
     "chart": {
       "heading": "Cómo la nota y el nivel mueven el precio de {{name}}",

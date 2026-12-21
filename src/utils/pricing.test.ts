@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, headlineEstimate, median, onlyWithSales, referenceSales, topSale,
+  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, median, onlyWithSales, referenceSales, topSale,
   weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
@@ -191,15 +191,6 @@ describe('TM', () => {
     expect(fragmentPrice(fragments, 'zMove', 'gems')).toEqual({ median: 100, count: 3 });
     expect(fragmentPrice(fragments, 'aoe', 'gems')).toBeNull();
   });
-});
-
-describe('preço de cara', () => {
-  it('shiny só vale em Gemas; o normal prefere Coins', () => {
-    const sales = [sale({ price: 30e6 }), sale({ currency: 'gems', price: 200 }), sale({ shiny: true, currency: 'gems', price: 3000 })];
-    expect(headlineEstimate(market(sales), query)?.currency).toBe('coins');
-    expect(headlineEstimate(market(sales), { ...query, shiny: true })?.median).toBe(3000);
-  });
-
 });
 
 describe('moedas com venda', () => {
