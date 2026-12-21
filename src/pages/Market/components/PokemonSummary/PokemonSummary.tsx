@@ -46,8 +46,7 @@ const PokemonSummary = ({ pokemon }: PokemonSummaryProps) => {
       <ul className={styles.tiles}>
         {pokemon.grade !== null && (
           <SummaryTile label={t('market.summary.grade')}>
-            <span className={styles.gradeDot} style={gradeStyle} />
-            {formatGrade(pokemon.grade, locale)}
+            <span className={styles.grade} style={gradeStyle}>{formatGrade(pokemon.grade, locale)}</span>
           </SummaryTile>
         )}
         {pokemon.power !== null && <SummaryTile label={t('market.summary.power')}>{number(pokemon.power)}</SummaryTile>}

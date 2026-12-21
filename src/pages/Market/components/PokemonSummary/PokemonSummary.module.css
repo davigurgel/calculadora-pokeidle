@@ -38,11 +38,8 @@
   list-style: none;
 }
 
-.gradeDot {
-  width: 9px;
-  height: 9px;
-  background: var(--grade-color);
-  border-radius: 50%;
+.grade {
+  color: var(--grade-color);
 }
 
 .stats {
