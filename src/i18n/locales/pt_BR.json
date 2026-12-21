@@ -390,7 +390,7 @@
     "huntNote": "Na hunt o efeito é maior: ×2 vira ×2,5, ×4 vira ×5,5, ×0,5 vira ×0,33 e ×0,25 vira ×0,17."
   },
   "footer": {
-    "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
+    "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).",
     "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
     "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
     "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados."

@@ -76,7 +76,7 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 - **Posicionamiento:** en el PvP, el Gimnasio, el Mundial y el Showdown, el sitio dibuja tu mitad del tablero (las 30 casillas: 6, 8, 8, 4 y 4) con una casilla para cada uno del equipo, y explica el motivo. Todo pokemon ataca al enemigo más cercano, así que el que está más adelante recibe primero: delante, en el centro, va el que más aguanta (HP × defensa, en el nivel con que lucha). El cuerpo a cuerpo que aguanta mucho menos queda en diagonal detrás de él, fuera del primer objetivo pero a una casilla de la pelea, y cada tirador va en la fila desde la que su alcance llega al frente del enemigo. No tiene en cuenta el equipo del rival, los tipos ni las pasivas.
 - **Armar en el tablero:** el botón de la sección Posicionamiento abre el tablero con toda tu lista para que lo armes a tu manera: arrastra cada pokemon a una casilla (hasta 5; soltar encima de otro los intercambia, arrastrar de vuelta a la lista lo quita) o, en el celular, toca el pokemon y luego la casilla. Doble clic quita del tablero al que está en él y pone al que está fuera en la mejor casilla libre, según quién ya está allí (con el tablero vacío, en la casilla que piden sus atributos). Cada uno recibe una evaluación (buena, se puede mejorar o mala) con los pros y contras de su casilla, con las mismas reglas de la sugerencia, y el sitio dice quién será el primer objetivo. El armado se guarda en este navegador; **Usar la sugerencia** y **Limpiar** empiezan de nuevo.
 
-Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
+Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y usan la de la especie normal (Ancient Pupitar muestra a Pupitar).
 
 ## Avisos y licencia
 
@@ -116,6 +116,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── xp.ts        # curva de XP, bonos y tiempo
         ├── team.ts      # funciones, alcance, poder y armado del equipo
         ├── typeChart.ts # tabla de tipos y fortalezas y debilidades de cada pokemon
+        ├── outland.ts   # especie normal de cada variante de Outland, para la imagen
         ├── storage.ts   # lista de pokemon guardada en el navegador
         ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
         ├── positioning.ts # tablero del PvP y dónde va cada uno del equipo
