@@ -47,7 +47,7 @@ const SalesComparison = ({ name, grade, level, references }: SalesComparisonProp
                   {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
                 </span>
                 {' · '}
-                <span className={styles.potency} style={{ '--potency-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
+                <span className={styles.tier} style={{ '--tier-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
               </span>
               {comparison && <span className={`${styles.tag} ${COMPARISON_CLASSES[comparison]}`}>{t(`market.compare.${comparison}`)}</span>}
               <span className={styles.adjusted}>

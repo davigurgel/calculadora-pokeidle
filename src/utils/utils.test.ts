@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard, initialCompareState, isInitialCompareState,
-  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor,
+  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor, qualityColor, ivTotalColor, rangeTier,
   realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
 import i18n from '../i18n/i18n';
@@ -439,10 +439,25 @@ describe('nota da Calculadora', () => {
   });
 });
 
-describe('potencyColor', () => {
+describe('cores das faixas', () => {
   it('cada potência tem a sua cor, de P1 a P5', () => {
-    expect(potencyColor(1)).toBe('var(--potency-1)');
-    expect(potencyColor(5)).toBe('var(--potency-5)');
-    expect(potencyColor(9)).toBe('var(--potency-5)');
+    expect(potencyColor(1)).toBe('var(--tier-1)');
+    expect(potencyColor(5)).toBe('var(--tier-5)');
+    expect(potencyColor(9)).toBe('var(--tier-5)');
+  });
+
+  it('divide o intervalo em cinco partes iguais', () => {
+    expect(rangeTier(0.8, 0.8, 1.8)).toBe(1);
+    expect(rangeTier(1.0, 0.8, 1.8)).toBe(2);
+    expect(rangeTier(1.8, 0.8, 1.8)).toBe(5);
+    expect(rangeTier(0.5, 0.8, 1.8)).toBe(1);
+  });
+
+  it('qualidade em faixas de 0,2 e IV somado em faixas de 37,2', () => {
+    expect(qualityColor(1.302)).toBe('var(--tier-3)');
+    expect(qualityColor(1.75)).toBe('var(--tier-5)');
+    expect(ivTotalColor(40)).toBe('var(--tier-1)');
+    expect(ivTotalColor(110)).toBe('var(--tier-3)');
+    expect(ivTotalColor(192)).toBe('var(--tier-5)');
   });
 });

@@ -17,7 +17,7 @@
  *   --shadow-small   sombra de menus e dicas
  *   --shadow-large   sombra de janelas e avisos
  *   --flag-outline   contorno fino das bandeiras
- *   --potency-<1–5> cor de cada potência (P1 a P5)
+ *   --tier-<1–5>     cor das faixas de potência, qualidade e IV (cinza, verde, azul, roxo, dourado)
  *   --chart-sale     vendas nos gráficos do Mercado
  *   --chart-yours    o pokemon da ficha nos gráficos do Mercado
  *   --type-<tipo>    cor de cada um dos 18 tipos (--type-fire, --type-water...)

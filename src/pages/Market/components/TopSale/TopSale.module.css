@@ -86,6 +86,6 @@
   color: var(--muted);
 }
 
-.potency {
-  color: var(--potency-color);
+.tier {
+  color: var(--tier-color);
 }

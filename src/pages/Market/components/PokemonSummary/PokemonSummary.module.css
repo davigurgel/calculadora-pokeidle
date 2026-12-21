@@ -42,8 +42,8 @@
   color: var(--grade-color);
 }
 
-.potency {
-  color: var(--potency-color);
+.tier {
+  color: var(--tier-color);
 }
 
 .stats {

@@ -46,12 +46,12 @@
   --type-dark: #4d3c30;
   --type-steel: #566a7c;
   --type-fairy: #b8387f;
-  /* Cores da potência, as do jogo (P1 cinza, P2 verde, P3 azul, P4 roxo, P5 dourado), escurecidas para ler no fundo claro. */
-  --potency-1: #5f6772;
-  --potency-2: #0b7d45;
-  --potency-3: #1f5fc4;
-  --potency-4: #7339c9;
-  --potency-5: #8a5d00;
+  /* Cores das faixas de potência, qualidade e IV, as do jogo (cinza, verde, azul, roxo, dourado), escurecidas para ler no fundo claro. */
+  --tier-1: #5f6772;
+  --tier-2: #0b7d45;
+  --tier-3: #1f5fc4;
+  --tier-4: #7339c9;
+  --tier-5: #8a5d00;
   /* Gráficos do Mercado: as vendas em azul, o pokemon da ficha em laranja (testadas para daltonismo neste fundo). */
   --chart-sale: #257de0;
   --chart-yours: #f47230;

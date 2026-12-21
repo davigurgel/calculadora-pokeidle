@@ -5,7 +5,7 @@ import { useLocale } from '../../../../i18n/useLocale';
 import { formatSaleDate, formatShortPrice } from '../../../../utils/market';
 import { isPokemonType } from '../../../../utils/typeChart';
 import type { CombatStat, Currency, MarketSale, Stat } from '../../../../utils/types';
-import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
+import { formatGrade, gradeBand, ivTotalColor, potencyColor, qualityColor } from '../../../../utils/utils';
 import styles from './TopSale.module.css';
 
 type TopSaleProps = {
@@ -36,9 +36,13 @@ const TopSale = ({ currency, sale, shiny }: TopSaleProps) => {
             <li style={{ color: `var(--grade-${gradeBand(sale.grade)})` }}>
               {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
             </li>
-            <li className={styles.potency} style={{ '--potency-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</li>
-            <li>{t('market.top.quality', { quality: sale.quality.toLocaleString(locale, { maximumFractionDigits: 3 }) })}</li>
-            <li>{t('market.top.ivTotal', { total: sale.ivTotal })}</li>
+            <li className={styles.tier} style={{ '--tier-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</li>
+            <li className={styles.tier} style={{ '--tier-color': qualityColor(sale.quality) } as CSSProperties}>
+              {t('market.top.quality', { quality: sale.quality.toLocaleString(locale, { maximumFractionDigits: 3 }) })}
+            </li>
+            <li className={styles.tier} style={{ '--tier-color': ivTotalColor(sale.ivTotal) } as CSSProperties}>
+              {t('market.top.ivTotal', { total: sale.ivTotal })}
+            </li>
             {sale.refineTotal > 0 && <li>{t('market.top.refine', { total: sale.refineTotal })}</li>}
             {sale.shiny && <li className={styles.shiny}>✨ {t('market.top.shiny')}</li>}
             {sale.zMove !== null && (

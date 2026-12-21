@@ -76,8 +76,30 @@ export const GRADE_BANDS = 10;
 export const gradeBand = (grade: number): number =>
   Math.min(GRADE_BANDS - 1, Math.max(0, Math.ceil(grade) - 1));
 
-// Cor da potência, a do jogo: P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
-export const potencyColor = (potency: number): string => `var(--potency-${Math.min(5, Math.max(1, Math.round(potency)))})`;
+// Cores das faixas do jogo, da pior para a melhor: cinza, verde, azul, roxo e dourado.
+// Potência, qualidade e IV usam as mesmas cinco.
+export const TIERS = 5;
+
+const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.max(1, tier))})`;
+
+// Em que faixa (1 a 5) um valor cai, dividindo o intervalo em partes iguais; o máximo fica na última.
+// A folga pequena evita que 1,0 vire 0,9999… na conta e caia na faixa de baixo.
+const TIER_EPSILON = 1e-9;
+
+export const rangeTier = (value: number, min: number, max: number): number =>
+  Math.min(TIERS, Math.max(1, Math.floor(((value - min) / (max - min)) * TIERS + TIER_EPSILON) + 1));
+
+export const QUALITY_RANGE = { min: 0.8, max: 1.8 };
+export const IV_TOTAL_RANGE = { min: 6, max: 192 };
+
+// P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
+export const potencyColor = (potency: number): string => tierColor(Math.round(potency));
+
+// Qualidade de 0,8 a 1,8 em cinco faixas de 0,2: 1,3 é azul.
+export const qualityColor = (quality: number): string => tierColor(rangeTier(quality, QUALITY_RANGE.min, QUALITY_RANGE.max));
+
+// IV somado de 6 a 192 em cinco faixas de 37,2.
+export const ivTotalColor = (total: number): string => tierColor(rangeTier(total, IV_TOTAL_RANGE.min, IV_TOTAL_RANGE.max));
 
 // ---------- Réguas de nível ----------
 

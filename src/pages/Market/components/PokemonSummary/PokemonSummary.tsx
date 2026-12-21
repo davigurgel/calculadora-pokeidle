@@ -6,7 +6,7 @@ import TypeBadge from '../../../../components/TypeBadge/TypeBadge';
 import { useLocale } from '../../../../i18n/useLocale';
 import { isPokemonType } from '../../../../utils/typeChart';
 import type { Pokemon, Stat } from '../../../../utils/types';
-import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
+import { formatGrade, gradeBand, ivTotalColor, potencyColor, qualityColor } from '../../../../utils/utils';
 import SummaryTile from '../SummaryTile/SummaryTile';
 import styles from './PokemonSummary.module.css';
 
@@ -52,7 +52,7 @@ const PokemonSummary = ({ pokemon }: PokemonSummaryProps) => {
         {pokemon.power !== null && <SummaryTile label={t('market.summary.power')}>{number(pokemon.power)}</SummaryTile>}
         {pokemon.potency !== null && (
           <SummaryTile label={t('market.summary.potency')}>
-            <span className={styles.potency} style={{ '--potency-color': potencyColor(pokemon.potency) } as CSSProperties}>
+            <span className={styles.tier} style={{ '--tier-color': potencyColor(pokemon.potency) } as CSSProperties}>
               P{pokemon.potency}
             </span>
           </SummaryTile>
@@ -62,12 +62,16 @@ const PokemonSummary = ({ pokemon }: PokemonSummaryProps) => {
             label={t('market.summary.quality')}
             info={pokemon.qualityRank !== null ? t('market.summary.qualityRank', { rank: pokemon.qualityRank }) : undefined}
           >
-            {number(pokemon.quality, 3)}
+            <span className={styles.tier} style={{ '--tier-color': qualityColor(pokemon.quality) } as CSSProperties}>
+              {number(pokemon.quality, 3)}
+            </span>
           </SummaryTile>
         )}
         {pokemon.ivTotal !== null && (
           <SummaryTile label={t('market.summary.iv')}>
-            {pokemon.ivMax !== null ? `${pokemon.ivTotal} / ${pokemon.ivMax}` : pokemon.ivTotal}
+            <span className={styles.tier} style={{ '--tier-color': ivTotalColor(pokemon.ivTotal) } as CSSProperties}>
+              {pokemon.ivMax !== null ? `${pokemon.ivTotal} / ${pokemon.ivMax}` : pokemon.ivTotal}
+            </span>
           </SummaryTile>
         )}
         <SummaryTile label="Z-Move">{t(pokemon.zMove ? 'market.summary.yes' : 'market.summary.no')}</SummaryTile>
