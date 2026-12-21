@@ -55,7 +55,7 @@ const PokemonSummary = ({ pokemon }: PokemonSummaryProps) => {
         {pokemon.quality !== null && (
           <SummaryTile
             label={t('market.summary.quality')}
-            note={pokemon.qualityRank !== null ? t('market.summary.qualityRank', { rank: pokemon.qualityRank }) : undefined}
+            info={pokemon.qualityRank !== null ? t('market.summary.qualityRank', { rank: pokemon.qualityRank }) : undefined}
           >
             {number(pokemon.quality, 3)}
           </SummaryTile>

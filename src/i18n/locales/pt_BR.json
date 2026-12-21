@@ -512,7 +512,7 @@
       "power": "Poder (⚔)",
       "potency": "Potência",
       "quality": "Qualidade",
-      "qualityRank": "melhor que {{rank}}% dos nascimentos",
+      "qualityRank": "Melhor que {{rank}}% dos nascimentos.",
       "iv": "IV",
       "yes": "Sim",
       "no": "Não",
