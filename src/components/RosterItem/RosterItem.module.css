@@ -32,6 +32,20 @@
   flex-shrink: 0;
 }
 
+/* Nome e nota, com o alcance logo ao lado. */
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.range {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .remove {
   display: inline-flex;
   align-items: center;

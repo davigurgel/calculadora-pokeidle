@@ -85,7 +85,10 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
         <PokemonSprite pokemon={candidate.pokemon} />
         <div className={styles.body}>
           <div className={styles.header}>
-            <TeamPokemonName candidate={candidate} />
+            <div className={styles.title}>
+              <TeamPokemonName candidate={candidate} />
+              <span className={styles.range}>{rangeLabel(candidate.range, t)}</span>
+            </div>
             <EstimatedPower power={candidate.power} className={styles.power} />
             {removeButton}
           </div>
@@ -94,7 +97,6 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
               {types.map((type) => <TypeBadge key={type} type={type} />)}
             </div>
           )}
-          <p className={styles.details}>{rangeLabel(candidate.range, t)}</p>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
 
           <div className={styles.fields}>
