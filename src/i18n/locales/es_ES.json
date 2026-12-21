@@ -377,5 +377,17 @@
         "export": "No pude generar la hoja. Inténtalo de nuevo."
       }
     }
+  },
+  "types": {
+    "label": "Tipos",
+    "title": "Tipos: fortalezas y debilidades",
+    "defense": "Defensa",
+    "attack": "Atacando con sus tipos",
+    "weakTo": "Recibe más daño de",
+    "resists": "Resiste",
+    "immuneTo": "Inmune a",
+    "strongAgainst": "Fuerte contra",
+    "weakAgainst": "Débil contra",
+    "huntNote": "En la hunt el efecto es mayor: ×2 pasa a ×2,5, ×4 pasa a ×5,5, ×0,5 pasa a ×0,33 y ×0,25 pasa a ×0,17."
   }
 }

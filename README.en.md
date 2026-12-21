@@ -62,6 +62,7 @@ The time assumes your XP per hour stays the same until the end. Since it goes up
 Add your pokemon with the **Add pokemon** button, which opens a window to paste the sheet. The list is saved in this browser.
 
 - **List:** each pokemon shows its pixel art sprite and its range next to the name (e.g. "Gengar - 4🏹").
+- **Types:** each card shows the pokemon's types as colored tags, and the **Types: strengths and weaknesses** accordion opens the wiki's type chart for it: what it takes more damage from (×2 or ×4), what it resists (×0.5 or ×0.25), what it is immune to, and what its types' moves are strong (×2) or weak (×0.5 or nothing) against. In the hunt these effects grow (×2 becomes ×2.5).
 - **Remove and undo:** the trash can asks for confirmation, and then a notice lets you undo it for a few seconds.
 - **Spreadsheet:** **Export spreadsheet** downloads the list and the settings as an .xlsx file (it opens in Excel and Google Sheets). **Import spreadsheet** loads that file back, for example in another browser or after clearing the site's data. If there is already a list, the site asks whether to replace it or add the new sheets (repeated ones are left out). The notice after the import also lets you undo it. Don't edit the pokemon sheet column: that's where the site reads the pokemon from.
 - **Edit without pasting again:** for each pokemon you can change the level, role, label, Z-Move and AoE TM.
@@ -106,6 +107,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
         ├── utils.ts     # sheet parsing, level scales and comparison
         ├── xp.ts        # XP curve, bonuses and time
         ├── team.ts      # roles, range, power and team building
+        ├── typeChart.ts # type chart and each pokemon's strengths and weaknesses
         ├── storage.ts   # pokemon list saved in the browser
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── positioning.ts # PvP board and where each team member goes

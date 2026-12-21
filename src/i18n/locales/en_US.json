@@ -368,5 +368,17 @@
         "export": "Couldn't create the spreadsheet. Please try again."
       }
     }
+  },
+  "types": {
+    "label": "Types",
+    "title": "Types: strengths and weaknesses",
+    "defense": "Defense",
+    "attack": "Attacking with its types",
+    "weakTo": "Takes more damage from",
+    "resists": "Resists",
+    "immuneTo": "Immune to",
+    "strongAgainst": "Strong against",
+    "weakAgainst": "Weak against",
+    "huntNote": "In the hunt the effect is stronger: ×2 becomes ×2.5, ×4 becomes ×5.5, ×0.5 becomes ×0.33 and ×0.25 becomes ×0.17."
   }
 }

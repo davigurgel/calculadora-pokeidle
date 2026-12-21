@@ -377,5 +377,17 @@
         "export": "Não consegui gerar a planilha. Tente de novo."
       }
     }
+  },
+  "types": {
+    "label": "Tipos",
+    "title": "Tipos: forças e fraquezas",
+    "defense": "Defesa",
+    "attack": "Ataque com os tipos dele",
+    "weakTo": "Leva mais dano de",
+    "resists": "Resiste a",
+    "immuneTo": "Imune a",
+    "strongAgainst": "Forte contra",
+    "weakAgainst": "Fraco contra",
+    "huntNote": "Na hunt o efeito é maior: ×2 vira ×2,5, ×4 vira ×5,5, ×0,5 vira ×0,33 e ×0,25 vira ×0,17."
   }
 }

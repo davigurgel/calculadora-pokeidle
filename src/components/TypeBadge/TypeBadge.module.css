@@ -1,0 +1,22 @@
+/* A cor vem do tema (--type-<tipo>), passada pelo componente em --chip-color. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--chip-color) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chip-color) 14%, var(--panel));
+  color: var(--chip-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.multiplier {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+}

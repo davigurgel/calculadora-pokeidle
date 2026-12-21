@@ -62,6 +62,7 @@ El tiempo supone que el XP por hora se mantiene igual hasta el final. Como sube 
 Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana para pegar la ficha. La lista se guarda en este navegador.
 
 - **Lista:** cada pokemon aparece con su sprite en pixel art y el alcance junto al nombre (ej.: "Gengar - 4🏹").
+- **Tipos:** cada card muestra los tipos del pokemon en etiquetas de color, y el acordeón **Tipos: fortalezas y debilidades** abre la tabla de tipos de la wiki para él: de qué recibe más daño (×2 o ×4), qué resiste (×0,5 o ×0,25), a qué es inmune, y contra qué los golpes de sus tipos son fuertes (×2) o débiles (×0,5 o nada). En la hunt estos efectos aumentan (×2 pasa a ×2,5).
 - **Quitar y deshacer:** la papelera pide confirmación, y luego un aviso permite deshacerlo durante unos segundos.
 - **Hoja de cálculo:** **Exportar hoja de cálculo** descarga la lista y la configuración en un archivo .xlsx (se abre en Excel y en Google Sheets). **Importar hoja de cálculo** vuelve a cargar ese archivo, por ejemplo en otro navegador o después de borrar los datos del sitio. Si ya hay una lista, el sitio pregunta si quieres sustituirla o sumar las fichas nuevas (las repetidas quedan fuera). El aviso después de importar también permite deshacerlo. No edites la columna de la ficha: de ella el sitio saca el pokemon.
 - **Edición sin volver a pegar:** en cada pokemon puedes cambiar el nivel, la función, la identificación, el Z-Move y el TM AoE.
@@ -106,6 +107,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
         ├── utils.ts     # lectura de la ficha, escalas de nivel y comparación
         ├── xp.ts        # curva de XP, bonos y tiempo
         ├── team.ts      # funciones, alcance, poder y armado del equipo
+        ├── typeChart.ts # tabla de tipos y fortalezas y debilidades de cada pokemon
         ├── storage.ts   # lista de pokemon guardada en el navegador
         ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
         ├── positioning.ts # tablero del PvP y dónde va cada uno del equipo
