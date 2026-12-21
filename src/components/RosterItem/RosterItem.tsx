@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ROLES, ROLE_LABELS, adviceText, candidateLabel, huntScoreDetail, rangeLabel, suggestRole } from '../../utils/team';
 import type { Advice, Arena, Role, RosterEntry, TeamCandidate } from '../../utils/types';
+import { pokemonTypes } from '../../utils/typeChart';
 import { parseInteger } from '../../utils/xp';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import TeamPokemonName from '../TeamPokemonName/TeamPokemonName';
 import TrashIcon from '../TrashIcon/TrashIcon';
+import TypeBadge from '../TypeBadge/TypeBadge';
+import TypeMatchups from '../TypeMatchups/TypeMatchups';
 import EstimatedPower from '../EstimatedPower/EstimatedPower';
 import styles from './RosterItem.module.css';
 
@@ -75,6 +78,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
   }
 
   const scoreDetail = huntScoreDetail(candidate, arena, bandSize, t);
+  const types = pokemonTypes(candidate.pokemon.types);
   return (
     <li className={styles.item}>
       <div className={styles.withSprite}>
@@ -85,6 +89,11 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
             <EstimatedPower power={candidate.power} className={styles.power} />
             {removeButton}
           </div>
+          {types.length > 0 && (
+            <div className={styles.types} aria-label={t('types.label')}>
+              {types.map((type) => <TypeBadge key={type} type={type} />)}
+            </div>
+          )}
           <p className={styles.details}>{rangeLabel(candidate.range, t)}</p>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
 
@@ -122,6 +131,9 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
           </div>
 
           {advice && <p className={`${styles.advice} ${ADVICE_CLASSES[advice.kind]}`}>{adviceText(advice, candidate, arena, t)}</p>}
+          <div className={styles.matchups}>
+            <TypeMatchups types={types} />
+          </div>
         </div>
       </div>
     </li>

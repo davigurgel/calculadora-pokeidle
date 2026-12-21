@@ -27,5 +27,24 @@
   --grade-7: #8a2fd0;
   --grade-8: #c2478a;
   --grade-9: #d4136f;
+  /* Cores dos tipos (etiquetas e acordeão de forças e fraquezas), escurecidas para ler no fundo claro. */
+  --type-normal: #6b6b4a;
+  --type-fire: #c2410c;
+  --type-water: #1d5fd6;
+  --type-grass: #3a7f24;
+  --type-electric: #9a6700;
+  --type-ice: #0e7490;
+  --type-fighting: #b91c1c;
+  --type-poison: #86308f;
+  --type-ground: #86651a;
+  --type-flying: #5059c2;
+  --type-psychic: #c92a63;
+  --type-bug: #5f7f0e;
+  --type-rock: #7f6f26;
+  --type-ghost: #5b3f8c;
+  --type-dragon: #5530cc;
+  --type-dark: #4d3c30;
+  --type-steel: #566a7c;
+  --type-fairy: #b8387f;
   color-scheme: light;
 }

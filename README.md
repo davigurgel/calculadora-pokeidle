@@ -62,6 +62,7 @@ O tempo supõe que o XP por hora fica igual até o fim. Como ele sobe quando voc
 Cadastre os seus pokemon pelo botão **Adicionar pokemon**, que abre uma janela para colar a ficha. A lista fica salva neste navegador.
 
 - **Lista:** cada pokemon aparece com o sprite em pixel art e o alcance ao lado do nome (ex.: "Gengar - 4🏹").
+- **Tipos:** cada card mostra os tipos do pokemon em etiquetas coloridas, e o acordeão **Tipos: forças e fraquezas** abre a tabela de tipos da wiki para ele: de quem leva mais dano (×2 ou ×4), a que resiste (×0,5 ou ×0,25), a que é imune, e contra quem os golpes dos tipos dele são fortes (×2) ou fracos (×0,5 ou nada). Na hunt esses efeitos aumentam (×2 vira ×2,5).
 - **Remover e desfazer:** a lixeira pede confirmação, e depois um aviso deixa desfazer por alguns segundos.
 - **Planilha:** **Exportar planilha** baixa a lista e as configurações num arquivo .xlsx (abre no Excel e no Google Sheets). **Importar planilha** carrega esse arquivo de volta, por exemplo em outro navegador ou depois de limpar os dados do site. Se já houver uma lista, o site pergunta se é para substituí-la ou juntar as fichas novas (as repetidas ficam de fora). O aviso depois da importação também deixa desfazer. Não edite a coluna da ficha: é dela que o site tira o pokemon.
 - **Edição sem colar de novo:** em cada pokemon dá para mudar o nível, a função, a identificação, o Z-Move e o TM AoE.
@@ -106,6 +107,7 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
         ├── utils.ts     # leitura da ficha, réguas de nível e comparação
         ├── xp.ts        # curva de XP, bônus e tempo
         ├── team.ts      # funções, alcance, poder e montagem do time
+        ├── typeChart.ts # tabela de tipos e forças e fraquezas de cada pokemon
         ├── storage.ts   # lista de pokemon salva no navegador
         ├── spreadsheet.ts # exportar e importar a lista em planilha .xlsx
         ├── positioning.ts # tabuleiro do PvP e onde cada um do time fica
