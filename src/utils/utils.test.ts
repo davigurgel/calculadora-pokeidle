@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard, initialCompareState, isInitialCompareState,
-  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor, qualityColor, ivTotalColor, ratioTier,
+  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor, qualityColor, ivTotalColor, scaleTier,
   realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
 import i18n from '../i18n/i18n';
@@ -446,11 +446,11 @@ describe('cores das faixas', () => {
     expect(potencyColor(9)).toBe('var(--tier-5)');
   });
 
-  it('a faixa sai da fração do máximo', () => {
-    expect(ratioTier(95, 192)).toBe(1);
-    expect(ratioTier(96, 192)).toBe(2);
-    expect(ratioTier(0.7 * 192, 192)).toBe(3);
-    expect(ratioTier(192, 192)).toBe(5);
+  it('a faixa sai da posição na escala', () => {
+    expect(scaleTier(98, { min: 6, max: 192 })).toBe(1);
+    expect(scaleTier(99, { min: 6, max: 192 })).toBe(2);
+    expect(scaleTier(0.9, { min: 0, max: 1.8 })).toBe(2);
+    expect(scaleTier(192, { min: 6, max: 192 })).toBe(5);
   });
 
   // Os selos das vendas do Mercado do jogo de 21/12/2026: cada valor com a cor que o jogo mostrou.
@@ -460,8 +460,11 @@ describe('cores das faixas', () => {
   it('bate com os selos de IV do jogo', () => {
     const seen: [number, string][] = [
       [87, 'cinza'], [93, 'cinza'], [94, 'cinza'],
-      [103, 'verde'], [104, 'verde'], [111, 'verde'], [120, 'verde'], [124, 'verde'], [126, 'verde'], [130, 'verde'], [132, 'verde'],
-      [138, 'azul'], [139, 'azul'], [143, 'azul'], [144, 'azul'], [148, 'azul'], [150, 'azul'],
+      [102, 'verde'], [103, 'verde'], [104, 'verde'], [111, 'verde'], [112, 'verde'], [113, 'verde'], [115, 'verde'],
+      [117, 'verde'], [120, 'verde'], [121, 'verde'], [122, 'verde'], [124, 'verde'], [126, 'verde'], [127, 'verde'],
+      [128, 'verde'], [130, 'verde'], [132, 'verde'], [134, 'verde'], [135, 'verde'], [136, 'verde'],
+      [138, 'azul'], [139, 'azul'], [143, 'azul'], [144, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'], [153, 'azul'],
+      [161, 'azul'], [163, 'azul'],
       [166, 'roxo'], [172, 'roxo'],
     ];
     seen.forEach(([total, color]) => expect([total, name(ivTotalColor(total))]).toEqual([total, color]));
@@ -470,9 +473,9 @@ describe('cores das faixas', () => {
   it('bate com os selos de qualidade do jogo', () => {
     const seen: [number, string][] = [
       [1.159, 'verde'],
-      [1.302, 'azul'], [1.394, 'azul'], [1.419, 'azul'], [1.484, 'azul'], [1.495, 'azul'],
-      [1.571, 'roxo'], [1.574, 'roxo'],
-      [1.734, 'dourado'], [1.741, 'dourado'], [1.761, 'dourado'], [1.787, 'dourado'], [1.8, 'dourado'],
+      [1.302, 'azul'], [1.394, 'azul'], [1.419, 'azul'], [1.484, 'azul'], [1.49, 'azul'], [1.495, 'azul'],
+      [1.536, 'roxo'], [1.571, 'roxo'], [1.573, 'roxo'], [1.574, 'roxo'], [1.576, 'roxo'], [1.58, 'roxo'], [1.585, 'roxo'],
+      [1.711, 'dourado'], [1.734, 'dourado'], [1.741, 'dourado'], [1.761, 'dourado'], [1.787, 'dourado'], [1.8, 'dourado'],
     ];
     seen.forEach(([quality, color]) => expect([quality, name(qualityColor(quality))]).toEqual([quality, color]));
   });

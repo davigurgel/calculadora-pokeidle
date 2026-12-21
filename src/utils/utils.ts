@@ -82,29 +82,33 @@ export const TIERS = 5;
 
 const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.max(1, tier))})`;
 
-// Em que faixa (1 a 5) um valor cai, pela fração do máximo: abaixo de 50% cinza, de 70% verde, de 85% azul,
-// de 90% roxo, e dourado daí para cima. Deduzido dos selos do Mercado do jogo (21/12/2026): IV 94 cinza, 103 verde,
-// 138 azul, 166 e 172 roxo; qualidade 1,159 verde, 1,495 azul, 1,571 roxo, 1,734 dourado. O corte do dourado
-// pode estar entre 90% e 96%: nenhum selo das imagens caiu nesse trecho.
+// Em que faixa (1 a 5) um valor cai, pela posição dele na escala: abaixo de 50% cinza, de 50% verde, de 70% azul,
+// de 85% roxo e de 90% dourado. Deduzido de mais de 60 selos do Mercado do jogo (21/12/2026). O IV usa a escala de
+// 6 a 192 (o 136 é verde e o 137 já é azul), e a qualidade, de 0 a 1,8 (1,495 azul, 1,536 roxo, 1,711 dourado).
+// O corte do dourado pode estar entre 90% e 95%: nenhum selo das imagens caiu nesse trecho.
 export const TIER_CUTS = [0.5, 0.7, 0.85, 0.9];
 
-// Folga pequena para que um valor bem no corte (0,7 × 192 = 134,4…) não caia na faixa de baixo por arredondamento.
+// Folga pequena para que um valor bem no corte não caia na faixa de baixo por arredondamento.
 const TIER_EPSILON = 1e-9;
 
-export const ratioTier = (value: number, max: number): number =>
-  1 + TIER_CUTS.filter((cut) => value / max + TIER_EPSILON >= cut).length;
+export type TierScale = { min: number; max: number };
 
-export const QUALITY_MAX = 1.8;
-export const IV_TOTAL_MAX = 192;
+export const scaleTier = (value: number, scale: TierScale): number => {
+  const position = (value - scale.min) / (scale.max - scale.min);
+  return 1 + TIER_CUTS.filter((cut) => position + TIER_EPSILON >= cut).length;
+};
+
+export const QUALITY_SCALE: TierScale = { min: 0, max: 1.8 };
+export const IV_TOTAL_SCALE: TierScale = { min: 6, max: 192 };
 
 // P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
 export const potencyColor = (potency: number): string => tierColor(Math.round(potency));
 
-// Qualidade pela fração de 1,8: a 1,302 é azul.
-export const qualityColor = (quality: number): string => tierColor(ratioTier(quality, QUALITY_MAX));
+// Qualidade na escala de 0 a 1,8: a 1,302 é azul.
+export const qualityColor = (quality: number): string => tierColor(scaleTier(quality, QUALITY_SCALE));
 
-// IV somado pela fração de 192: o 139 é azul.
-export const ivTotalColor = (total: number): string => tierColor(ratioTier(total, IV_TOTAL_MAX));
+// IV somado na escala de 6 a 192: o 139 é azul.
+export const ivTotalColor = (total: number): string => tierColor(scaleTier(total, IV_TOTAL_SCALE));
 
 // ---------- Réguas de nível ----------
 
