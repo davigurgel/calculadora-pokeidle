@@ -89,7 +89,7 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
 ## Market
 
-What a pokemon is worth, from real sales in the game's Market global history, in Coins and in Gems. The tab is under construction, and a notice at the top says prices may change as more sales come in.
+What a pokemon is worth, from real sales in the game's Market global history, in Coins and in Gems. The tab is under construction, and a notice at the top says prices come from the game's public market and may change as more sales come in.
 
 - **Sales:** a collector asks for the Market global history every 30 seconds and publishes the sales every 30 minutes to the [data repository](https://github.com/davigurgel/pokeidle-mercado-dados), keeping the last 30 days. The tab reads from there only the family of the pokemon on the sheet and the TM pieces, and shows when the data was updated.
 - **Cleanup:** trades between accounts of the same person (flagged by the collector) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.

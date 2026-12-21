@@ -510,7 +510,7 @@
     },
     "notice": {
       "title": "Under construction.",
-      "text": "The Market tab is still being built, and prices come from sales we're still collecting. As more sales come in, prices and the math may change. Use them as a reference, not as an exact price."
+      "text": "The Market tab is still being built. Prices come from real sales in the game's public market (the Global history), which we're still collecting. As more sales come in, prices and the math may change. Use them as a reference, not as an exact price."
     }
   },
   "types": {
