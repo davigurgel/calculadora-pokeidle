@@ -82,24 +82,29 @@ export const TIERS = 5;
 
 const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.max(1, tier))})`;
 
-// Em que faixa (1 a 5) um valor cai, dividindo o intervalo em partes iguais; o máximo fica na última.
-// A folga pequena evita que 1,0 vire 0,9999… na conta e caia na faixa de baixo.
+// Em que faixa (1 a 5) um valor cai, pela fração do máximo: abaixo de 50% cinza, de 70% verde, de 85% azul,
+// de 90% roxo, e dourado daí para cima. Deduzido dos selos do Mercado do jogo (21/12/2026): IV 94 cinza, 103 verde,
+// 138 azul, 166 e 172 roxo; qualidade 1,159 verde, 1,495 azul, 1,571 roxo, 1,734 dourado. O corte do dourado
+// pode estar entre 90% e 96%: nenhum selo das imagens caiu nesse trecho.
+export const TIER_CUTS = [0.5, 0.7, 0.85, 0.9];
+
+// Folga pequena para que um valor bem no corte (0,7 × 192 = 134,4…) não caia na faixa de baixo por arredondamento.
 const TIER_EPSILON = 1e-9;
 
-export const rangeTier = (value: number, min: number, max: number): number =>
-  Math.min(TIERS, Math.max(1, Math.floor(((value - min) / (max - min)) * TIERS + TIER_EPSILON) + 1));
+export const ratioTier = (value: number, max: number): number =>
+  1 + TIER_CUTS.filter((cut) => value / max + TIER_EPSILON >= cut).length;
 
-export const QUALITY_RANGE = { min: 0.8, max: 1.8 };
-export const IV_TOTAL_RANGE = { min: 6, max: 192 };
+export const QUALITY_MAX = 1.8;
+export const IV_TOTAL_MAX = 192;
 
 // P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
 export const potencyColor = (potency: number): string => tierColor(Math.round(potency));
 
-// Qualidade de 0,8 a 1,8 em cinco faixas de 0,2: 1,3 é azul.
-export const qualityColor = (quality: number): string => tierColor(rangeTier(quality, QUALITY_RANGE.min, QUALITY_RANGE.max));
+// Qualidade pela fração de 1,8: a 1,302 é azul.
+export const qualityColor = (quality: number): string => tierColor(ratioTier(quality, QUALITY_MAX));
 
-// IV somado de 6 a 192 em cinco faixas de 37,2.
-export const ivTotalColor = (total: number): string => tierColor(rangeTier(total, IV_TOTAL_RANGE.min, IV_TOTAL_RANGE.max));
+// IV somado pela fração de 192: o 139 é azul.
+export const ivTotalColor = (total: number): string => tierColor(ratioTier(total, IV_TOTAL_MAX));
 
 // ---------- Réguas de nível ----------
 
