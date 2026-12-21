@@ -76,6 +76,9 @@ export const GRADE_BANDS = 10;
 export const gradeBand = (grade: number): number =>
   Math.min(GRADE_BANDS - 1, Math.max(0, Math.ceil(grade) - 1));
 
+// Cor da potência, a do jogo: P1 cinza, P2 verde, P3 azul, P4 roxo e P5 dourado.
+export const potencyColor = (potency: number): string => `var(--potency-${Math.min(5, Math.max(1, Math.round(potency)))})`;
+
 // ---------- Réguas de nível ----------
 
 const compress = (level: number, exponent: number): number =>

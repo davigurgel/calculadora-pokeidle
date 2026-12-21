@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../../../i18n/useLocale';
 import { formatShortPrice } from '../../../../utils/market';
 import { adjustedPrice, gradeComparison } from '../../../../utils/pricing';
 import type { MarketSale } from '../../../../utils/types';
-import { formatGrade, gradeBand } from '../../../../utils/utils';
+import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
 import styles from './SalesComparison.module.css';
 
 type SalesComparisonProps = {
@@ -46,7 +47,7 @@ const SalesComparison = ({ name, grade, level, references }: SalesComparisonProp
                   {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
                 </span>
                 {' · '}
-                P{sale.potency}
+                <span className={styles.potency} style={{ '--potency-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</span>
               </span>
               {comparison && <span className={`${styles.tag} ${COMPARISON_CLASSES[comparison]}`}>{t(`market.compare.${comparison}`)}</span>}
               <span className={styles.adjusted}>

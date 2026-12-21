@@ -42,6 +42,10 @@
   color: var(--grade-color);
 }
 
+.potency {
+  color: var(--potency-color);
+}
+
 .stats {
   width: 100%;
   max-width: 420px;

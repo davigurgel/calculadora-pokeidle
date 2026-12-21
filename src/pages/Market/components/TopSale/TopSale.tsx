@@ -1,10 +1,11 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import TypeBadge from '../../../../components/TypeBadge/TypeBadge';
 import { useLocale } from '../../../../i18n/useLocale';
 import { formatSaleDate, formatShortPrice } from '../../../../utils/market';
 import { isPokemonType } from '../../../../utils/typeChart';
 import type { CombatStat, Currency, MarketSale, Stat } from '../../../../utils/types';
-import { formatGrade, gradeBand } from '../../../../utils/utils';
+import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
 import styles from './TopSale.module.css';
 
 type TopSaleProps = {
@@ -35,7 +36,7 @@ const TopSale = ({ currency, sale, shiny }: TopSaleProps) => {
             <li style={{ color: `var(--grade-${gradeBand(sale.grade)})` }}>
               {t('market.top.grade', { grade: formatGrade(sale.grade, locale) })}
             </li>
-            <li>P{sale.potency}</li>
+            <li className={styles.potency} style={{ '--potency-color': potencyColor(sale.potency) } as CSSProperties}>P{sale.potency}</li>
             <li>{t('market.top.quality', { quality: sale.quality.toLocaleString(locale, { maximumFractionDigits: 3 }) })}</li>
             <li>{t('market.top.ivTotal', { total: sale.ivTotal })}</li>
             {sale.refineTotal > 0 && <li>{t('market.top.refine', { total: sale.refineTotal })}</li>}

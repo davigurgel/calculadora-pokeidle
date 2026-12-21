@@ -6,7 +6,7 @@ import TypeBadge from '../../../../components/TypeBadge/TypeBadge';
 import { useLocale } from '../../../../i18n/useLocale';
 import { isPokemonType } from '../../../../utils/typeChart';
 import type { Pokemon, Stat } from '../../../../utils/types';
-import { formatGrade, gradeBand } from '../../../../utils/utils';
+import { formatGrade, gradeBand, potencyColor } from '../../../../utils/utils';
 import SummaryTile from '../SummaryTile/SummaryTile';
 import styles from './PokemonSummary.module.css';
 
@@ -50,7 +50,13 @@ const PokemonSummary = ({ pokemon }: PokemonSummaryProps) => {
           </SummaryTile>
         )}
         {pokemon.power !== null && <SummaryTile label={t('market.summary.power')}>{number(pokemon.power)}</SummaryTile>}
-        {pokemon.potency !== null && <SummaryTile label={t('market.summary.potency')}>P{pokemon.potency}</SummaryTile>}
+        {pokemon.potency !== null && (
+          <SummaryTile label={t('market.summary.potency')}>
+            <span className={styles.potency} style={{ '--potency-color': potencyColor(pokemon.potency) } as CSSProperties}>
+              P{pokemon.potency}
+            </span>
+          </SummaryTile>
+        )}
         {pokemon.quality !== null && (
           <SummaryTile
             label={t('market.summary.quality')}

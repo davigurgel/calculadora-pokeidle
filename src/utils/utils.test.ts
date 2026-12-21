@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard, initialCompareState, isInitialCompareState,
-  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha,
+  arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha, potencyColor,
   realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
 import i18n from '../i18n/i18n';
@@ -436,5 +436,13 @@ describe('nota da Calculadora', () => {
 
   it('ficha sem nota (lendário) fica sem nota', () => {
     expect(parseFicha(gengar.replace(/- Nota da Calculadora:[^\n]*\n/, ''))?.grade).toBeNull();
+  });
+});
+
+describe('potencyColor', () => {
+  it('cada potência tem a sua cor, de P1 a P5', () => {
+    expect(potencyColor(1)).toBe('var(--potency-1)');
+    expect(potencyColor(5)).toBe('var(--potency-5)');
+    expect(potencyColor(9)).toBe('var(--potency-5)');
   });
 });

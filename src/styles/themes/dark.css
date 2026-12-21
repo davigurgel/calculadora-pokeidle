@@ -45,6 +45,12 @@
   --type-dark: #bba492;
   --type-steel: #bac8d5;
   --type-fairy: #f6a6d8;
+  /* Cores da potência, as do jogo (P1 cinza, P2 verde, P3 azul, P4 roxo, P5 dourado), clareadas para ler no fundo escuro. */
+  --potency-1: #b0b5bc;
+  --potency-2: #4fd18b;
+  --potency-3: #5ea8ff;
+  --potency-4: #b98cff;
+  --potency-5: #f2c14e;
   /* Gráficos do Mercado: as vendas em azul, o pokemon da ficha em laranja (testadas para daltonismo neste fundo). */
   --chart-sale: #338ced;
   --chart-yours: #e76624;
