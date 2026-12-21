@@ -106,7 +106,12 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
     │   └── base.css     # base da página e dos campos, só com as variáveis
     ├── hooks/
     │   └── useTheme.ts  # tema ativo: escolha salva ou o do sistema
-    ├── components/      # um componente por pasta, cada um com o seu .module.css
+    ├── pages/           # uma pasta por aba
+    │   ├── Compare/     # ComparePage.tsx e, em components/, as partes que só a aba Comparar usa
+    │   ├── Xp/          # XpPage.tsx e as partes da aba Calcular XP
+    │   └── Team/        # TeamPage.tsx e as partes da aba Montar time
+    ├── layout/          # moldura do site: Header, Footer e o que só eles usam
+    ├── components/      # componentes genéricos e reutilizáveis (ícones, Modal, Toast, Tabs, tipos…)
     ├── i18n/
     │   ├── i18n.ts      # configuração do i18next: idiomas, detecção e formato dos números
     │   ├── locales/     # textos de cada idioma: pt_BR.json, en_US.json e es_ES.json

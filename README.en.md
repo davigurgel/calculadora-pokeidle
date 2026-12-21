@@ -106,7 +106,12 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
     │   └── base.css     # page and field base styles, using only the variables
     ├── hooks/
     │   └── useTheme.ts  # active theme: saved choice or the system's
-    ├── components/      # one component per folder, each with its own .module.css
+    ├── pages/           # one folder per tab
+    │   ├── Compare/     # ComparePage.tsx and, in components/, the parts only the Compare tab uses
+    │   ├── Xp/          # XpPage.tsx and the parts of the XP calculator tab
+    │   └── Team/        # TeamPage.tsx and the parts of the Build a team tab
+    ├── layout/          # the site's frame: Header, Footer and what only they use
+    ├── components/      # generic, reusable components (icons, Modal, Toast, Tabs, types…)
     ├── i18n/
     │   ├── i18n.ts      # i18next setup: languages, detection and number format
     │   ├── locales/     # each language's texts: pt_BR.json, en_US.json and es_ES.json
