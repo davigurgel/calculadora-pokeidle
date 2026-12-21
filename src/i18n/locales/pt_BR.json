@@ -393,6 +393,6 @@
     "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
     "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
     "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
-    "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados. O <repository>código</repository> pode ser lido no GitHub, mas não pode ser copiado, alterado nem publicado sem permissão."
+    "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados."
   }
 }

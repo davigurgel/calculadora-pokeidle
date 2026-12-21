@@ -88,9 +88,9 @@ describe('telas traduzidas', () => {
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
     expect(portuguese).toContain('Time sugerido no PvP Ranqueado, Ginásio e Mundial');
-    // Os links do rodapé levam o texto da tradução.
+    // O link do rodapé leva o texto da tradução.
     expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);
-    expect(portuguese).toMatch(/O código ?pode ser lido/);
+    expect(portuguese).toContain('© 2026 Davi Gurgel. Todos os direitos reservados.');
 
     const english = await renderIn('en-US');
     expect(english).toContain('Waiting for the sheet.');
