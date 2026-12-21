@@ -383,7 +383,7 @@
     "intro": "Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.",
     "data": {
       "heading": "Ventas del mercado",
-      "howTo": "En el juego, abre el Mercado, la Tabla de precios (la tablilla), la pestaña Pokemon y toca Exportar planilla. Cada archivo trae como máximo 5.000 ventas; buscar una especie antes de exportar trae más historial de ella. Puedes cargar varios archivos: las ventas repetidas entran una sola vez.",
+      "howTo": "En el juego, abre el Mercado, la Tabla de precios (la tablilla) y toca Exportar planilla: en la pestaña Pokemon, para el precio de los pokemon; en la pestaña Fragmentos, para el precio del Fragmento de Z-Move y de la AoE TM Disk Piece, que entra en el valor de quien tiene TM. Cada archivo trae como máximo 5.000 ventas; buscar una especie antes de exportar trae más historial de ella. Puedes cargar varios archivos: las ventas repetidas entran una sola vez.",
       "load": "Cargar .csv",
       "drop": "o arrastra los archivos aquí",
       "dropActive": "Suelta para cargar",
@@ -397,14 +397,15 @@
       "overview_other": "{{count, integer}} ventas, del {{first}} al {{last}}",
       "split": "Coins: {{coins, integer}} · Gemas: {{gems, integer}} · Outland: {{outland, integer}}",
       "reading": "Leyendo los archivos…",
-      "imported": "Ventas nuevas: {{added, integer}} · repetidas: {{duplicates, integer}}",
+      "imported": "Ventas nuevas: {{added, integer}} · fragmentos: {{fragments, integer}} · repetidas: {{duplicates, integer}}",
       "discarded": "Fuera de la cuenta: intercambios entre cuentas de la misma persona: {{selfTrades, integer}} · precio sin sentido: {{junk, integer}} · líneas ilegibles: {{invalid, integer}}",
       "unknownOutland": "Nombres con pinta de Outland que la calculadora no conoce (cuentan como pokemon normal): {{names, list}}.",
       "badFile": "{{file}} no es la hoja de la Tabla de precios.",
       "emptyFile": "{{file}} está vacío.",
       "readError": "No pude abrir {{file}}.",
       "saveFailed": "El navegador no dejó guardar: las ventas valen hasta cerrar la página.",
-      "privacy": "Los nicks de quien vendió y de quien compró no se guardan ni se envían: solo sirven para dejar fuera los intercambios entre cuentas de la misma persona y se descartan en el acto. Todo queda en tu navegador."
+      "privacy": "Los nicks de quien vendió y de quien compró no se guardan ni se envían: solo sirven para dejar fuera los intercambios entre cuentas de la misma persona y se descartan en el acto. Todo queda en tu navegador.",
+      "fragments": "Fragmentos: Z-Move {{zMove, integer}} · AoE {{aoe, integer}}"
     },
     "evaluate": {
       "heading": "Tasar un pokemon",
@@ -424,27 +425,33 @@
       "range": "La mitad de las ventas quedó entre {{low}} y {{high}}",
       "receivesCoins": "Recibes ~{{net}} (comisión del 15%)",
       "receivesGems": "Recibes ~{{net}} Gemas (≈ US$ {{usd}} al retirar)",
-      "basis_one": "{{count, integer}} venta: {{step}} · última el {{date}}",
-      "basis_many": "{{count, integer}} ventas: {{step}} · última el {{date}}",
-      "basis_other": "{{count, integer}} ventas: {{step}} · última el {{date}}",
       "few": "Pocas ventas: úsalo como referencia, no como precio exacto.",
       "floor": "Otras {{count, integer}} salieron por hasta {{max}} Gemas: es el piso de quien compra cualquier cosa barata.",
       "noSales": "Ninguna venta de {{name}} en {{currency}} entre las ventas cargadas.",
       "cheap": "Por {{price}}, está barato: por debajo de la franja de la mitad de las ventas.",
       "fair": "Por {{price}}, está en precio: dentro de la franja de la mitad de las ventas.",
-      "expensive": "Por {{price}}, está caro: por encima de la franja de la mitad de las ventas."
-    },
-    "step": {
-      "close": "misma potencia, nota y nivel cercanos",
-      "similar": "misma potencia, nota y nivel parecidos",
-      "potency": "misma potencia, cualquier nota y nivel",
-      "species": "misma especie, cualquier potencia"
+      "expensive": "Por {{price}}, está caro: por encima de la franja de la mitad de las ventas.",
+      "basis_one": "{{count, integer}} venta: {{method}} · última el {{date}}",
+      "basis_many": "{{count, integer}} ventas: {{method}} · última el {{date}}",
+      "basis_other": "{{count, integer}} ventas: {{method}} · última el {{date}}",
+      "base": "Pokemon sin TM: ~{{price}}",
+      "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Fragmento de Z-Move) = {{total}}",
+      "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
+      "missingZMove": "Sin ventas de Fragmento de Z-Move en {{currency}}: el Z-Move quedó fuera de la cuenta. Carga el .csv de la pestaña Fragmentos.",
+      "missingAoe": "Sin ventas de AoE TM Disk Piece en {{currency}}: el AoE quedó fuera de la cuenta. Carga el .csv de la pestaña Fragmentos.",
+      "tmNote": "Cada TM vale 10 fragmentos. Las ventas de la Tabla de precios no dicen quién tenía TM, así que el precio sin TM viene de ventas que pueden incluir algunos.",
+      "gemsSpread": "En Gemas, los pokemon que no son shiny se venden a precios muy distintos: úsalo como referencia."
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gemas"
     },
     "worth": "Vale ~{{price}} {{currency}}",
-    "worthTitle": "Mediana de {{count, integer}} ventas parecidas (pestaña Mercado)"
+    "worthTitle": "Mediana de {{count, integer}} ventas parecidas (pestaña Mercado)",
+    "method": {
+      "close": "misma potencia, nota y nivel cercanos",
+      "model": "ventas de la especie, con el precio ajustado por nota, nivel y potencia",
+      "species": "ventas de la especie, sin ajuste (pocas ventas en el mercado)"
+    }
   }
 }

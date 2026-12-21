@@ -1,21 +1,22 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../i18n/useLocale';
-import { estimatePrice, isOutlandSpecies, parseShortPrice, queryFromPokemon } from '../../utils/market';
-import type { Currency, MarketSale } from '../../utils/types';
+import { isOutlandSpecies, parseShortPrice } from '../../utils/market';
+import { estimatePrice, queryFromPokemon } from '../../utils/pricing';
+import type { Currency, MarketData } from '../../utils/types';
 import { formatGrade, gradeBand, parseFicha } from '../../utils/utils';
 import MarketEstimate from '../MarketEstimate/MarketEstimate';
 import PokemonSprite from '../PokemonSprite/PokemonSprite';
 import styles from './MarketEvaluator.module.css';
 
 type MarketEvaluatorProps = {
-  sales: MarketSale[];
+  data: MarketData;
 };
 
 const CURRENCIES: Currency[] = ['coins', 'gems'];
 
 // Cola a ficha e vê quanto o pokemon vale nas duas moedas; com o preço de um anúncio, se ele está barato.
-const MarketEvaluator = ({ sales }: MarketEvaluatorProps) => {
+const MarketEvaluator = ({ data }: MarketEvaluatorProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const fichaId = useId();
@@ -28,13 +29,13 @@ const MarketEvaluator = ({ sales }: MarketEvaluatorProps) => {
     if (!pokemon) return [];
     // Shiny só se vende em Gemas: nem procura em Coins.
     const currencies = pokemon.shiny ? CURRENCIES.filter((currency) => currency === 'gems') : CURRENCIES;
-    return currencies.map((currency) => ({ currency, estimate: estimatePrice(sales, queryFromPokemon(pokemon), currency) }));
-  }, [pokemon, sales]);
+    return currencies.map((currency) => ({ currency, estimate: estimatePrice(data, queryFromPokemon(pokemon), currency) }));
+  }, [pokemon, data]);
   const listing = listingText.trim() ? parseShortPrice(listingText) : null;
   const listingInvalid = listingText.trim() !== '' && listing === null;
 
   let status: string | null = null;
-  if (sales.length === 0) status = t('market.evaluate.waitingData');
+  if (data.sales.length === 0) status = t('market.evaluate.waitingData');
   else if (!text.trim()) status = t('market.evaluate.waitingFicha');
   else if (!pokemon) status = t('market.evaluate.unreadable');
 
@@ -86,6 +87,8 @@ const MarketEvaluator = ({ sales }: MarketEvaluatorProps) => {
               <p className={styles.meta}>
                 {t('common.levelShort', { level: pokemon.level })}
                 {pokemon.potency !== null ? ` · P${pokemon.potency}` : ''}
+                {pokemon.zMove ? ' · Z-Move' : ''}
+                {pokemon.aoe ? ' · AoE' : ''}
               </p>
             </div>
           </div>
@@ -94,7 +97,7 @@ const MarketEvaluator = ({ sales }: MarketEvaluatorProps) => {
           <div className={styles.estimates}>
             {estimates.map(({ currency, estimate }) => (
               <MarketEstimate
-                key={currency} currency={currency} estimate={estimate} name={pokemon.name}
+                key={currency} currency={currency} estimate={estimate} name={pokemon.name} shiny={pokemon.shiny}
                 listing={currency === listingCurrency ? listing : null}
               />
             ))}

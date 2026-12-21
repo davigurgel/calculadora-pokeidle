@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next';
-import { useMarketSales } from '../../hooks/useMarketSales';
-import MarketData from '../MarketData/MarketData';
+import { useMarketData } from '../../hooks/useMarketData';
 import MarketEvaluator from '../MarketEvaluator/MarketEvaluator';
+import MarketFiles from '../MarketFiles/MarketFiles';
 import styles from './MarketPage.module.css';
 
 const MarketPage = () => {
   const { t } = useTranslation();
-  const sales = useMarketSales();
+  const data = useMarketData();
   return (
     <>
       <p className={styles.intro}>{t('market.intro')}</p>
-      <MarketData sales={sales} />
-      <MarketEvaluator sales={sales} />
+      <MarketFiles data={data} />
+      <MarketEvaluator data={data} />
     </>
   );
 };

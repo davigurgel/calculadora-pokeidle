@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  OUTLAND_SPECIES, estimatePrice, importFiles, formatSaleDate, formatShortPrice, headlineEstimate, isOutlandSpecies, listingVerdict, looksLikeSameOwner,
-  looksLikeUnknownOutland, marketOverview, median, mergeSales, parseMarketCsv, parseShortPrice, speciesFromItem,
+  OUTLAND_SPECIES, formatSaleDate, formatShortPrice, fragmentKind, importFiles, isOutlandSpecies, looksLikeSameOwner,
+  looksLikeUnknownOutland, marketOverview, mergeSales, parseMarketCsv, parseShortPrice, speciesFromItem,
 } from './market';
 import type { MarketSale } from './types';
 
@@ -17,6 +17,8 @@ const CSV = [
   '2026-12-21 00:18;Pokemon;Weird Gengar Nv 100;1;Coins;20000000;20000000;Golf;Hotel;100;;4;130;1;1,2',
   '2026-12-21 00:17;Pokemon;Dark Pikachu Nv 100;1;Coins;20000000;20000000;India;Juliett;100;;4;130;1;1,2',
   '2026-12-21 00:16;Item;Water Stone;1;Coins;20000;20000;Kilo;Lima;;;;;;',
+  '2026-12-21 00:15;Item;Fragmento de Z-Move;3;Gemas;300;100;Mike;November;;;;;;',
+  '2026-12-21 00:14;Item;AoE TM Disk Piece;1;Coins;5000000;5000000;Oscar;Papa;;;;;;',
   'quebrada;Pokemon;;;;;;;;;;;;;',
 ].join('\r\n');
 
@@ -59,6 +61,15 @@ describe('leitura do .csv da Tabela de preços', () => {
     expect(result).toMatchObject({ selfTrades: 1, junk: 1, otherTypes: 1, invalid: 1 });
   });
 
+  it('lê as vendas de fragmento de Z-Move e de AoE, pelo preço de uma peça', () => {
+    const result = parseMarketCsv(CSV);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.fragments).toEqual([
+      { date: '2026-12-21 00:15', kind: 'zMove', currency: 'gems', price: 100, quantity: 3 },
+      { date: '2026-12-21 00:14', kind: 'aoe', currency: 'coins', price: 5_000_000, quantity: 1 },
+    ]);
+  });
+
   it('avisa de nome com cara de Outland que a lista não conhece', () => {
     const result = parseMarketCsv(CSV);
     if (!result.ok) throw new Error(result.reason);
@@ -73,6 +84,20 @@ describe('leitura do .csv da Tabela de preços', () => {
   it('tira o nível do nome do item', () => {
     expect(speciesFromItem('Ancient Pupitar Nv 100')).toBe('Ancient Pupitar');
     expect(speciesFromItem('Mr. Mime Nv 1.276')).toBe('Mr. Mime');
+  });
+});
+
+describe('nome do fragmento', () => {
+  it('reconhece as peças de Z-Move e de AoE em qualquer idioma', () => {
+    expect(fragmentKind('Fragmento de Z-Move')).toBe('zMove');
+    expect(fragmentKind('Z-Move Fragment')).toBe('zMove');
+    expect(fragmentKind('AoE TM Disk Piece')).toBe('aoe');
+    expect(fragmentKind('TM AoE Piece')).toBe('aoe');
+  });
+
+  it('não confunde com outros itens', () => {
+    expect(fragmentKind('Fragmento de Shiny Stone')).toBeNull();
+    expect(fragmentKind('Water Stone')).toBeNull();
   });
 });
 
@@ -117,7 +142,7 @@ describe('juntar arquivos', () => {
     const result = mergeSales(first, [sale({ price: 2 }), sale({ price: 3 })]);
     expect(result.added).toBe(1);
     expect(result.duplicates).toBe(1);
-    expect(result.sales).toHaveLength(3);
+    expect(result.items).toHaveLength(3);
   });
 
   it('guarda só os 30 dias até a venda mais nova, da mais nova para a mais velha', () => {
@@ -126,67 +151,19 @@ describe('juntar arquivos', () => {
       sale({ date: '2026-12-01 10:00', price: 2 }),
       sale({ date: '2026-12-20 10:00', price: 3 }),
     ]);
-    expect(result.sales.map((item) => item.date)).toEqual(['2026-12-20 10:00', '2026-12-01 10:00']);
+    expect(result.items.map((item) => item.date)).toEqual(['2026-12-20 10:00', '2026-12-01 10:00']);
   });
 
   it('resume o que está guardado', () => {
-    const overview = marketOverview([
-      sale({ date: '2026-12-21 00:00' }), sale({ species: 'Ancient Pupitar', currency: 'gems', date: '2026-12-20 00:00' }),
-    ]);
-    expect(overview).toEqual({ count: 2, coins: 1, gems: 1, outland: 1, first: '2026-12-20 00:00', last: '2026-12-21 00:00' });
-    expect(marketOverview([])).toBeNull();
-  });
-});
-
-describe('preço pelas vendas parecidas', () => {
-  const query = { species: 'Gengar', level: 300, shiny: false, potency: 1, grade: 4 };
-
-  it('usa as mais parecidas quando há vendas suficientes', () => {
-    const sales = [20, 24, 30].map((millions) => sale({ price: millions * 1e6 }));
-    const estimate = estimatePrice([...sales, sale({ level: 2000, price: 500e6 })], query, 'coins');
-    expect(estimate).toMatchObject({ step: 'close', count: 3, median: 24e6, low: 22e6, high: 27e6 });
-  });
-
-  it('abre a busca quando falta venda parecida e diz até onde foi', () => {
-    const sales = [sale({ grade: 4.4 }), sale({ grade: 4.3 }), sale({ grade: 3.7 })];
-    expect(estimatePrice(sales, query, 'coins')?.step).toBe('similar');
-    const otherPotency = [sale({ potency: 5 }), sale({ potency: 5 }), sale({ potency: 5 })];
-    expect(estimatePrice(otherPotency, query, 'coins')?.step).toBe('species');
-  });
-
-  it('nunca mistura Coins com Gemas nem shiny com normal', () => {
-    const sales = [sale({ currency: 'gems', price: 300 }), sale({ shiny: true, currency: 'gems', price: 5000 })];
-    expect(estimatePrice(sales, query, 'coins')).toBeNull();
-    expect(estimatePrice(sales, query, 'gems')?.median).toBe(300);
-  });
-
-  it('em Gemas, conta o piso à parte', () => {
-    const sales = [2, 3, 4, 200, 250, 300].map((price) => sale({ currency: 'gems', price }));
-    const estimate = estimatePrice(sales, query, 'gems');
-    expect(estimate).toMatchObject({ median: 250, count: 3, floor: { count: 3, median: 3 } });
-  });
-
-  it('ignora preço absurdo', () => {
-    const sales = [20, 22, 24, 26, 5000].map((millions) => sale({ price: millions * 1e6 }));
-    expect(estimatePrice(sales, query, 'coins')?.count).toBe(4);
-  });
-
-  it('shiny só vale em Gemas; o normal prefere Coins', () => {
-    const sales = [sale({ price: 30e6 }), sale({ currency: 'gems', price: 200 }), sale({ shiny: true, currency: 'gems', price: 3000 })];
-    expect(headlineEstimate(sales, query)?.currency).toBe('coins');
-    expect(headlineEstimate(sales, { ...query, shiny: true })?.median).toBe(3000);
-  });
-
-  it('diz se o anúncio está barato', () => {
-    const estimate = estimatePrice([20, 24, 30].map((millions) => sale({ price: millions * 1e6 })), query, 'coins');
-    if (!estimate) throw new Error('sem estimativa');
-    expect(listingVerdict(15e6, estimate)).toBe('cheap');
-    expect(listingVerdict(24e6, estimate)).toBe('fair');
-    expect(listingVerdict(40e6, estimate)).toBe('expensive');
-  });
-
-  it('mediana não é média', () => {
-    expect(median([1, 2, 100])).toBe(2);
+    const overview = marketOverview({
+      sales: [sale({ date: '2026-12-21 00:00' }), sale({ species: 'Ancient Pupitar', currency: 'gems', date: '2026-12-20 00:00' })],
+      fragments: [{ date: '2026-12-19 00:00', kind: 'aoe', currency: 'coins', price: 1, quantity: 1 }],
+    });
+    expect(overview).toEqual({
+      count: 2, coins: 1, gems: 1, outland: 1, zMoveFragments: 0, aoeFragments: 1,
+      first: '2026-12-19 00:00', last: '2026-12-21 00:00',
+    });
+    expect(marketOverview({ sales: [], fragments: [] })).toBeNull();
   });
 });
 
@@ -227,16 +204,17 @@ describe('data da venda', () => {
 
 describe('carregar vários arquivos', () => {
   it('soma o que cada arquivo trouxe e avisa dos que não serviram', () => {
-    const { sales, report } = importFiles([], [
+    const { data, report } = importFiles({ sales: [], fragments: [] }, [
       { file: 'a.csv', text: CSV },
       { file: 'b.csv', text: CSV },
       { file: 'c.csv', text: 'Nome;Idade' },
       { file: 'd.csv', text: '' },
       { file: 'e.csv', text: null },
     ]);
-    expect(sales).toHaveLength(4);
+    expect(data.sales).toHaveLength(4);
+    expect(data.fragments).toHaveLength(2);
     expect(report).toEqual({
-      added: 4, duplicates: 4, selfTrades: 2, junk: 2, invalid: 2, unknownOutland: ['Dark Pikachu'],
+      added: 4, duplicates: 6, fragments: 2, selfTrades: 2, junk: 2, invalid: 2, unknownOutland: ['Dark Pikachu'],
       problems: [{ file: 'c.csv', reason: 'header' }, { file: 'd.csv', reason: 'empty' }, { file: 'e.csv', reason: 'read' }],
     });
   });

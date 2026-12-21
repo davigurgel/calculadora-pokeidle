@@ -59,14 +59,19 @@ const renderAll = (): string => {
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
       <TeamPage />
       <MarketPage />
-      <MarketEstimate currency="coins" estimate={null} name="Gengar" listing={null} />
-      <MarketEstimate
-        currency="gems" name="Gengar" listing={300}
-        estimate={{
-          currency: 'gems', step: 'close', count: 2, median: 250, low: 200, high: 280, lastSale: '2026-12-20 10:00',
-          floor: { count: 3, median: 4 },
-        }}
-      />
+      <MarketEstimate currency="coins" estimate={null} name="Gengar" shiny={false} listing={null} />
+      {(['close', 'model', 'species'] as const).map((method) => (
+        <MarketEstimate
+          key={method} currency="gems" name="Gengar" shiny={false} listing={300}
+          estimate={{
+            currency: 'gems', method, count: 2, median: 1750, low: 1700, high: 1780, lastSale: '2026-12-20 10:00',
+            base: { median: 250, low: 200, high: 280 },
+            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3 }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1 }],
+            missingTms: ['zMove', 'aoe'],
+            floor: { count: 3, median: 4 },
+          }}
+        />
+      ))}
       {plans.map(({ arena, plan }) => (
         <div key={arena}>
           <TeamResult plan={plan} arena={arena} bandSize={5} />

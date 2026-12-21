@@ -81,11 +81,13 @@ As imagens dos pokemon vêm do projeto [PokeAPI](https://github.com/PokeAPI/spri
 
 Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: para pôr preço no seu e para saber se um anúncio está barato.
 
-- **Vendas:** no jogo, o botão **Exportar planilha** da Tabela de preços baixa um .csv com até 5.000 vendas (sem filtro, cobre poucas horas; buscar uma espécie antes traz mais história dela). Carregue um ou vários arquivos, pelo botão ou arrastando: as vendas repetidas entram uma vez só, e fica salvo neste navegador o que está nos últimos 30 dias.
+- **Vendas:** no jogo, o botão **Exportar planilha** da Tabela de preços baixa um .csv com até 5.000 vendas (sem filtro, cobre poucas horas; buscar uma espécie antes traz mais história dela). Carregue um ou vários arquivos, pelo botão ou arrastando: as vendas repetidas entram uma vez só, e fica salvo neste navegador o que está nos últimos 30 dias. A aba **Fragmentos** da mesma tabela dá o preço do Fragmento de Z-Move e da AoE TM Disk Piece.
 - **Limpeza:** ficam de fora as trocas entre contas da mesma pessoa (vendedor e comprador com o mesmo começo de nick, ou um nick dentro do outro) e as vendas em Coins abaixo de 1M, que são ouro passado de mão, não preço.
 - **Nicks:** servem só para achar essas trocas, no próprio navegador, e são descartados na leitura. Não são guardados nem enviados.
-- **Avaliar:** cole a ficha e veja, em Coins e em Gemas, a mediana das vendas parecidas, a faixa onde ficou a metade delas (de 25% a 75%) e quanto você recebe depois da comissão (15% em Coins; em Gemas, 13% até 500, 10% até 5.000 e 7,5% acima, por faixa), com o valor do saque em dólar. Com o preço de um anúncio (ex.: 24M, 1,5B), o site diz se está barato, no preço ou caro.
-- **Vendas parecidas:** mesma espécie, shiny e potência, nota até 0,15 de diferença e nível perto. Com menos de 3 vendas assim, a busca abre aos poucos (nota e nível mais largos, depois qualquer nota e nível, depois qualquer potência) e o site diz até onde foi. A mediana, e não a média, para um preço absurdo não puxar a conta; vendas 8× acima ou abaixo da mediana ficam de fora.
+- **Avaliar:** cole a ficha e veja, em Coins e em Gemas, o preço provável, a faixa onde ficou a metade delas (de 25% a 75%) e quanto você recebe depois da comissão (15% em Coins; em Gemas, 13% até 500, 10% até 5.000 e 7,5% acima, por faixa), com o valor do saque em dólar. Com o preço de um anúncio (ex.: 24M, 1,5B), o site diz se está barato, no preço ou caro.
+- **Preço:** com 3 ou mais vendas bem parecidas (mesma espécie, shiny e potência, nota até 0,15 de diferença e nível até 1,5× acima ou abaixo), o preço é a mediana delas. Sem isso, entra um modelo ajustado em todas as vendas do mesmo mercado (Coins, Gemas ou shiny): ele aprende quanto a nota, o nível e a potência mudam o preço e quanto a espécie costuma valer a mais ou a menos. A nota já resume os stats de nascimento (IV, qualidade, potência e shiny); o nível conta à parte, com peso extra acima do Nv 150. Assim, um shiny de nota alta não sai pelo preço dos de nota baixa da mesma espécie. Vendas 8× acima ou abaixo da mediana ficam de fora.
+- **Z-Move e AoE:** cada TM da ficha soma 10 fragmentos pelo preço mediano do fragmento na mesma moeda (10 peças fazem um TM). Sem venda do fragmento naquela moeda, o site avisa. As vendas da Tabela de preços não dizem quem tinha TM.
+- **Gemas sem shiny:** os preços variam muito para o mesmo pokemon, então o site avisa que o valor é só referência.
 - **Piso em Gemas:** muita gente vende pokemon comum por até 5 Gemas. Essas vendas são contadas à parte, para não derrubar o preço de quem vende de verdade.
 - **Outland:** as variantes de Outland valem bem menos que a forma normal e são reconhecidas pelo nome (Ancient Pupitar, Furious Gyarados…). Um nome com cara de Outland que o site não conhece gera um aviso.
 
@@ -109,7 +111,7 @@ Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: pa
     │   └── base.css     # base da página e dos campos, só com as variáveis
     ├── hooks/
     │   ├── useTheme.ts  # tema ativo: escolha salva ou o do sistema
-    │   └── useMarketSales.ts # vendas do mercado, as mesmas na aba Mercado e no Montar time
+    │   └── useMarketData.ts # vendas do mercado, as mesmas na aba Mercado e no Montar time
     ├── components/      # um componente por pasta, cada um com o seu .module.css
     ├── i18n/
     │   ├── i18n.ts      # configuração do i18next: idiomas, detecção e formato dos números
@@ -127,8 +129,9 @@ Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: pa
         ├── language.ts  # idiomas do site, o endereço de cada um e a escolha do idioma do navegador
         ├── meta.ts      # título, descrição e prévia do link de cada idioma (o vite.config.ts gera en/ e es/)
         ├── theme.ts     # temas do site, escolha salva e o tema do sistema
-        ├── market.ts    # .csv da Tabela de preços, Outland, limpeza e preço pelas vendas parecidas
-        ├── marketStorage.ts # vendas salvas no navegador, sem os nicks
+        ├── market.ts    # .csv da Tabela de preços (pokemon e fragmentos), Outland e limpeza
+        ├── pricing.ts   # preço: vendas bem parecidas, modelo por nota, nível e potência, e o valor dos TMs
+        ├── marketStorage.ts # vendas e fragmentos salvos no navegador, sem os nicks
         ├── commission.ts # comissão do Mercado e o valor do saque das Gemas
         ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar
         └── *.test.ts    # testes

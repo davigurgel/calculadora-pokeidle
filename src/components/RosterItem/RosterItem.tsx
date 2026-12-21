@@ -88,7 +88,7 @@ const RosterItem = ({ entry, candidate, advice, arena, bandSize, onUpdate, onRem
           </div>
           <p className={styles.details}>{rangeLabel(candidate.range, t)}</p>
           {scoreDetail && <p className={styles.details}>{scoreDetail}</p>}
-          <MarketWorth pokemon={candidate.pokemon} level={entry.level} />
+          <MarketWorth pokemon={candidate.pokemon} level={entry.level} zMove={entry.zMove} aoe={entry.aoe} />
 
           <div className={styles.fields}>
             <label className={styles.field}>{t('common.level')}

@@ -81,11 +81,13 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
 What a pokemon is worth, from real sales in the game's Price table: to price your own and to tell whether a listing is cheap.
 
-- **Sales:** in the game, the Price table's **Export spreadsheet** button downloads a .csv with up to 5,000 sales (unfiltered, it covers a few hours; searching for a species first gives more of its history). Load one or several files, with the button or by dragging: repeated sales count once, and what falls within the last 30 days is saved in this browser.
+- **Sales:** in the game, the Price table's **Export spreadsheet** button downloads a .csv with up to 5,000 sales (unfiltered, it covers a few hours; searching for a species first gives more of its history). Load one or several files, with the button or by dragging: repeated sales count once, and what falls within the last 30 days is saved in this browser. The same table's **Fragments** tab gives the price of the Z-Move Fragment and the AoE TM Disk Piece.
 - **Cleanup:** trades between accounts of the same person (seller and buyer with the same nick start, or one nick inside the other) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
 - **Nicks:** they're only used to find those trades, in the browser itself, and are discarded on reading. They're neither stored nor sent.
-- **Price a pokemon:** paste the sheet and see, in Coins and in Gems, the median of similar sales, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars. With a listing price (e.g. 24M, 1.5B), the site says whether it is cheap, fair or expensive.
-- **Similar sales:** same species, shiny and potency, score within 0.15 and a close level. With fewer than 3 such sales, the search widens step by step (wider score and level, then any score and level, then any potency) and the site says how far it went. The median, not the mean, so an absurd price doesn't skew it; sales 8× above or below the median are left out.
+- **Price a pokemon:** paste the sheet and see, in Coins and in Gems, the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars. With a listing price (e.g. 24M, 1.5B), the site says whether it is cheap, fair or expensive.
+- **Price:** with 3 or more very similar sales (same species, shiny and potency, score within 0.15 and level within 1.5× up or down), the price is their median. Otherwise a model fitted on all sales of the same market (Coins, Gems or shiny) is used: it learns how much score, level and potency change the price and how much the species tends to be worth above or below. The score already sums up the birth stats (IV, quality, potency and shiny); level counts separately, with extra weight above Lv 150. So a high-score shiny isn't priced like the low-score ones of the same species. Sales 8× above or below the median are left out.
+- **Z-Move and AoE:** each TM on the sheet adds 10 fragments at the fragment's median price in the same currency (10 pieces make a TM). With no fragment sales in that currency, the site warns. Price table sales don't say who had a TM.
+- **Non-shiny Gems:** prices vary a lot for the same pokemon, so the site warns the value is only a reference.
 - **Gems floor:** many players sell common pokemon for up to 5 Gems. Those sales are counted separately, so they don't drag down the price of real sellers.
 - **Outland:** Outland variants are worth much less than the normal form and are recognized by name (Ancient Pupitar, Furious Gyarados…). An Outland-looking name the site doesn't know triggers a warning.
 
@@ -109,7 +111,7 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
     │   └── base.css     # page and field base styles, using only the variables
     ├── hooks/
     │   ├── useTheme.ts  # active theme: saved choice or the system's
-    │   └── useMarketSales.ts # market sales, the same in the Market tab and in Build a team
+    │   └── useMarketData.ts # market sales, the same in the Market tab and in Build a team
     ├── components/      # one component per folder, each with its own .module.css
     ├── i18n/
     │   ├── i18n.ts      # i18next setup: languages, detection and number format
@@ -127,8 +129,9 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
         ├── language.ts  # the site's languages, each one's address and picking the browser's language
         ├── meta.ts      # title, description and link preview for each language (vite.config.ts generates en/ and es/)
         ├── theme.ts     # site themes, saved choice and the system theme
-        ├── market.ts    # Price table .csv, Outland, cleanup and price from similar sales
-        ├── marketStorage.ts # sales saved in the browser, without nicks
+        ├── market.ts    # Price table .csv (pokemon and fragments), Outland and cleanup
+        ├── pricing.ts   # price: very similar sales, model by score, level and potency, and TM value
+        ├── marketStorage.ts # sales and fragments saved in the browser, without nicks
         ├── commission.ts # Market commission and the Gems withdrawal value
         ├── share.ts     # home link in the open language and the route: system share sheet or copy
         └── *.test.ts    # tests

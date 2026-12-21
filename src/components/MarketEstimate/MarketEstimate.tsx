@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../i18n/useLocale';
 import { gemsToUsd, sellerReceives } from '../../utils/commission';
-import { GEM_FLOOR_MAX, MIN_COMPARABLES, formatSaleDate, formatShortPrice, listingVerdict } from '../../utils/market';
-import type { Currency, PriceEstimate } from '../../utils/types';
+import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../utils/market';
+import { FRAGMENTS_PER_TM, MIN_COMPARABLES, listingVerdict } from '../../utils/pricing';
+import type { Currency, FragmentKind, PriceEstimate } from '../../utils/types';
 import styles from './MarketEstimate.module.css';
 
 type MarketEstimateProps = {
   currency: Currency;
   estimate: PriceEstimate | null;
   name: string;
+  shiny: boolean;
   listing: number | null; // preço do anúncio digitado, quando é nesta moeda
 };
 
@@ -18,29 +20,50 @@ const VERDICT_CLASSES = {
   expensive: styles.expensive,
 };
 
-// O preço numa moeda: a mediana, a faixa do meio, o que cai para quem vende e de onde veio a conta.
-const MarketEstimate = ({ currency, estimate, name, listing }: MarketEstimateProps) => {
+const TM_KEYS = { zMove: 'market.result.tmZMove', aoe: 'market.result.tmAoe' } as const satisfies Record<FragmentKind, string>;
+const MISSING_KEYS = {
+  zMove: 'market.result.missingZMove',
+  aoe: 'market.result.missingAoe',
+} as const satisfies Record<FragmentKind, string>;
+
+// O preço numa moeda: a mediana, a faixa do meio, o que cada TM soma, o que cai para quem vende e de onde veio a conta.
+const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEstimateProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const short = (value: number) => formatShortPrice(value, locale);
+  const currencyName = t(`market.currency.${currency}`);
   const title = <p className={styles.label}>{t(`market.result.in_${currency}`)}</p>;
 
   if (!estimate) {
     return (
       <div className={styles.card}>
         {title}
-        <p className={styles.muted}>{t('market.result.noSales', { name, currency: t(`market.currency.${currency}`) })}</p>
+        <p className={styles.muted}>{t('market.result.noSales', { name, currency: currencyName })}</p>
       </div>
     );
   }
 
   const net = sellerReceives(estimate.median, currency);
   const verdict = listing !== null ? listingVerdict(listing, estimate) : null;
+  const hasTms = estimate.tms.length > 0 || estimate.missingTms.length > 0;
   return (
     <div className={styles.card}>
       {title}
       <p className={styles.price}>~{short(estimate.median)}</p>
       <p className={styles.detail}>{t('market.result.range', { low: short(estimate.low), high: short(estimate.high) })}</p>
+      {hasTms && (
+        <ul className={styles.parts}>
+          <li>{t('market.result.base', { price: short(estimate.base.median) })}</li>
+          {estimate.tms.map((tm) => (
+            <li key={tm.kind}>
+              {t(TM_KEYS[tm.kind], { pieces: FRAGMENTS_PER_TM, fragment: short(tm.fragmentPrice), total: short(tm.total) })}
+            </li>
+          ))}
+        </ul>
+      )}
+      {estimate.missingTms.map((kind) => (
+        <p key={kind} className={styles.warning}>{t(MISSING_KEYS[kind], { currency: currencyName })}</p>
+      ))}
       <p className={styles.detail}>
         {currency === 'coins'
           ? t('market.result.receivesCoins', { net: short(net) })
@@ -55,14 +78,16 @@ const MarketEstimate = ({ currency, estimate, name, listing }: MarketEstimatePro
       <p className={styles.muted}>
         {t('market.result.basis', {
           count: estimate.count,
-          step: t(`market.step.${estimate.step}`),
+          method: t(`market.method.${estimate.method}`),
           date: formatSaleDate(estimate.lastSale, locale),
         })}
       </p>
-      {estimate.count < MIN_COMPARABLES && <p className={styles.muted}>{t('market.result.few')}</p>}
+      {estimate.method === 'species' && estimate.count < MIN_COMPARABLES && <p className={styles.muted}>{t('market.result.few')}</p>}
+      {currency === 'gems' && !shiny && <p className={styles.muted}>{t('market.result.gemsSpread')}</p>}
       {estimate.floor && (
         <p className={styles.muted}>{t('market.result.floor', { count: estimate.floor.count, max: GEM_FLOOR_MAX })}</p>
       )}
+      {hasTms && <p className={styles.muted}>{t('market.result.tmNote')}</p>}
     </div>
   );
 };

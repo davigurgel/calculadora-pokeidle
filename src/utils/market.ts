@@ -1,6 +1,4 @@
-import type {
-  ComparableStep, Currency, ListingVerdict, MarketImport, MarketMerge, MarketSale, Pokemon, PriceEstimate, PriceQuery,
-} from './types';
+import type { Currency, FragmentKind, FragmentSale, MarketData, MarketImport, MarketSale } from './types';
 
 // ---------- Outland ----------
 
@@ -26,7 +24,7 @@ export const OUTLAND_SPECIES: string[] = [
   'War Heracross', 'War Scrafty',
 ];
 
-const speciesKey = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
+export const speciesKey = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
 
 const OUTLAND_KEYS = new Set(OUTLAND_SPECIES.map(speciesKey));
 
@@ -50,6 +48,7 @@ const COLUMNS = {
   date: ['data', 'date', 'fecha'],
   type: ['tipo', 'type'],
   item: ['item', 'ítem'],
+  quantity: ['quantidade', 'quantity', 'cantidad'],
   currency: ['moeda', 'currency', 'moneda'],
   price: ['valor unitário', 'unit price', 'unit value', 'valor unitario', 'precio unitario'],
   seller: ['vendedor', 'seller'],
@@ -137,11 +136,21 @@ const findColumns = (header: string[]): Record<Column, number> | null => {
     column,
     names.findIndex((name) => (COLUMNS[column] as readonly string[]).includes(name)),
   ])) as Record<Column, number>;
-  const required: Column[] = ['date', 'item', 'currency', 'price', 'level'];
+  const required: Column[] = ['date', 'item', 'currency', 'price'];
   return required.every((column) => found[column] >= 0) ? found : null;
 };
 
-// Lê o .csv da Tabela de preços. Os nicks servem só para achar troca entre contas e não saem daqui.
+// "Fragmento de Z-Move", "Z-Move Fragment", "AoE TM Disk Piece", "TM AoE Piece"... em qualquer idioma.
+export const fragmentKind = (item: string): FragmentKind | null => {
+  const name = item.toLowerCase();
+  if (!/(frag|piece|peça|peca|pieza|pedazo)/.test(name)) return null;
+  if (/z-?move/.test(name)) return 'zMove';
+  if (/\baoe\b/.test(name)) return 'aoe';
+  return null;
+};
+
+// Lê o .csv da Tabela de preços (aba Pokemon ou Fragmentos).
+// Os nicks servem só para achar troca entre contas e não saem daqui.
 export const parseMarketCsv = (text: string): MarketImport => {
   const lines = text.split(/\r?\n/).filter((line) => line.trim());
   if (lines.length === 0) return { ok: false, reason: 'empty' };
@@ -149,6 +158,7 @@ export const parseMarketCsv = (text: string): MarketImport => {
   if (!columns) return { ok: false, reason: 'header' };
 
   const sales: MarketSale[] = [];
+  const fragments: FragmentSale[] = [];
   const unknownOutland = new Set<string>();
   let selfTrades = 0;
   let junk = 0;
@@ -159,21 +169,30 @@ export const parseMarketCsv = (text: string): MarketImport => {
   lines.slice(1).forEach((line) => {
     const cells = splitLine(line);
     const type = cell(cells, 'type');
-    if (type && !/^pok[eé]mon$/i.test(type)) {
+    const item = cell(cells, 'item');
+    const kind = fragmentKind(item);
+    const isPokemon = !kind && (!type || /^pok[eé]mon$/i.test(type));
+    if (!isPokemon && !kind) {
       otherTypes += 1;
       return;
     }
-    const species = speciesFromItem(cell(cells, 'item'));
     const currency = parseCurrency(cell(cells, 'currency'));
     const price = parseInteger(cell(cells, 'price'));
-    const level = parseInteger(cell(cells, 'level'));
     const date = cell(cells, 'date');
-    if (!species || !currency || !(price > 0) || !(level > 0) || !/^\d{4}-\d{2}-\d{2}/.test(date)) {
+    const level = parseInteger(cell(cells, 'level'));
+    const species = speciesFromItem(item);
+    const readable = currency && price > 0 && /^\d{4}-\d{2}-\d{2}/.test(date) && (kind || (species && level > 0));
+    if (!readable) {
       invalid += 1;
       return;
     }
     if (looksLikeSameOwner(cell(cells, 'seller'), cell(cells, 'buyer'))) {
       selfTrades += 1;
+      return;
+    }
+    if (kind) {
+      const quantity = parseInteger(cell(cells, 'quantity'));
+      fragments.push({ date, kind, currency, price, quantity: quantity > 0 ? quantity : 1 });
       return;
     }
     if (currency === 'coins' && price < MIN_COINS_PRICE) {
@@ -199,7 +218,7 @@ export const parseMarketCsv = (text: string): MarketImport => {
     });
   });
 
-  return { ok: true, sales, selfTrades, junk, invalid, otherTypes, unknownOutland: [...unknownOutland].sort() };
+  return { ok: true, sales, fragments, selfTrades, junk, invalid, otherTypes, unknownOutland: [...unknownOutland].sort() };
 };
 
 // ---------- Juntar arquivos ----------
@@ -209,153 +228,72 @@ const saleKey = (sale: MarketSale): string => [
   sale.grade, sale.ivTotal, sale.potency, sale.quality,
 ].join('|');
 
+const fragmentKey = (sale: FragmentSale): string => [sale.date, sale.kind, sale.currency, sale.price, sale.quantity].join('|');
+
 const dayNumber = (date: string): number => Math.floor(Date.parse(`${date.slice(0, 10)}T00:00:00Z`) / 86_400_000);
+
+export type Merge<Item> = {
+  items: Item[];
+  added: number;
+  duplicates: number;
+};
 
 // Junta vendas novas às que já estavam, sem repetir: dois arquivos baixados com filtros diferentes
 // costumam trazer as mesmas vendas. Fica só o que está nos últimos 30 dias da venda mais nova.
-export const mergeSales = (existing: MarketSale[], incoming: MarketSale[]): MarketMerge => {
-  const seen = new Set(existing.map(saleKey));
+export const mergeByKey = <Item extends { date: string }>(
+  existing: Item[], incoming: Item[], keyOf: (item: Item) => string,
+): Merge<Item> => {
+  const seen = new Set(existing.map(keyOf));
   const merged = [...existing];
   let added = 0;
   let duplicates = 0;
-  incoming.forEach((sale) => {
-    const key = saleKey(sale);
+  incoming.forEach((item) => {
+    const key = keyOf(item);
     if (seen.has(key)) {
       duplicates += 1;
       return;
     }
     seen.add(key);
-    merged.push(sale);
+    merged.push(item);
     added += 1;
   });
-  const newestDay = merged.reduce((newest, sale) => Math.max(newest, dayNumber(sale.date)), -Infinity);
+  const newestDay = merged.reduce((newest, item) => Math.max(newest, dayNumber(item.date)), -Infinity);
   const recent = merged
-    .filter((sale) => newestDay - dayNumber(sale.date) <= MARKET_WINDOW_DAYS)
+    .filter((item) => newestDay - dayNumber(item.date) <= MARKET_WINDOW_DAYS)
     .sort((first, second) => (first.date < second.date ? 1 : first.date > second.date ? -1 : 0));
-  return { sales: recent, added, duplicates };
+  return { items: recent, added, duplicates };
 };
+
+export const mergeSales = (existing: MarketSale[], incoming: MarketSale[]): Merge<MarketSale> =>
+  mergeByKey(existing, incoming, saleKey);
+
+export const mergeFragments = (existing: FragmentSale[], incoming: FragmentSale[]): Merge<FragmentSale> =>
+  mergeByKey(existing, incoming, fragmentKey);
 
 export type MarketOverview = {
   count: number;
   coins: number;
   gems: number;
   outland: number;
+  zMoveFragments: number;
+  aoeFragments: number;
   first: string;
   last: string;
 };
 
-export const marketOverview = (sales: MarketSale[]): MarketOverview | null => {
-  if (sales.length === 0) return null;
-  const dates = sales.map((sale) => sale.date).sort();
+export const marketOverview = ({ sales, fragments }: MarketData): MarketOverview | null => {
+  if (sales.length === 0 && fragments.length === 0) return null;
+  const dates = [...sales, ...fragments].map((sale) => sale.date).sort();
   return {
     count: sales.length,
     coins: sales.filter((sale) => sale.currency === 'coins').length,
     gems: sales.filter((sale) => sale.currency === 'gems').length,
     outland: sales.filter((sale) => isOutlandSpecies(sale.species)).length,
+    zMoveFragments: fragments.filter((sale) => sale.kind === 'zMove').length,
+    aoeFragments: fragments.filter((sale) => sale.kind === 'aoe').length,
     first: dates[0],
     last: dates[dates.length - 1],
   };
-};
-
-// ---------- Preço ----------
-
-// Abaixo disso a mediana não diz muito: a busca abre para vendas menos parecidas.
-export const MIN_COMPARABLES = 3;
-
-// Venda 8× acima ou abaixo da mediana do grupo é erro de digitação ou acerto entre amigos.
-export const OUTLIER_FACTOR = 8;
-
-type StepRule = { step: ComparableStep; gradeGap: number | null; levelRatio: number | null; samePotency: boolean };
-
-// Do mais parecido ao mais aberto: mesma espécie, shiny e potência, nota e nível perto...
-const STEP_RULES: StepRule[] = [
-  { step: 'close', gradeGap: 0.15, levelRatio: 1.5, samePotency: true },
-  { step: 'similar', gradeGap: 0.5, levelRatio: 2, samePotency: true },
-  { step: 'potency', gradeGap: null, levelRatio: null, samePotency: true },
-  { step: 'species', gradeGap: null, levelRatio: null, samePotency: false },
-];
-
-export const quantile = (sorted: number[], fraction: number): number => {
-  if (sorted.length === 0) return NaN;
-  const position = (sorted.length - 1) * fraction;
-  const lower = Math.floor(position);
-  const upper = Math.ceil(position);
-  return sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);
-};
-
-export const median = (values: number[]): number => quantile([...values].sort((first, second) => first - second), 0.5);
-
-const trimOutliers = (prices: number[]): number[] => {
-  if (prices.length < 4) return prices;
-  const middle = median(prices);
-  return prices.filter((price) => price <= middle * OUTLIER_FACTOR && price >= middle / OUTLIER_FACTOR);
-};
-
-const matchesStep = (sale: MarketSale, query: PriceQuery, rule: StepRule): boolean => {
-  if (rule.samePotency && query.potency !== null && sale.potency !== query.potency) return false;
-  if (rule.gradeGap !== null && query.grade !== null && Math.abs(sale.grade - query.grade) > rule.gradeGap) return false;
-  if (rule.levelRatio !== null) {
-    const ratio = sale.level / query.level;
-    if (ratio > rule.levelRatio || ratio < 1 / rule.levelRatio) return false;
-  }
-  return true;
-};
-
-// Preço pelas vendas parecidas: a mediana (nunca a média, que um preço absurdo puxa) e a faixa
-// do meio (de 25% a 75%). Coins e Gemas são mercados separados e nunca se misturam.
-export const estimatePrice = (sales: MarketSale[], query: PriceQuery, currency: Currency): PriceEstimate | null => {
-  const key = speciesKey(query.species);
-  const pool = sales.filter((sale) => sale.currency === currency && sale.shiny === query.shiny && speciesKey(sale.species) === key);
-  if (pool.length === 0) return null;
-  const splitsFloor = currency === 'gems' && !query.shiny;
-
-  const candidates = STEP_RULES.map((rule) => {
-    const matching = pool.filter((sale) => matchesStep(sale, query, rule));
-    const floor = splitsFloor ? matching.filter((sale) => sale.price <= GEM_FLOOR_MAX) : [];
-    const priced = splitsFloor ? matching.filter((sale) => sale.price > GEM_FLOOR_MAX) : matching;
-    return { rule, matching, floor, priced };
-  });
-  const enough = candidates.find((candidate) => candidate.priced.length >= MIN_COMPARABLES);
-  const fallback = [...candidates].reverse().find((candidate) => candidate.priced.length > 0) ?? candidates[candidates.length - 1];
-  const chosen = enough ?? fallback;
-  const used = chosen.priced.length > 0 ? chosen.priced : chosen.floor;
-  const prices = trimOutliers(used.map((sale) => sale.price)).sort((first, second) => first - second);
-  if (prices.length === 0) return null;
-  return {
-    currency,
-    step: chosen.rule.step,
-    count: prices.length,
-    median: quantile(prices, 0.5),
-    low: quantile(prices, 0.25),
-    high: quantile(prices, 0.75),
-    lastSale: chosen.matching.map((sale) => sale.date).sort().reverse()[0],
-    floor: chosen.floor.length > 0 && chosen.priced.length > 0
-      ? { count: chosen.floor.length, median: median(chosen.floor.map((sale) => sale.price)) }
-      : null,
-  };
-};
-
-// O que a ficha diz que importa para o preço.
-export const queryFromPokemon = (pokemon: Pokemon): PriceQuery => ({
-  species: pokemon.name,
-  level: pokemon.level,
-  shiny: pokemon.shiny,
-  potency: pokemon.potency,
-  grade: pokemon.grade,
-});
-
-// O quanto vale "de cara", para o card do Montar time: shiny só se vende em Gemas; os outros, em Coins
-// quando há vendas em Coins.
-export const headlineEstimate = (sales: MarketSale[], query: PriceQuery): PriceEstimate | null => {
-  if (query.shiny) return estimatePrice(sales, query, 'gems');
-  return estimatePrice(sales, query, 'coins') ?? estimatePrice(sales, query, 'gems');
-};
-
-// O anúncio está barato? Abaixo da faixa do meio é barato; acima, caro.
-export const listingVerdict = (price: number, estimate: PriceEstimate): ListingVerdict => {
-  if (price < estimate.low) return 'cheap';
-  if (price > estimate.high) return 'expensive';
-  return 'fair';
 };
 
 // ---------- Formatação ----------
@@ -406,6 +344,7 @@ export type FileProblem = { file: string; reason: 'empty' | 'header' | 'read' };
 export type ImportReport = {
   added: number;
   duplicates: number;
+  fragments: number;
   selfTrades: number;
   junk: number;
   invalid: number;
@@ -415,11 +354,13 @@ export type ImportReport = {
 
 export type ReadFile = { file: string; text: string | null }; // null: o navegador não conseguiu abrir
 
-// Junta tudo o que veio de uma vez (vários .csv) às vendas que já estavam, e conta o que aconteceu.
-export const importFiles = (existing: MarketSale[], files: ReadFile[]): { sales: MarketSale[]; report: ImportReport } => {
-  const report: ImportReport = { added: 0, duplicates: 0, selfTrades: 0, junk: 0, invalid: 0, unknownOutland: [], problems: [] };
+// Junta tudo o que veio de uma vez (vários .csv) ao que já estava, e conta o que aconteceu.
+export const importFiles = (existing: MarketData, files: ReadFile[]): { data: MarketData; report: ImportReport } => {
+  const report: ImportReport = {
+    added: 0, duplicates: 0, fragments: 0, selfTrades: 0, junk: 0, invalid: 0, unknownOutland: [], problems: [],
+  };
   const unknown = new Set<string>();
-  let sales = existing;
+  let { sales, fragments } = existing;
   files.forEach(({ file, text }) => {
     if (text === null) {
       report.problems.push({ file, reason: 'read' });
@@ -430,15 +371,18 @@ export const importFiles = (existing: MarketSale[], files: ReadFile[]): { sales:
       report.problems.push({ file, reason: result.reason });
       return;
     }
-    const merged = mergeSales(sales, result.sales);
-    sales = merged.sales;
-    report.added += merged.added;
-    report.duplicates += merged.duplicates;
+    const mergedSales = mergeSales(sales, result.sales);
+    const mergedFragments = mergeFragments(fragments, result.fragments);
+    sales = mergedSales.items;
+    fragments = mergedFragments.items;
+    report.added += mergedSales.added;
+    report.duplicates += mergedSales.duplicates + mergedFragments.duplicates;
+    report.fragments += mergedFragments.added;
     report.selfTrades += result.selfTrades;
     report.junk += result.junk;
     report.invalid += result.invalid;
     result.unknownOutland.forEach((name) => unknown.add(name));
   });
   report.unknownOutland = [...unknown].sort();
-  return { sales, report };
+  return { data: { sales, fragments }, report };
 };

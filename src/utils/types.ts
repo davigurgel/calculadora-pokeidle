@@ -279,10 +279,29 @@ export type MarketSale = {
   quality: number;
 };
 
+// AoE e Z-Move vêm de 10 peças iguais, vendidas no Mercado (aba Fragmentos).
+export type FragmentKind = 'zMove' | 'aoe';
+
+// Uma venda de fragmento: o preço é o de uma peça.
+export type FragmentSale = {
+  date: string;
+  kind: FragmentKind;
+  currency: Currency;
+  price: number;
+  quantity: number;
+};
+
+// Tudo o que veio dos .csv: as vendas de pokemon e as de fragmento.
+export type MarketData = {
+  sales: MarketSale[];
+  fragments: FragmentSale[];
+};
+
 export type MarketImport =
   | {
     ok: true;
     sales: MarketSale[];
+    fragments: FragmentSale[];
     selfTrades: number;
     junk: number;
     invalid: number;
@@ -291,14 +310,9 @@ export type MarketImport =
   }
   | { ok: false; reason: 'empty' | 'header' };
 
-export type MarketMerge = {
-  sales: MarketSale[];
-  added: number;
-  duplicates: number;
-};
-
-// Quão longe a busca por vendas parecidas precisou ir: do mais parecido ao só "mesma espécie".
-export type ComparableStep = 'close' | 'similar' | 'potency' | 'species';
+// Como o preço saiu: das vendas bem parecidas, do modelo (que ajusta por nota, nível e potência)
+// ou, com poucas vendas no mercado inteiro, da mediana da espécie.
+export type PriceMethod = 'close' | 'model' | 'species';
 
 export type PriceQuery = {
   species: string;
@@ -306,16 +320,32 @@ export type PriceQuery = {
   shiny: boolean;
   potency: number | null;
   grade: number | null;
+  zMove: boolean;
+  aoe: boolean;
 };
 
-export type PriceEstimate = {
-  currency: Currency;
-  step: ComparableStep;
-  count: number;
+// O que um TM soma: 10 peças pelo preço do fragmento.
+export type TmValue = {
+  kind: FragmentKind;
+  fragmentPrice: number;
+  total: number;
+  count: number; // vendas do fragmento usadas
+};
+
+export type PriceRange = {
   median: number;
   low: number;
   high: number;
+};
+
+export type PriceEstimate = PriceRange & {
+  currency: Currency;
+  method: PriceMethod;
+  count: number;
   lastSale: string;
+  base: PriceRange; // o pokemon sem TM
+  tms: TmValue[];
+  missingTms: FragmentKind[]; // TMs da ficha sem venda de fragmento nesta moeda
   floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
 };
 

@@ -1,18 +1,19 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { salesStore } from '../../hooks/useMarketSales';
+import { marketStore } from '../../hooks/useMarketData';
 import { useLocale } from '../../i18n/useLocale';
 import { formatSaleDate, importFiles, marketOverview } from '../../utils/market';
+import { emptyMarketData } from '../../utils/marketStorage';
 import type { FileProblem, ImportReport, ReadFile } from '../../utils/market';
-import type { MarketSale } from '../../utils/types';
+import type { MarketData } from '../../utils/types';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import TrashIcon from '../TrashIcon/TrashIcon';
 import UploadIcon from '../UploadIcon/UploadIcon';
-import styles from './MarketData.module.css';
+import styles from './MarketFiles.module.css';
 
-type MarketDataProps = {
-  sales: MarketSale[];
+type MarketFilesProps = {
+  data: MarketData;
 };
 
 const PROBLEM_KEYS = {
@@ -30,7 +31,7 @@ const readFile = async (file: File): Promise<ReadFile> => {
 };
 
 // Onde entram os .csv da Tabela de preços: pelo botão ou arrastando, um ou vários de uma vez.
-const MarketData = ({ sales }: MarketDataProps) => {
+const MarketFiles = ({ data }: MarketFilesProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -39,14 +40,14 @@ const MarketData = ({ sales }: MarketDataProps) => {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [confirmingClear, setConfirmingClear] = useState(false);
-  const overview = marketOverview(sales);
+  const overview = marketOverview(data);
 
   const loadFiles = async (files: File[]) => {
     if (files.length === 0) return;
     setBusy(true);
     const read = await Promise.all(files.map(readFile));
-    const result = importFiles(salesStore.get(), read);
-    setSaved(salesStore.set(result.sales));
+    const result = importFiles(marketStore.get(), read);
+    setSaved(marketStore.set(result.data));
     setReport(result.report);
     setBusy(false);
   };
@@ -72,7 +73,7 @@ const MarketData = ({ sales }: MarketDataProps) => {
   const clear = () => {
     setConfirmingClear(false);
     setReport(null);
-    setSaved(salesStore.set([]));
+    setSaved(marketStore.set(emptyMarketData()));
   };
 
   return (
@@ -104,9 +105,11 @@ const MarketData = ({ sales }: MarketDataProps) => {
             {report.problems.map((problem) => (
               <p key={problem.file} className={styles.problem}>{t(PROBLEM_KEYS[problem.reason], { file: problem.file })}</p>
             ))}
-            {report.added + report.duplicates > 0 && (
+            {report.added + report.duplicates + report.fragments > 0 && (
               <>
-                <p className={styles.line}>{t('market.data.imported', { added: report.added, duplicates: report.duplicates })}</p>
+                <p className={styles.line}>
+                  {t('market.data.imported', { added: report.added, fragments: report.fragments, duplicates: report.duplicates })}
+                </p>
                 <p className={styles.muted}>
                   {t('market.data.discarded', { selfTrades: report.selfTrades, junk: report.junk, invalid: report.invalid })}
                 </p>
@@ -132,6 +135,9 @@ const MarketData = ({ sales }: MarketDataProps) => {
             </p>
             <p className={styles.muted}>
               {t('market.data.split', { coins: overview.coins, gems: overview.gems, outland: overview.outland })}
+            </p>
+            <p className={styles.muted}>
+              {t('market.data.fragments', { zMove: overview.zMoveFragments, aoe: overview.aoeFragments })}
             </p>
           </div>
           <button
@@ -159,4 +165,4 @@ const MarketData = ({ sales }: MarketDataProps) => {
   );
 };
 
-export default MarketData;
+export default MarketFiles;

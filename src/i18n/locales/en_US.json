@@ -374,7 +374,7 @@
     "intro": "What a pokemon is worth, from real sales in the game's Price table: to price your own and to tell whether a listing is cheap.",
     "data": {
       "heading": "Market sales",
-      "howTo": "In the game, open the Market, the Price table (the clipboard), the Pokemon tab and tap Export spreadsheet. Each file holds at most 5,000 sales; searching for a species before exporting gives more of its history. You can load several files: repeated sales count only once.",
+      "howTo": "In the game, open the Market, the Price table (the clipboard) and tap Export spreadsheet: on the Pokemon tab, for pokemon prices; on the Fragments tab, for the price of the Z-Move Fragment and the AoE TM Disk Piece, which goes into the value of pokemon with a TM. Each file holds at most 5,000 sales; searching for a species before exporting gives more of its history. You can load several files: repeated sales count only once.",
       "load": "Load .csv",
       "drop": "or drag the files here",
       "dropActive": "Drop to load",
@@ -387,14 +387,15 @@
       "overview_other": "{{count, integer}} sales, from {{first}} to {{last}}",
       "split": "Coins: {{coins, integer}} · Gems: {{gems, integer}} · Outland: {{outland, integer}}",
       "reading": "Reading the files…",
-      "imported": "New sales: {{added, integer}} · repeated: {{duplicates, integer}}",
+      "imported": "New sales: {{added, integer}} · fragments: {{fragments, integer}} · repeated: {{duplicates, integer}}",
       "discarded": "Left out: trades between accounts of the same person: {{selfTrades, integer}} · nonsense price: {{junk, integer}} · unreadable lines: {{invalid, integer}}",
       "unknownOutland": "Outland-looking names the calculator doesn't know (counted as normal pokemon): {{names, list}}.",
       "badFile": "{{file}} isn't the Price table spreadsheet.",
       "emptyFile": "{{file}} is empty.",
       "readError": "Couldn't open {{file}}.",
       "saveFailed": "The browser didn't allow saving: the sales last until you close the page.",
-      "privacy": "Seller and buyer nicks are neither stored nor sent: they're only used to leave out trades between accounts of the same person, then discarded on the spot. Everything stays in your browser."
+      "privacy": "Seller and buyer nicks are neither stored nor sent: they're only used to leave out trades between accounts of the same person, then discarded on the spot. Everything stays in your browser.",
+      "fragments": "Fragments: Z-Move {{zMove, integer}} · AoE {{aoe, integer}}"
     },
     "evaluate": {
       "heading": "Price a pokemon",
@@ -414,26 +415,32 @@
       "range": "Half of the sales were between {{low}} and {{high}}",
       "receivesCoins": "You get ~{{net}} (15% commission)",
       "receivesGems": "You get ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
-      "basis_one": "{{count, integer}} sale: {{step}} · last on {{date}}",
-      "basis_other": "{{count, integer}} sales: {{step}} · last on {{date}}",
       "few": "Few sales: use it as a reference, not as an exact price.",
       "floor": "Another {{count, integer}} went for up to {{max}} Gems: the floor of buyers who take anything cheap.",
       "noSales": "No {{name}} sales in {{currency}} among the loaded sales.",
       "cheap": "At {{price}}, it is cheap: below the range of half the sales.",
       "fair": "At {{price}}, it is fairly priced: within the range of half the sales.",
-      "expensive": "At {{price}}, it is expensive: above the range of half the sales."
-    },
-    "step": {
-      "close": "same potency, close score and level",
-      "similar": "same potency, similar score and level",
-      "potency": "same potency, any score and level",
-      "species": "same species, any potency"
+      "expensive": "At {{price}}, it is expensive: above the range of half the sales.",
+      "basis_one": "{{count, integer}} sale: {{method}} · last on {{date}}",
+      "basis_other": "{{count, integer}} sales: {{method}} · last on {{date}}",
+      "base": "Pokemon without TM: ~{{price}}",
+      "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Z-Move Fragment) = {{total}}",
+      "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
+      "missingZMove": "No Z-Move Fragment sales in {{currency}}: the Z-Move was left out. Load the Fragments tab .csv.",
+      "missingAoe": "No AoE TM Disk Piece sales in {{currency}}: the AoE was left out. Load the Fragments tab .csv.",
+      "tmNote": "Each TM is worth 10 fragments. Price table sales don't say who had a TM, so the price without TM comes from sales that may include some.",
+      "gemsSpread": "In Gems, non-shiny pokemon sell for very different prices: use it as a reference."
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gems"
     },
     "worth": "Worth ~{{price}} {{currency}}",
-    "worthTitle": "Median of {{count, integer}} similar sales (Market tab)"
+    "worthTitle": "Median of {{count, integer}} similar sales (Market tab)",
+    "method": {
+      "close": "same potency, close score and level",
+      "model": "sales of the species, with the price adjusted by score, level and potency",
+      "species": "sales of the species, unadjusted (few sales in the market)"
+    }
   }
 }
