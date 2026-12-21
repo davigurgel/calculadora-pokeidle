@@ -119,12 +119,22 @@
     },
     "currentLevel": "Current level",
     "currentLevelPlaceholder": "e.g. 397",
-    "xpInLevel": "XP already earned in this level",
+    "levelProgress": "Progress in this level",
+    "progressUnit": "Progress unit",
+    "progressUnits": {
+      "percent": "%",
+      "xp": "XP"
+    },
+    "levelProgressPlaceholder": {
+      "percent": "e.g. 37.5",
+      "xp": "XP already earned"
+    },
     "targetLevel": "Target level",
     "targetLevelPlaceholder": "e.g. 500",
     "xpPerHour": "XP per hour",
     "xpPerHourPlaceholder": "from the Session panel",
     "activeBonuses": "Bonuses on right now (already in your XP per hour)",
+    "baseRate": "Without the checked bonuses (×{{multiplier}}), your XP per hour would be {{xp, integer}}.",
     "atrasadosTarget": "Late Joiner Boost target",
     "atrasadosTargetSimulate": "Late Joiner Boost target (to simulate)",
     "atrasadosTargetPlaceholder": "level of #1,000 in the ranking",
@@ -142,6 +152,7 @@
       "currentLevel": "Enter your current level.",
       "targetLevel": "The target level must be higher than the current one.",
       "xpInLevel": "The XP within the level is more than Lv {{level, integer}} requires ({{xp, integer}}).",
+      "levelPercent": "The level percentage must be below 100%.",
       "xpPerHour": "Enter your XP per hour.",
       "atrasadosTarget": "Enter the Late Joiner Boost target level."
     },

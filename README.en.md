@@ -48,12 +48,12 @@ See how much XP is left until a level and how long it takes at your current pace
 
 - **Inputs:**
   - who is leveling up (trainer or pokemon);
-  - current level and the XP already earned in it;
+  - current level and the progress within it, in % (as the game shows it) or in XP;
   - target level;
   - XP per hour (from the game's **Session** panel);
   - the bonuses that are already on.
 - **Result:** the time until the target level, the XP left, how much is left for the next level, and the **"What if I turn on one more bonus?"** table.
-- **Bonuses:** they multiply, as in the game. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon.
+- **Bonuses:** they multiply, as in the game. With any bonus checked, the site shows your XP per hour without them. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon.
 - **Late Joiner Boost:** calculated in stretches, ×500 up to level 3,000 and ×10 up to the target level.
 
 The time assumes your XP per hour stays the same until the end. Since it goes up when you move to higher hunts, the real time tends to be shorter.

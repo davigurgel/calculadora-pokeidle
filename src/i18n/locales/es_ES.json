@@ -119,12 +119,22 @@
     },
     "currentLevel": "Nivel actual",
     "currentLevelPlaceholder": "ej.: 397",
-    "xpInLevel": "XP ya hecho en este nivel",
+    "levelProgress": "Progreso en este nivel",
+    "progressUnit": "Unidad del progreso",
+    "progressUnits": {
+      "percent": "%",
+      "xp": "XP"
+    },
+    "levelProgressPlaceholder": {
+      "percent": "ej.: 37,5",
+      "xp": "XP ya hecho"
+    },
     "targetLevel": "Nivel deseado",
     "targetLevelPlaceholder": "ej.: 500",
     "xpPerHour": "XP por hora",
     "xpPerHourPlaceholder": "del panel Sesión",
     "activeBonuses": "Bonos activos ahora (ya están en tu XP por hora)",
+    "baseRate": "Sin los bonos marcados (×{{multiplier}}), tu XP por hora sería {{xp, integer}}.",
     "atrasadosTarget": "Objetivo del Boost de los Rezagados",
     "atrasadosTargetSimulate": "Objetivo del Boost de los Rezagados (para simular)",
     "atrasadosTargetPlaceholder": "nivel del 1000.º del ranking",
@@ -142,6 +152,7 @@
       "currentLevel": "Indica el nivel actual.",
       "targetLevel": "El nivel deseado tiene que ser mayor que el actual.",
       "xpInLevel": "El XP dentro del nivel supera lo que pide el Nv {{level, integer}} ({{xp, integer}}).",
+      "levelPercent": "El porcentaje del nivel debe ser menor que 100%.",
       "xpPerHour": "Indica tu XP por hora.",
       "atrasadosTarget": "Indica el nivel objetivo del Boost de los Rezagados."
     },

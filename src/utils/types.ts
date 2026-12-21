@@ -102,10 +102,14 @@ export type XpBonus = {
   appliesTo: XpTarget[];
 };
 
+// Como o progresso dentro do nível é informado: em % (o que o jogo mostra) ou em XP.
+export type ProgressUnit = 'percent' | 'xp';
+
 export type XpFormValues = {
   target: XpTarget;
   currentLevel: string;
-  xpInLevel: string;
+  levelProgress: string;
+  progressUnit: ProgressUnit;
   targetLevel: string;
   xpPerHour: string;
   atrasadosTarget: string;
@@ -115,7 +119,8 @@ export type XpFormValues = {
 export type XpInput = {
   target: XpTarget;
   currentLevel: number;
-  xpInLevel: number;
+  levelProgress: number;
+  progressUnit: ProgressUnit;
   targetLevel: number;
   xpPerHour: number;
   atrasadosTarget: number;
@@ -137,10 +142,13 @@ export type XpPlan = {
   xpToNextLevel: number;
   hoursToNextLevel: number;
   atrasadosActive: boolean;
+  // Produto dos bônus ligados agora (o Atrasados entra com o multiplicador do nível atual).
+  activeMultiplier: number;
+  baseXpPerHour: number;
   whatIf: WhatIf[];
 };
 
-export type XpErrorReason = 'currentLevel' | 'targetLevel' | 'xpInLevel' | 'xpPerHour' | 'atrasadosTarget';
+export type XpErrorReason = 'currentLevel' | 'targetLevel' | 'xpInLevel' | 'levelPercent' | 'xpPerHour' | 'atrasadosTarget';
 
 // Os utils não escrevem texto: o erro diz o motivo, e a tela traduz (xp.errors.<reason>).
 export type XpError = {

@@ -48,12 +48,12 @@ Mira cuánto XP falta hasta un nivel y cuánto tiempo lleva a tu ritmo actual.
 
 - **Datos:**
   - quién va a subir (entrenador o pokemon);
-  - nivel actual y el XP ya hecho dentro de él;
+  - nivel actual y el progreso dentro de él, en % (como lo muestra el juego) o en XP;
   - nivel deseado;
   - XP por hora (del panel **Sesión** del juego);
   - los bonos que ya están activos.
 - **Resultado:** el tiempo hasta el nivel deseado, el XP que falta, cuánto falta para el próximo nivel y la tabla **"¿Y si activo un bono más?"**.
-- **Bonos:** se multiplican, como en el juego. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon.
+- **Bonos:** se multiplican, como en el juego. Con algún bono marcado, el sitio muestra tu XP por hora sin ellos. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon.
 - **Boost de los Rezagados:** se calcula por tramos, ×500 hasta el nivel 3000 y ×10 hasta el nivel objetivo.
 
 El tiempo supone que el XP por hora se mantiene igual hasta el final. Como sube cuando cambias a hunts más altas, el tiempo real tiende a ser menor.
