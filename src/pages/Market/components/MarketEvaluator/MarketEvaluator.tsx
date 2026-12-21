@@ -116,7 +116,7 @@ const MarketEvaluator = () => {
           <h3 className={styles.subheading}>{t('market.top.heading', { name: pokemon.name })}</h3>
           <p className={styles.note}>{t(pokemon.shiny ? 'market.top.introShiny' : 'market.top.intro')}</p>
           <div className={styles.estimates}>
-            {topSales.map(({ currency, sale }) => <TopSale key={currency} currency={currency} sale={sale} />)}
+            {topSales.map(({ currency, sale }) => <TopSale key={currency} currency={currency} sale={sale} shiny={pokemon.shiny} />)}
           </div>
         </div>
       )}

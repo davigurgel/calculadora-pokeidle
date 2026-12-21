@@ -11,6 +11,7 @@ import styles from './TopSale.module.css';
 type TopSaleProps = {
   currency: Currency;
   sale: MarketSale | null;
+  shiny: boolean; // a ficha é shiny: a venda procurada era só entre os shiny
 };
 
 const STATS: Stat[] = ['HP', 'ATK', 'DEF', 'SP.ATK', 'SP.DEF', 'SPD'];
@@ -20,14 +21,14 @@ const isPokemonType = (value: string): value is PokemonType => (POKEMON_TYPES as
 const show = (value: number | null, locale: string) => (value === null ? '–' : value.toLocaleString(locale));
 
 // A venda mais cara numa moeda, com a ficha do pokemon que foi vendido: preço, data, nível, nota, TMs e os stats.
-const TopSale = ({ currency, sale }: TopSaleProps) => {
+const TopSale = ({ currency, sale, shiny }: TopSaleProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const currencyName = t(`market.currency.${currency}`);
   return (
     <div className={styles.card}>
       <p className={styles.label}>{t(`market.result.in_${currency}`)}</p>
-      {!sale && <p className={styles.muted}>{t('market.top.none', { currency: currencyName })}</p>}
+      {!sale && <p className={styles.muted}>{t(shiny ? 'market.top.noneShiny' : 'market.top.none', { currency: currencyName })}</p>}
       {sale && (
         <>
           <p className={styles.price}>{formatShortPrice(sale.price, locale)} {currencyName}</p>

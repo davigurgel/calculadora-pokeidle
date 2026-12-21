@@ -46,7 +46,7 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
     return (
       <div className={styles.card}>
         {title}
-        <p className={styles.muted}>{t('market.result.noSales', { name, currency: currencyName })}</p>
+        <p className={styles.muted}>{t(shiny ? 'market.result.noSalesShiny' : 'market.result.noSales', { name, currency: currencyName })}</p>
       </div>
     );
   }

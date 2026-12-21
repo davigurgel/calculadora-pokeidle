@@ -65,6 +65,7 @@ const renderAll = (): string => {
       <TeamPage />
       <MarketPage />
       <MarketEstimate currency="coins" estimate={null} name="Gengar" shiny={false} listing={null} />
+      <MarketEstimate currency="gems" estimate={null} name="Gengar" shiny listing={null} />
       {(['weighted', 'species'] as const).map((method) => (
         <MarketEstimate
           key={method} currency="gems" name="Gengar" shiny={false} listing={300}
@@ -78,9 +79,11 @@ const renderAll = (): string => {
           }}
         />
       ))}
-      <TopSale currency="coins" sale={null} />
+      <TopSale currency="coins" sale={null} shiny={false} />
+      <TopSale currency="gems" sale={null} shiny />
       <TopSale
         currency="gems"
+        shiny
         sale={{
           id: 1, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 300, currency: 'gems', price: 1800, shiny: true,
           grade: 5.2, ivTotal: 150, potency: 2, quality: 1.3, zMove: 'Ghost', aoe: true,
