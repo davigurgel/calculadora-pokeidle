@@ -1,3 +1,4 @@
+import { priceFamily } from './family';
 import { GEM_FLOOR_MAX, speciesKey } from './market';
 import type {
   Currency, FragmentKind, FragmentSale, ListingVerdict, MarketData, MarketSale, Pokemon, PriceEstimate, PriceQuery, PriceRange,
@@ -18,6 +19,22 @@ const ascending = (first: number, second: number): number => first - second;
 
 export const median = (values: number[]): number => quantile([...values].sort(ascending), 0.5);
 
+export type Weighted = { value: number; weight: number };
+
+// O valor onde o peso acumulado passa da fração pedida: a mediana ponderada é a fração 0,5.
+// Como na mediana comum, um valor absurdo não puxa o resultado.
+export const weightedQuantile = (items: Weighted[], fraction: number): number => {
+  const sorted = items.filter((item) => item.weight > 0).sort((first, second) => first.value - second.value);
+  const total = sorted.reduce((sum, item) => sum + item.weight, 0);
+  if (total === 0) return NaN;
+  let accumulated = 0;
+  for (const item of sorted) {
+    accumulated += item.weight;
+    if (accumulated >= fraction * total) return item.value;
+  }
+  return sorted[sorted.length - 1].value;
+};
+
 // Venda 8× acima ou abaixo da mediana do grupo é erro de digitação ou acerto entre amigos.
 export const OUTLIER_FACTOR = 8;
 
@@ -32,30 +49,16 @@ const rangeOf = (prices: number[]): PriceRange => {
   return { median: quantile(sorted, 0.5), low: quantile(sorted, 0.25), high: quantile(sorted, 0.75) };
 };
 
-// ---------- Vendas bem parecidas ----------
+// "2026-12-20 17:56" em dias, para medir a idade de uma venda.
+const saleDay = (date: string): number => Date.parse(`${date.slice(0, 10)}T${date.slice(11, 16) || '00:00'}:00Z`) / 86_400_000;
 
-// Com pelo menos 3 vendas assim, o preço sai direto delas.
-export const MIN_COMPARABLES = 3;
-export const CLOSE_GRADE_GAP = 0.15;
-export const CLOSE_LEVEL_RATIO = 1.5;
+// ---------- Curva do mercado ----------
 
-const isClose = (sale: MarketSale, query: PriceQuery): boolean => {
-  if (query.potency !== null && sale.potency !== query.potency) return false;
-  if (query.grade !== null && Math.abs(sale.grade - query.grade) > CLOSE_GRADE_GAP) return false;
-  const ratio = sale.level / query.level;
-  return ratio <= CLOSE_LEVEL_RATIO && ratio >= 1 / CLOSE_LEVEL_RATIO;
-};
-
-// ---------- Modelo ----------
-
-// Sem vendas bem parecidas, o preço vem de um modelo ajustado em todas as vendas do mesmo mercado
-// (Coins, Gemas ou shiny): quanto a nota, o nível e a potência mudam o preço, e quanto a espécie
-// costuma valer a mais ou a menos. A nota já resume os stats de nascimento (IV, qualidade, potência);
-// o nível conta à parte, com um peso extra acima do Nv 150. Tudo em escala de log: +0,5 de nota
-// multiplica o preço, não soma.
+// Quanto o mercado paga por nota, nível e potência, ajustado em todas as vendas do mesmo mercado
+// (Coins, Gemas ou shiny), em escala de log: +0,5 de nota multiplica o preço, não soma. A nota já resume
+// os stats de nascimento (IV, qualidade, potência); o nível conta à parte, com peso extra acima do Nv 150.
 export const MIN_MODEL_SALES = 20;
 const RIDGE = 1; // segura os pesos quando há poucas vendas de uma potência
-const SPECIES_SHRINK = 2; // espécie com 1 ou 2 vendas puxa pouco o preço
 
 const features = (level: number, grade: number, potency: number): number[] => [
   1,
@@ -91,18 +94,12 @@ const solve = (matrix: number[][], vector: number[]): number[] => {
   return rows.map((row, index) => (Math.abs(row[index]) < 1e-12 ? 0 : row[size] / row[index]));
 };
 
-type SpeciesOffset = { sum: number; count: number };
-
-export type PriceModel = {
-  weights: number[];
-  offsets: Map<string, SpeciesOffset>;
-  spreadLow: number; // quanto as vendas costumam ficar abaixo do previsto (log)
-  spreadHigh: number;
-};
-
 const saleFeatures = (sale: MarketSale): number[] => features(sale.level, sale.grade, sale.potency);
 
-export const fitModel = (sales: MarketSale[]): PriceModel | null => {
+const queryFeatures = (query: PriceQuery): number[] => features(query.level, query.grade ?? 0, query.potency ?? 1);
+
+// Os pesos da curva; null com poucas vendas para ajustar.
+export const fitCurve = (sales: MarketSale[]): number[] | null => {
   if (sales.length < MIN_MODEL_SALES) return null;
   const size = features(1, 0, 1).length;
   const matrix = Array.from({ length: size }, () => new Array<number>(size).fill(0));
@@ -118,48 +115,175 @@ export const fitModel = (sales: MarketSale[]): PriceModel | null => {
     });
   });
   for (let index = 1; index < size; index += 1) matrix[index][index] += RIDGE;
-  const weights = solve(matrix, vector);
-
-  const offsets = new Map<string, SpeciesOffset>();
-  sales.forEach((sale) => {
-    const key = speciesKey(sale.species);
-    const offset = offsets.get(key) ?? { sum: 0, count: 0 };
-    offset.sum += Math.log(sale.price) - dot(weights, saleFeatures(sale));
-    offset.count += 1;
-    offsets.set(key, offset);
-  });
-  const residuals = sales.map((sale) => {
-    const offset = offsets.get(speciesKey(sale.species)) as SpeciesOffset;
-    return Math.log(sale.price) - dot(weights, saleFeatures(sale)) - offset.sum / (offset.count + SPECIES_SHRINK);
-  }).sort(ascending);
-  return { weights, offsets, spreadLow: quantile(residuals, 0.25), spreadHigh: quantile(residuals, 0.75) };
+  return solve(matrix, vector);
 };
 
-export const predict = (model: PriceModel, query: PriceQuery): PriceRange | null => {
-  const offset = model.offsets.get(speciesKey(query.species));
-  if (!offset) return null;
-  const center = dot(model.weights, features(query.level, query.grade ?? 0, query.potency ?? 1))
-    + offset.sum / (offset.count + SPECIES_SHRINK);
-  return {
-    median: Math.exp(center),
-    low: Math.exp(center + model.spreadLow),
-    high: Math.exp(center + model.spreadHigh),
-  };
+// ---------- Pesos ----------
+
+// Cada venda do mercado conta para o preço, com um peso: a mesma espécie pesa tudo, a mesma família
+// (cadeia evolutiva) bem menos, e as outras espécies quase nada, só para completar a conta. Dentro disso,
+// pesam mais as de nota e nível parecidos, a mesma potência e as mais recentes.
+export const WEIGHTS = {
+  sameSpecies: 1,
+  sameFamily: 0.5,
+  otherSpecies: 0.005,
+  gradeScale: 0.4, // a 0,4 de nota, o peso cai para ~60%; a 0,8, para ~14%
+  levelScale: Math.log(2), // o dobro ou a metade do nível: ~60%
+  otherPotency: 0.5,
+  halfLifeDays: 7, // venda de uma semana atrás vale metade
 };
 
-// Cada mercado (Coins, Gemas, shiny) tem o seu modelo; o ajuste é refeito só quando as vendas mudam.
-const modelCache = new WeakMap<MarketSale[], Map<string, PriceModel | null>>();
+type MarketPoint = {
+  sale: MarketSale;
+  species: string;
+  family: string;
+  day: number;
+  residual: number; // quanto a venda saiu acima (+) ou abaixo (−) da curva, em log
+};
+
+type QueryPoint = {
+  species: string;
+  family: string;
+  grade: number | null;
+  level: number;
+  potency: number | null;
+};
+
+const bell = (distance: number, scale: number): number => Math.exp(-0.5 * (distance / scale) ** 2);
+
+// Só nota e nível: o quanto a venda se parece com o pokemon, de 0 a 1.
+const likeness = (point: MarketPoint, query: QueryPoint): number => {
+  const grade = query.grade === null ? 1 : bell(point.sale.grade - query.grade, WEIGHTS.gradeScale);
+  return grade * bell(Math.log(point.sale.level / query.level), WEIGHTS.levelScale);
+};
+
+const weightOf = (point: MarketPoint, query: QueryPoint, newestDay: number): number => {
+  const kinship = point.species === query.species
+    ? WEIGHTS.sameSpecies
+    : point.family === query.family ? WEIGHTS.sameFamily : WEIGHTS.otherSpecies;
+  const potency = query.potency === null || point.sale.potency === query.potency ? 1 : WEIGHTS.otherPotency;
+  const age = 0.5 ** ((newestDay - point.day) / WEIGHTS.halfLifeDays);
+  return kinship * likeness(point, query) * potency * age;
+};
+
+// ---------- Mercado ----------
+
+// Correção de tendência: o erro mediano das vendas dos últimos 7 dias, cada uma precificada só com as
+// vendas anteriores a ela. Se o mercado anda subindo, a conta corrige para cima.
+export const TREND_DAYS = 7;
+export const TREND_SAMPLE = 300; // as vendas mais recentes conferidas, para a conta não pesar
+export const MIN_TREND_CHECKS = 30;
+
+type Market = {
+  curve: number[];
+  points: MarketPoint[];
+  newestDay: number;
+  correction: number; // em log; 0 quando não há vendas suficientes para medir
+  spreadLow: number; // largura típica da faixa no mercado inteiro, em log, abaixo e acima do meio
+  spreadHigh: number;
+};
+
+// Abaixo disso de semelhança (ex.: nenhuma venda da família a menos de ~0,7 de nota), o preço vem
+// mais da curva do que de vendas parecidas, e a página avisa.
+export const DISTANT_LIKENESS = 0.25;
+
+// Com poucas vendas pesando, os quartis pulam muito: uma venda cara sozinha vira o teto da faixa.
+// Abaixo disso, a largura da faixa vai se aproximando da largura típica do mercado.
+export const SPREAD_PRIOR = 8;
 
 // As vendas que contam como preço de verdade nesse mercado: em Gemas sem shiny, o piso fica de fora.
 const marketSales = (sales: MarketSale[], currency: Currency, shiny: boolean): MarketSale[] =>
   sales.filter((sale) => sale.currency === currency && sale.shiny === shiny
     && !(currency === 'gems' && !shiny && sale.price <= GEM_FLOOR_MAX));
 
-const modelFor = (sales: MarketSale[], currency: Currency, shiny: boolean): PriceModel | null => {
-  const cached = modelCache.get(sales) ?? new Map<string, PriceModel | null>();
-  modelCache.set(sales, cached);
+const pointQuery = (sale: MarketSale): QueryPoint => ({
+  species: speciesKey(sale.species), family: priceFamily(sale.species), grade: sale.grade, level: sale.level, potency: sale.potency,
+});
+
+// effective: quantas vendas "valem" os pesos juntos ((Σpeso)² ÷ Σpeso²): 2 vendas que pesam tudo valem 2.
+// closest: a semelhança (nota e nível) da venda da espécie ou da família mais parecida, de 0 a 1.
+type Residuals = {
+  low: number;
+  middle: number;
+  high: number;
+  effective: number;
+  closest: number;
+  species: number;
+  family: number;
+};
+
+// A mediana e os quartis ponderados de quanto as vendas saíram acima ou abaixo da curva.
+// null quando não há nenhuma venda da espécie nem da família: outras espécies sozinhas não dão preço.
+const weightedResiduals = (points: MarketPoint[], query: QueryPoint, newestDay: number): Residuals | null => {
+  let species = 0;
+  let family = 0;
+  let closest = 0;
+  const items = points.map((point) => {
+    if (point.species === query.species) species += 1;
+    else if (point.family === query.family) family += 1;
+    if (point.family === query.family || point.species === query.species) closest = Math.max(closest, likeness(point, query));
+    return { value: point.residual, weight: weightOf(point, query, newestDay) };
+  });
+  if (species + family === 0) return null;
+  const total = items.reduce((sum, item) => sum + item.weight, 0);
+  const squares = items.reduce((sum, item) => sum + item.weight ** 2, 0);
+  return {
+    low: weightedQuantile(items, 0.25),
+    middle: weightedQuantile(items, 0.5),
+    high: weightedQuantile(items, 0.75),
+    effective: squares > 0 ? total ** 2 / squares : 0,
+    closest,
+    species,
+    family,
+  };
+};
+
+const measureTrend = (points: MarketPoint[], curve: number[], newestDay: number): number => {
+  const recent = points
+    .filter((point) => newestDay - point.day <= TREND_DAYS)
+    .sort((first, second) => second.day - first.day)
+    .slice(0, TREND_SAMPLE);
+  const errors = recent.flatMap((target) => {
+    const earlier = points.filter((point) => point.day < target.day);
+    const residuals = weightedResiduals(earlier, pointQuery(target.sale), target.day);
+    if (!residuals) return [];
+    const predicted = dot(curve, saleFeatures(target.sale)) + residuals.middle;
+    return [Math.log(target.sale.price) - predicted];
+  });
+  return errors.length >= MIN_TREND_CHECKS ? median(errors) : 0;
+};
+
+const buildMarket = (sales: MarketSale[]): Market | null => {
+  const curve = fitCurve(sales);
+  if (!curve) return null;
+  const points = sales.map((sale) => ({
+    sale,
+    species: speciesKey(sale.species),
+    family: priceFamily(sale.species),
+    day: saleDay(sale.date),
+    residual: Math.log(sale.price) - dot(curve, saleFeatures(sale)),
+  }));
+  const newestDay = points.reduce((newest, point) => Math.max(newest, point.day), -Infinity);
+  const residuals = points.map((point) => point.residual).sort(ascending);
+  const middle = quantile(residuals, 0.5);
+  return {
+    curve,
+    points,
+    newestDay,
+    correction: measureTrend(points, curve, newestDay),
+    spreadLow: middle - quantile(residuals, 0.25),
+    spreadHigh: quantile(residuals, 0.75) - middle,
+  };
+};
+
+// Cada mercado (Coins, Gemas, shiny) é montado uma vez e refeito só quando as vendas mudam.
+const marketCache = new WeakMap<MarketSale[], Map<string, Market | null>>();
+
+const marketFor = (sales: MarketSale[], currency: Currency, shiny: boolean): Market | null => {
+  const cached = marketCache.get(sales) ?? new Map<string, Market | null>();
+  marketCache.set(sales, cached);
   const key = `${currency}-${shiny}`;
-  if (!cached.has(key)) cached.set(key, fitModel(marketSales(sales, currency, shiny)));
+  if (!cached.has(key)) cached.set(key, buildMarket(marketSales(sales, currency, shiny)));
   return cached.get(key) ?? null;
 };
 
@@ -179,43 +303,55 @@ const TM_KINDS: FragmentKind[] = ['zMove', 'aoe'];
 
 // ---------- Preço ----------
 
-// Preço numa moeda: das vendas bem parecidas quando há 3 ou mais; senão, do modelo. Coins e Gemas
-// nunca se misturam. Cada TM da ficha soma 10 peças pelo preço do fragmento nesta moeda.
+// Preço numa moeda: a curva do mercado no ponto do pokemon, mais o quanto as vendas parecidas saíram
+// acima ou abaixo dela (mediana ponderada), mais a correção de tendência. A faixa são os quartis
+// ponderados. Coins e Gemas nunca se misturam. Cada TM da ficha soma 10 peças pelo preço do fragmento.
 export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Currency): PriceEstimate | null => {
   const key = speciesKey(query.species);
+  const family = priceFamily(query.species);
   const species = data.sales.filter((sale) => sale.currency === currency && sale.shiny === query.shiny
     && speciesKey(sale.species) === key);
-  if (species.length === 0) return null;
   const splitsFloor = currency === 'gems' && !query.shiny;
   const floor = splitsFloor ? species.filter((sale) => sale.price <= GEM_FLOOR_MAX) : [];
   const priced = splitsFloor ? species.filter((sale) => sale.price > GEM_FLOOR_MAX) : species;
 
-  const close = trimOutliers(priced.filter((sale) => isClose(sale, query)).map((sale) => sale.price));
-  const model = modelFor(data.sales, currency, query.shiny);
-  const predicted = model ? predict(model, query) : null;
+  const market = marketFor(data.sales, currency, query.shiny);
+  const residuals = market
+    ? weightedResiduals(market.points, { species: key, family, grade: query.grade, level: query.level, potency: query.potency },
+      market.newestDay)
+    : null;
   let base: PriceRange;
   let method: PriceEstimate['method'];
-  let count: number;
-  if (close.length >= MIN_COMPARABLES) {
-    base = rangeOf(close);
-    method = 'close';
-    count = close.length;
-  } else if (predicted && priced.length > 0) {
-    base = predicted;
-    method = 'model';
-    count = priced.length;
+  let speciesCount: number;
+  let familyCount = 0;
+  let correction: number | null = null;
+  let distant = false;
+  if (market && residuals) {
+    const center = dot(market.curve, queryFeatures(query)) + market.correction + residuals.middle;
+    const blend = (local: number, typical: number) =>
+      (residuals.effective * local + SPREAD_PRIOR * typical) / (residuals.effective + SPREAD_PRIOR);
+    base = {
+      median: Math.exp(center),
+      low: Math.exp(center - blend(residuals.middle - residuals.low, market.spreadLow)),
+      high: Math.exp(center + blend(residuals.high - residuals.middle, market.spreadHigh)),
+    };
+    method = 'weighted';
+    speciesCount = residuals.species;
+    familyCount = residuals.family;
+    correction = market.correction !== 0 ? Math.exp(market.correction) : null;
+    distant = residuals.closest < DISTANT_LIKENESS;
   } else {
-    // Mercado pequeno demais para o modelo, ou a espécie só vendeu no piso.
+    // Mercado pequeno demais para a curva, ou a espécie só vendeu no piso.
     const prices = trimOutliers((priced.length > 0 ? priced : floor).map((sale) => sale.price));
+    if (prices.length === 0) return null;
     base = rangeOf(prices);
     method = 'species';
-    count = prices.length;
+    speciesCount = prices.length;
   }
 
-  const wanted = TM_KINDS.filter((kind) => query[kind]);
   const tms: TmValue[] = [];
   const missingTms: FragmentKind[] = [];
-  wanted.forEach((kind) => {
+  TM_KINDS.filter((kind) => query[kind]).forEach((kind) => {
     const fragment = fragmentPrice(data.fragments, kind, currency);
     if (!fragment) {
       missingTms.push(kind);
@@ -224,18 +360,23 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     tms.push({ kind, fragmentPrice: fragment.median, total: fragment.median * FRAGMENTS_PER_TM, count: fragment.count });
   });
   const extra = tms.reduce((sum, tm) => sum + tm.total, 0);
+  const related = market ? market.points.filter((point) => point.species === key || point.family === family) : [];
+  const dates = [...species, ...related.map((point) => point.sale)].map((sale) => sale.date).sort();
 
   return {
     currency,
     method,
-    count,
+    speciesCount,
+    familyCount,
+    correction,
+    distant,
     median: base.median + extra,
     low: base.low + extra,
     high: base.high + extra,
     base,
     tms,
     missingTms,
-    lastSale: species.map((sale) => sale.date).sort().reverse()[0],
+    lastSale: dates[dates.length - 1],
     floor: floor.length > 0 && priced.length > 0 ? { count: floor.length, median: median(floor.map((sale) => sale.price)) } : null,
   };
 };
@@ -263,4 +404,29 @@ export const listingVerdict = (price: number, estimate: PriceEstimate): ListingV
   if (price < estimate.low) return 'cheap';
   if (price > estimate.high) return 'expensive';
   return 'fair';
+};
+
+// ---------- Teste contra vendas passadas ----------
+
+export const ACCURACY_RATIO = 1.33; // "acertou" é ficar a até 25% do preço pago (×0,75 a ×1,33)
+
+export type Backtest = { checked: number; hits: number };
+
+// Precifica cada venda do mercado com todas as outras (sem ela) e conta em quantas o preço ficou a até
+// 25% do que foi pago. A curva é a do mercado inteiro: refazê-la a cada venda não muda quase nada.
+export const backtest = (sales: MarketSale[], currency: Currency, shiny: boolean): Backtest => {
+  const market = marketFor(sales, currency, shiny);
+  if (!market) return { checked: 0, hits: 0 };
+  let checked = 0;
+  let hits = 0;
+  market.points.forEach((target) => {
+    const others = market.points.filter((point) => point !== target);
+    const residuals = weightedResiduals(others, pointQuery(target.sale), market.newestDay);
+    if (!residuals) return;
+    const predicted = dot(market.curve, saleFeatures(target.sale)) + market.correction + residuals.middle;
+    const ratio = target.sale.price / Math.exp(predicted);
+    checked += 1;
+    if (ratio <= ACCURACY_RATIO && ratio >= 1 / ACCURACY_RATIO) hits += 1;
+  });
+  return { checked, hits };
 };

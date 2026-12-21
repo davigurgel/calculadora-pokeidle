@@ -85,7 +85,11 @@ Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: pa
 - **Limpeza:** ficam de fora as trocas entre contas da mesma pessoa (vendedor e comprador com o mesmo começo de nick, ou um nick dentro do outro) e as vendas em Coins abaixo de 1M, que são ouro passado de mão, não preço.
 - **Nicks:** servem só para achar essas trocas, no próprio navegador, e são descartados na leitura. Não são guardados nem enviados.
 - **Avaliar:** cole a ficha e veja, em Coins e em Gemas, o preço provável, a faixa onde ficou a metade delas (de 25% a 75%) e quanto você recebe depois da comissão (15% em Coins; em Gemas, 13% até 500, 10% até 5.000 e 7,5% acima, por faixa), com o valor do saque em dólar. Com o preço de um anúncio (ex.: 24M, 1,5B), o site diz se está barato, no preço ou caro.
-- **Preço:** com 3 ou mais vendas bem parecidas (mesma espécie, shiny e potência, nota até 0,15 de diferença e nível até 1,5× acima ou abaixo), o preço é a mediana delas. Sem isso, entra um modelo ajustado em todas as vendas do mesmo mercado (Coins, Gemas ou shiny): ele aprende quanto a nota, o nível e a potência mudam o preço e quanto a espécie costuma valer a mais ou a menos. A nota já resume os stats de nascimento (IV, qualidade, potência e shiny); o nível conta à parte, com peso extra acima do Nv 150. Assim, um shiny de nota alta não sai pelo preço dos de nota baixa da mesma espécie. Vendas 8× acima ou abaixo da mediana ficam de fora.
+- **Preço:** toda venda do mesmo mercado (Coins, Gemas ou shiny) entra na conta, em três passos.
+  - **Curva do mercado:** quanto o mercado paga por nota, nível e potência, ajustada em todas as vendas. A nota já resume os stats de nascimento (IV, qualidade, potência e shiny); o nível conta à parte, com peso extra acima do Nv 150.
+  - **Vendas pesadas:** de cada venda entra só o quanto ela saiu acima ou abaixo da curva, com um peso. A mesma espécie pesa tudo, a mesma família (cadeia evolutiva, com Outland e Mega à parte) metade, e as outras espécies quase nada. Pesam mais as de nota e nível parecidos, da mesma potência e as mais recentes (venda de uma semana atrás vale metade). O preço é a mediana ponderada, e a faixa provável são os quartis; com poucas vendas pesando, a faixa se aproxima da largura típica do mercado.
+  - **Correção de tendência:** cada venda dos últimos 7 dias é precificada só com as anteriores, e o erro mediano é descontado.
+  - Quando nenhuma venda da espécie ou da família tem nota e nível perto, o site avisa que o preço é mais incerto. Com menos de 20 vendas no mercado, vale a mediana da espécie.
 - **Z-Move e AoE:** cada TM da ficha soma 10 fragmentos pelo preço mediano do fragmento na mesma moeda (10 peças fazem um TM). Sem venda do fragmento naquela moeda, o site avisa. As vendas da Tabela de preços não dizem quem tinha TM.
 - **Gemas sem shiny:** os preços variam muito para o mesmo pokemon, então o site avisa que o valor é só referência.
 - **Piso em Gemas:** muita gente vende pokemon comum por até 5 Gemas. Essas vendas são contadas à parte, para não derrubar o preço de quem vende de verdade.
@@ -130,7 +134,9 @@ Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: pa
         ├── meta.ts      # título, descrição e prévia do link de cada idioma (o vite.config.ts gera en/ e es/)
         ├── theme.ts     # temas do site, escolha salva e o tema do sistema
         ├── market.ts    # .csv da Tabela de preços (pokemon e fragmentos), Outland e limpeza
-        ├── pricing.ts   # preço: vendas bem parecidas, modelo por nota, nível e potência, e o valor dos TMs
+        ├── family.ts    # família de preço: cadeia evolutiva, com Outland e Mega à parte
+        ├── evolutionChains.ts # cadeia evolutiva de cada espécie (do PokeAPI)
+        ├── pricing.ts   # preço: curva do mercado, vendas pesadas, correção de tendência e o valor dos TMs
         ├── marketStorage.ts # vendas e fragmentos salvos no navegador, sem os nicks
         ├── commission.ts # comissão do Mercado e o valor do saque das Gemas
         ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar

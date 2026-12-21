@@ -412,35 +412,35 @@
     "result": {
       "in_coins": "In Coins",
       "in_gems": "In Gems",
-      "range": "Half of the sales were between {{low}} and {{high}}",
+      "range": "Likely range: {{low}} to {{high}}",
       "receivesCoins": "You get ~{{net}} (15% commission)",
       "receivesGems": "You get ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
       "few": "Few sales: use it as a reference, not as an exact price.",
       "floor": "Another {{count, integer}} went for up to {{max}} Gems: the floor of buyers who take anything cheap.",
       "noSales": "No {{name}} sales in {{currency}} among the loaded sales.",
-      "cheap": "At {{price}}, it is cheap: below the range of half the sales.",
-      "fair": "At {{price}}, it is fairly priced: within the range of half the sales.",
-      "expensive": "At {{price}}, it is expensive: above the range of half the sales.",
-      "basis_one": "{{count, integer}} sale: {{method}} · last on {{date}}",
-      "basis_other": "{{count, integer}} sales: {{method}} · last on {{date}}",
+      "cheap": "At {{price}}, it is cheap: below the likely range.",
+      "fair": "At {{price}}, it is fairly priced: within the likely range.",
+      "expensive": "At {{price}}, it is expensive: above the likely range.",
       "base": "Pokemon without TM: ~{{price}}",
       "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Z-Move Fragment) = {{total}}",
       "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
       "missingZMove": "No Z-Move Fragment sales in {{currency}}: the Z-Move was left out. Load the Fragments tab .csv.",
       "missingAoe": "No AoE TM Disk Piece sales in {{currency}}: the AoE was left out. Load the Fragments tab .csv.",
       "tmNote": "Each TM is worth 10 fragments. Price table sales don't say who had a TM, so the price without TM comes from sales that may include some.",
-      "gemsSpread": "In Gems, non-shiny pokemon sell for very different prices: use it as a reference."
+      "gemsSpread": "In Gems, non-shiny pokemon sell for very different prices: use it as a reference.",
+      "basis": "Species sales: {{species, integer}} · family: {{family, integer}} · last on {{date}}",
+      "correction": "Trend correction: {{percent}} (the calculation error on the last 7 days of sales)",
+      "distant": "No sales of the species or family with a score and level close to these: the price comes more from the market curve and may be further off."
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gems"
     },
     "worth": "Worth ~{{price}} {{currency}}",
-    "worthTitle": "Median of {{count, integer}} similar sales (Market tab)",
+    "worthTitle": "Estimated from {{count, integer}} sales of the species (Market tab)",
     "method": {
-      "close": "same potency, close score and level",
-      "model": "sales of the species, with the price adjusted by score, level and potency",
-      "species": "sales of the species, unadjusted (few sales in the market)"
+      "weighted": "Every market sale counts, with more weight for the same species and family, similar score and level, same potency and more recent sales. Score, level and potency adjust the price.",
+      "species": "Few sales in the market: it is the median of the species, unadjusted."
     }
   }
 }

@@ -27,7 +27,7 @@ const MarketWorth = ({ pokemon, level, zMove, aoe }: MarketWorthProps) => {
   );
   if (!estimate) return null;
   return (
-    <p className={styles.worth} title={t('market.worthTitle', { count: estimate.count })}>
+    <p className={styles.worth} title={t('market.worthTitle', { count: estimate.speciesCount })}>
       {t('market.worth', {
         price: formatShortPrice(estimate.median, locale),
         currency: t(CURRENCY_KEYS[estimate.currency]),

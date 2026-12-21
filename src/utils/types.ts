@@ -310,9 +310,9 @@ export type MarketImport =
   }
   | { ok: false; reason: 'empty' | 'header' };
 
-// Como o preço saiu: das vendas bem parecidas, do modelo (que ajusta por nota, nível e potência)
-// ou, com poucas vendas no mercado inteiro, da mediana da espécie.
-export type PriceMethod = 'close' | 'model' | 'species';
+// Como o preço saiu: da curva do mercado com as vendas pesadas pela semelhança ou, com poucas
+// vendas no mercado inteiro, da mediana da espécie.
+export type PriceMethod = 'weighted' | 'species';
 
 export type PriceQuery = {
   species: string;
@@ -341,7 +341,10 @@ export type PriceRange = {
 export type PriceEstimate = PriceRange & {
   currency: Currency;
   method: PriceMethod;
-  count: number;
+  speciesCount: number; // vendas da mesma espécie
+  familyCount: number; // vendas das outras espécies da família (cadeia evolutiva)
+  correction: number | null; // correção de tendência aplicada (1,1 = +10%); null sem correção
+  distant: boolean; // nenhuma venda da espécie ou da família com nota e nível perto: preço mais incerto
   lastSale: string;
   base: PriceRange; // o pokemon sem TM
   tms: TmValue[];

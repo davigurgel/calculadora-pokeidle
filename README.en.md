@@ -85,7 +85,11 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
 - **Cleanup:** trades between accounts of the same person (seller and buyer with the same nick start, or one nick inside the other) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
 - **Nicks:** they're only used to find those trades, in the browser itself, and are discarded on reading. They're neither stored nor sent.
 - **Price a pokemon:** paste the sheet and see, in Coins and in Gems, the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars. With a listing price (e.g. 24M, 1.5B), the site says whether it is cheap, fair or expensive.
-- **Price:** with 3 or more very similar sales (same species, shiny and potency, score within 0.15 and level within 1.5× up or down), the price is their median. Otherwise a model fitted on all sales of the same market (Coins, Gems or shiny) is used: it learns how much score, level and potency change the price and how much the species tends to be worth above or below. The score already sums up the birth stats (IV, quality, potency and shiny); level counts separately, with extra weight above Lv 150. So a high-score shiny isn't priced like the low-score ones of the same species. Sales 8× above or below the median are left out.
+- **Price:** every sale in the same market (Coins, Gems or shiny) counts, in three steps.
+  - **Market curve:** how much the market pays for score, level and potency, fitted on all sales. The score already sums up the birth stats (IV, quality, potency and shiny); level counts separately, with extra weight above Lv 150.
+  - **Weighted sales:** each sale only contributes how far above or below the curve it sold, with a weight. The same species weighs fully, the same family (evolution chain, with Outland and Mega apart) half, and other species almost nothing. Sales with similar score and level, the same potency and more recent ones weigh more (a sale from a week ago counts half). The price is the weighted median, and the likely range is the quartiles; with few sales weighing in, the range moves toward the market's typical width.
+  - **Trend correction:** each sale from the last 7 days is priced only from earlier ones, and the median error is taken off.
+  - When no sale of the species or family has a close score and level, the site warns that the price is less certain. With fewer than 20 sales in the market, the species median is used.
 - **Z-Move and AoE:** each TM on the sheet adds 10 fragments at the fragment's median price in the same currency (10 pieces make a TM). With no fragment sales in that currency, the site warns. Price table sales don't say who had a TM.
 - **Non-shiny Gems:** prices vary a lot for the same pokemon, so the site warns the value is only a reference.
 - **Gems floor:** many players sell common pokemon for up to 5 Gems. Those sales are counted separately, so they don't drag down the price of real sellers.
@@ -130,7 +134,9 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
         ├── meta.ts      # title, description and link preview for each language (vite.config.ts generates en/ and es/)
         ├── theme.ts     # site themes, saved choice and the system theme
         ├── market.ts    # Price table .csv (pokemon and fragments), Outland and cleanup
-        ├── pricing.ts   # price: very similar sales, model by score, level and potency, and TM value
+        ├── family.ts    # price family: evolution chain, with Outland and Mega apart
+        ├── evolutionChains.ts # evolution chain of each species (from PokeAPI)
+        ├── pricing.ts   # price: market curve, weighted sales, trend correction and TM value
         ├── marketStorage.ts # sales and fragments saved in the browser, without nicks
         ├── commission.ts # Market commission and the Gems withdrawal value
         ├── share.ts     # home link in the open language and the route: system share sheet or copy

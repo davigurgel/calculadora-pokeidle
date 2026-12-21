@@ -85,7 +85,11 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
 - **Limpieza:** quedan fuera los intercambios entre cuentas de la misma persona (vendedor y comprador con el mismo comienzo de nick, o un nick dentro del otro) y las ventas en Coins por debajo de 1M, que son oro pasando de mano, no precio.
 - **Nicks:** solo sirven para encontrar esos intercambios, en el propio navegador, y se descartan al leer. No se guardan ni se envían.
 - **Tasar:** pega la ficha y mira, en Coins y en Gemas, el precio probable, la franja donde quedó la mitad de ellas (del 25% al 75%) y cuánto recibes tras la comisión (15% en Coins; en Gemas, 13% hasta 500, 10% hasta 5.000 y 7,5% por encima, por tramo), con el valor del retiro en dólares. Con el precio de un anuncio (ej.: 24M, 1,5B), el sitio dice si está barato, en precio o caro.
-- **Precio:** con 3 o más ventas muy parecidas (misma especie, shiny y potencia, nota a menos de 0,15 y nivel hasta 1,5× por encima o por debajo), el precio es su mediana. Si no, entra un modelo ajustado con todas las ventas del mismo mercado (Coins, Gemas o shiny): aprende cuánto cambian el precio la nota, el nivel y la potencia, y cuánto suele valer la especie por encima o por debajo. La nota ya resume los stats de nacimiento (IV, calidad, potencia y shiny); el nivel cuenta aparte, con peso extra por encima del Nv 150. Así, un shiny de nota alta no sale al precio de los de nota baja de la misma especie. Las ventas 8× por encima o por debajo de la mediana quedan fuera.
+- **Precio:** toda venta del mismo mercado (Coins, Gemas o shiny) entra en la cuenta, en tres pasos.
+  - **Curva del mercado:** cuánto paga el mercado por nota, nivel y potencia, ajustada con todas las ventas. La nota ya resume los stats de nacimiento (IV, calidad, potencia y shiny); el nivel cuenta aparte, con peso extra por encima del Nv 150.
+  - **Ventas ponderadas:** de cada venta entra solo cuánto salió por encima o por debajo de la curva, con un peso. La misma especie pesa todo, la misma familia (cadena evolutiva, con Outland y Mega aparte) la mitad, y las otras especies casi nada. Pesan más las de nota y nivel parecidos, la misma potencia y las más recientes (una venta de hace una semana vale la mitad). El precio es la mediana ponderada, y la franja probable son los cuartiles; con pocas ventas pesando, la franja se acerca al ancho típico del mercado.
+  - **Corrección de tendencia:** cada venta de los últimos 7 días se tasa solo con las anteriores, y se descuenta el error mediano.
+  - Cuando ninguna venta de la especie o de la familia tiene nota y nivel cercanos, el sitio avisa que el precio es más incierto. Con menos de 20 ventas en el mercado, vale la mediana de la especie.
 - **Z-Move y AoE:** cada TM de la ficha suma 10 fragmentos al precio mediano del fragmento en la misma moneda (10 piezas hacen un TM). Sin ventas del fragmento en esa moneda, el sitio avisa. Las ventas de la Tabla de precios no dicen quién tenía TM.
 - **Gemas sin shiny:** los precios varían mucho para el mismo pokemon, así que el sitio avisa que el valor es solo una referencia.
 - **Piso en Gemas:** mucha gente vende pokemon común por hasta 5 Gemas. Esas ventas se cuentan aparte, para no hundir el precio de quien vende de verdad.
@@ -130,7 +134,9 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
         ├── meta.ts      # título, descripción y vista previa del enlace de cada idioma (vite.config.ts genera en/ y es/)
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
         ├── market.ts    # .csv de la Tabla de precios (pokemon y fragmentos), Outland y limpieza
-        ├── pricing.ts   # precio: ventas muy parecidas, modelo por nota, nivel y potencia, y el valor de los TMs
+        ├── family.ts    # familia de precio: cadena evolutiva, con Outland y Mega aparte
+        ├── evolutionChains.ts # cadena evolutiva de cada especie (del PokeAPI)
+        ├── pricing.ts   # precio: curva del mercado, ventas ponderadas, corrección de tendencia y el valor de los TMs
         ├── marketStorage.ts # ventas y fragmentos guardados en el navegador, sin los nicks
         ├── commission.ts # comisión del Mercado y el valor del retiro de las Gemas
         ├── share.ts     # enlace de inicio en el idioma abierto y el camino: ventana del sistema o copiar

@@ -60,11 +60,11 @@ const renderAll = (): string => {
       <TeamPage />
       <MarketPage />
       <MarketEstimate currency="coins" estimate={null} name="Gengar" shiny={false} listing={null} />
-      {(['close', 'model', 'species'] as const).map((method) => (
+      {(['weighted', 'species'] as const).map((method) => (
         <MarketEstimate
           key={method} currency="gems" name="Gengar" shiny={false} listing={300}
           estimate={{
-            currency: 'gems', method, count: 2, median: 1750, low: 1700, high: 1780, lastSale: '2026-12-20 10:00',
+            currency: 'gems', method, speciesCount: 2, familyCount: 3, correction: 1.12, distant: true, median: 1750, low: 1700, high: 1780, lastSale: '2026-12-20 10:00',
             base: { median: 250, low: 200, high: 280 },
             tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3 }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1 }],
             missingTms: ['zMove', 'aoe'],

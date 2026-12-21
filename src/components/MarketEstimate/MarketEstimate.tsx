@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../i18n/useLocale';
 import { gemsToUsd, sellerReceives } from '../../utils/commission';
 import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../utils/market';
-import { FRAGMENTS_PER_TM, MIN_COMPARABLES, listingVerdict } from '../../utils/pricing';
+import { FRAGMENTS_PER_TM, listingVerdict } from '../../utils/pricing';
 import type { Currency, FragmentKind, PriceEstimate } from '../../utils/types';
 import styles from './MarketEstimate.module.css';
 
@@ -19,6 +19,9 @@ const VERDICT_CLASSES = {
   fair: styles.fair,
   expensive: styles.expensive,
 };
+
+// Com menos vendas que isso, a mediana da espécie é só uma pista.
+const FEW_SALES = 3;
 
 const TM_KEYS = { zMove: 'market.result.tmZMove', aoe: 'market.result.tmAoe' } as const satisfies Record<FragmentKind, string>;
 const MISSING_KEYS = {
@@ -75,14 +78,23 @@ const MarketEstimate = ({ currency, estimate, name, shiny, listing }: MarketEsti
       {verdict && listing !== null && (
         <p className={`${styles.verdict} ${VERDICT_CLASSES[verdict]}`}>{t(`market.result.${verdict}`, { price: short(listing) })}</p>
       )}
+      {estimate.distant && <p className={styles.warning}>{t('market.result.distant')}</p>}
+      <p className={styles.muted}>{t(`market.method.${estimate.method}`)}</p>
       <p className={styles.muted}>
         {t('market.result.basis', {
-          count: estimate.count,
-          method: t(`market.method.${estimate.method}`),
+          species: estimate.speciesCount,
+          family: estimate.familyCount,
           date: formatSaleDate(estimate.lastSale, locale),
         })}
       </p>
-      {estimate.method === 'species' && estimate.count < MIN_COMPARABLES && <p className={styles.muted}>{t('market.result.few')}</p>}
+      {estimate.correction !== null && (
+        <p className={styles.muted}>
+          {t('market.result.correction', {
+            percent: (estimate.correction - 1).toLocaleString(locale, { style: 'percent', signDisplay: 'always', maximumFractionDigits: 0 }),
+          })}
+        </p>
+      )}
+      {estimate.method === 'species' && estimate.speciesCount < FEW_SALES && <p className={styles.muted}>{t('market.result.few')}</p>}
       {currency === 'gems' && !shiny && <p className={styles.muted}>{t('market.result.gemsSpread')}</p>}
       {estimate.floor && (
         <p className={styles.muted}>{t('market.result.floor', { count: estimate.floor.count, max: GEM_FLOOR_MAX })}</p>

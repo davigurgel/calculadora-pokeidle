@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MIN_MODEL_SALES, estimatePrice, fitModel, fragmentPrice, headlineEstimate, listingVerdict, median, predict,
+  MIN_MODEL_SALES, backtest, estimatePrice, fitCurve, fragmentPrice, headlineEstimate, listingVerdict, median, weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
 
@@ -26,6 +26,13 @@ const market = (sales: MarketSale[], fragments: FragmentSale[] = []): MarketData
 
 const query: PriceQuery = { species: 'Gengar', level: 300, shiny: false, potency: 1, grade: 4, zMove: false, aoe: false };
 
+// Vendas de outras espécies, para o mercado ter vendas suficientes para a curva (preço fixo de 25M).
+const filler = (count = MIN_MODEL_SALES): MarketSale[] => Array.from({ length: count }, (_, index) => sale({
+  species: ['Pidgey', 'Rattata', 'Spearow', 'Zubat'][index % 4],
+  grade: 3.5 + (index % 5) * 0.1,
+  level: 100 + 10 * (index % 3),
+}));
+
 // Mercado shiny de mentira em que cada ponto de nota multiplica o preço por 4 e o nível (20, 30 ou 40) não importa.
 const shinyMarket = (): MarketSale[] => {
   const species = ['Larvitar', 'Charmander', 'Eevee', 'Buizel'];
@@ -39,11 +46,43 @@ const shinyMarket = (): MarketSale[] => {
   })));
 };
 
-describe('vendas bem parecidas', () => {
-  it('com 3 ou mais, o preço sai direto delas', () => {
-    const sales = [20, 24, 30].map((millions) => sale({ price: millions * 1e6 }));
-    const estimate = estimatePrice(market([...sales, sale({ level: 2000, price: 500e6 })]), query, 'coins');
-    expect(estimate).toMatchObject({ method: 'close', count: 3, median: 24e6, low: 22e6, high: 27e6 });
+describe('mediana ponderada', () => {
+  it('segue o peso, não a quantidade', () => {
+    expect(weightedQuantile([{ value: 1, weight: 1 }, { value: 2, weight: 1 }, { value: 3, weight: 1 }], 0.5)).toBe(2);
+    expect(weightedQuantile([{ value: 1, weight: 5 }, { value: 2, weight: 1 }, { value: 100, weight: 1 }], 0.5)).toBe(1);
+    expect(weightedQuantile([], 0.5)).toBeNaN();
+  });
+
+  it('mediana comum não é média', () => {
+    expect(median([1, 2, 100])).toBe(2);
+  });
+});
+
+describe('preço pelas vendas pesadas', () => {
+  it('a mesma espécie pesa mais que as outras', () => {
+    const gengar = [20, 24, 30].map((millions) => sale({ price: millions * 1e6 }));
+    const others = filler().map((item) => ({ ...item, price: 200e6 }));
+    const estimate = estimatePrice(market([...gengar, ...others]), query, 'coins');
+    expect(estimate?.method).toBe('weighted');
+    expect(estimate?.speciesCount).toBe(3);
+    expect(estimate?.median).toBeGreaterThan(15e6);
+    expect(estimate?.median).toBeLessThan(40e6);
+  });
+
+  it('a família ajuda quando a espécie não tem vendas; outras espécies sozinhas, não', () => {
+    const tyranitar = [30, 32, 34].map((millions) => sale({ species: 'Tyranitar', grade: 4, price: millions * 1e6 }));
+    const data = market([...tyranitar, ...filler()]);
+    const larvitar = estimatePrice(data, { ...query, species: 'Larvitar' }, 'coins');
+    expect(larvitar).toMatchObject({ speciesCount: 0, familyCount: 3 });
+    expect(larvitar?.median).toBeGreaterThan(26e6);
+    expect(estimatePrice(data, { ...query, species: 'Mewtwo' }, 'coins')).toBeNull();
+  });
+
+  it('venda recente pesa mais que venda antiga', () => {
+    const old = [10, 10, 10].map((millions) => sale({ date: '2026-12-01 10:00', price: millions * 1e6 }));
+    const recent = [30, 30].map((millions) => sale({ date: '2026-12-20 10:00', price: millions * 1e6 }));
+    const filled = filler().map((item) => ({ ...item, date: '2026-12-10 10:00' }));
+    expect(estimatePrice(market([...old, ...recent, ...filled]), query, 'coins')?.median).toBeGreaterThan(20e6);
   });
 
   it('nunca mistura Coins com Gemas nem shiny com normal', () => {
@@ -55,44 +94,73 @@ describe('vendas bem parecidas', () => {
   it('em Gemas, conta o piso à parte', () => {
     const sales = [2, 3, 4, 200, 250, 300].map((price) => sale({ currency: 'gems', price }));
     const estimate = estimatePrice(market(sales), query, 'gems');
-    expect(estimate).toMatchObject({ median: 250, count: 3, floor: { count: 3, median: 3 } });
-  });
-
-  it('ignora preço absurdo', () => {
-    const sales = [20, 22, 24, 26, 5000].map((millions) => sale({ price: millions * 1e6 }));
-    expect(estimatePrice(market(sales), query, 'coins')?.count).toBe(4);
-  });
-});
-
-describe('modelo', () => {
-  it('precisa de vendas suficientes no mercado', () => {
-    expect(fitModel(shinyMarket().slice(0, MIN_MODEL_SALES - 1))).toBeNull();
-  });
-
-  it('aprende quanto a nota muda o preço', () => {
-    const model = fitModel(shinyMarket());
-    if (!model) throw new Error('sem modelo');
-    const shinyQuery = { ...query, species: 'Larvitar', shiny: true, level: 58 };
-    const low = predict(model, { ...shinyQuery, grade: 5 });
-    const high = predict(model, { ...shinyQuery, grade: 6 });
-    if (!low || !high) throw new Error('sem previsão');
-    expect(high.median / low.median).toBeGreaterThan(3);
-    expect(high.median / low.median).toBeLessThan(5);
-    expect(predict(model, { ...shinyQuery, species: 'Pikachu' })).toBeNull();
-  });
-
-  it('sem vendas bem parecidas, usa o modelo em vez de juntar notas diferentes', () => {
-    const estimate = estimatePrice(market(shinyMarket()), { ...query, species: 'Larvitar', shiny: true, level: 58, grade: 6.9 }, 'gems');
-    expect(estimate?.method).toBe('model');
-    // Larvitar nota 7 vendeu por 16.000; a mediana da espécie seria ~2.000.
-    expect(estimate?.median).toBeGreaterThan(8000);
-    expect(estimate?.low).toBeLessThan(estimate?.median as number);
-    expect(estimate?.high).toBeGreaterThan(estimate?.median as number);
+    expect(estimate).toMatchObject({ method: 'species', median: 250, speciesCount: 3, floor: { count: 3, median: 3 } });
   });
 
   it('com poucas vendas no mercado, usa a mediana da espécie', () => {
     const sales = [sale({ grade: 5 }), sale({ grade: 5.5, price: 30e6 })];
-    expect(estimatePrice(market(sales), query, 'coins')).toMatchObject({ method: 'species', count: 2 });
+    expect(estimatePrice(market(sales), query, 'coins')).toMatchObject({ method: 'species', speciesCount: 2 });
+  });
+});
+
+describe('curva do mercado', () => {
+  it('precisa de vendas suficientes', () => {
+    expect(fitCurve(shinyMarket().slice(0, MIN_MODEL_SALES - 1))).toBeNull();
+  });
+
+  it('aprende quanto a nota muda o preço, e não junta notas diferentes', () => {
+    const shinyQuery = { ...query, species: 'Larvitar', shiny: true, level: 30 };
+    const data = market(shinyMarket());
+    const low = estimatePrice(data, { ...shinyQuery, grade: 5 }, 'gems');
+    const high = estimatePrice(data, { ...shinyQuery, grade: 6.9 }, 'gems');
+    // Larvitar nota 5 vendeu por 1.000 e nota 7 por 16.000.
+    expect(low?.median).toBeLessThan(2000);
+    expect(high?.median).toBeGreaterThan(8000);
+    expect(high?.low).toBeLessThan(high?.median as number);
+    expect(high?.high).toBeGreaterThan(high?.median as number);
+  });
+
+  it('avisa quando nenhuma venda da espécie ou da família tem nota e nível perto', () => {
+    const data = market(shinyMarket());
+    const shinyQuery = { ...query, species: 'Larvitar', shiny: true, level: 30 };
+    expect(estimatePrice(data, { ...shinyQuery, grade: 6 }, 'gems')?.distant).toBe(false);
+    expect(estimatePrice(data, { ...shinyQuery, grade: 9.5 }, 'gems')?.distant).toBe(true);
+  });
+});
+
+describe('correção de tendência', () => {
+  // 40 vendas por dia, de 1 a 10 de dezembro, com o mercado inteiro pagando 10% a mais a cada dia:
+  // a conta, feita só com vendas anteriores, fica sempre um pouco abaixo.
+  const trending = (): MarketSale[] => Array.from({ length: 400 }, (_, index) => {
+    const day = 1 + Math.floor(index / 40);
+    return sale({
+      species: ['Pidgey', 'Rattata', 'Spearow', 'Zubat'][index % 4],
+      date: `2026-12-${String(day).padStart(2, '0')} ${String(index % 24).padStart(2, '0')}:00`,
+      grade: 3.5 + (index % 5) * 0.1,
+      price: Math.round(25e6 * 1.1 ** day),
+    });
+  });
+
+  it('corrige para cima quando as vendas recentes saem acima da conta', () => {
+    const estimate = estimatePrice(market(trending()), { ...query, species: 'Pidgey', level: 300 }, 'coins');
+    expect(estimate?.correction).toBeGreaterThan(1.1);
+  });
+
+  it('sem vendas suficientes para medir, não corrige', () => {
+    const estimate = estimatePrice(market([sale({}), ...filler()]), query, 'coins');
+    expect(estimate?.correction).toBeNull();
+  });
+});
+
+describe('teste contra vendas passadas', () => {
+  it('acerta quase tudo num mercado sem ruído', () => {
+    const result = backtest(shinyMarket(), 'gems', true);
+    expect(result.checked).toBe(24);
+    expect(result.hits / result.checked).toBeGreaterThan(0.6);
+  });
+
+  it('sem curva, não testa', () => {
+    expect(backtest([sale({})], 'coins', false)).toEqual({ checked: 0, hits: 0 });
   });
 });
 
@@ -135,9 +203,5 @@ describe('preço de cara e anúncio', () => {
     expect(listingVerdict(15e6, estimate)).toBe('cheap');
     expect(listingVerdict(24e6, estimate)).toBe('fair');
     expect(listingVerdict(40e6, estimate)).toBe('expensive');
-  });
-
-  it('mediana não é média', () => {
-    expect(median([1, 2, 100])).toBe(2);
   });
 });

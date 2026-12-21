@@ -422,36 +422,35 @@
     "result": {
       "in_coins": "En Coins",
       "in_gems": "En Gemas",
-      "range": "La mitad de las ventas quedó entre {{low}} y {{high}}",
+      "range": "Franja probable: de {{low}} a {{high}}",
       "receivesCoins": "Recibes ~{{net}} (comisión del 15%)",
       "receivesGems": "Recibes ~{{net}} Gemas (≈ US$ {{usd}} al retirar)",
       "few": "Pocas ventas: úsalo como referencia, no como precio exacto.",
       "floor": "Otras {{count, integer}} salieron por hasta {{max}} Gemas: es el piso de quien compra cualquier cosa barata.",
       "noSales": "Ninguna venta de {{name}} en {{currency}} entre las ventas cargadas.",
-      "cheap": "Por {{price}}, está barato: por debajo de la franja de la mitad de las ventas.",
-      "fair": "Por {{price}}, está en precio: dentro de la franja de la mitad de las ventas.",
-      "expensive": "Por {{price}}, está caro: por encima de la franja de la mitad de las ventas.",
-      "basis_one": "{{count, integer}} venta: {{method}} · última el {{date}}",
-      "basis_many": "{{count, integer}} ventas: {{method}} · última el {{date}}",
-      "basis_other": "{{count, integer}} ventas: {{method}} · última el {{date}}",
+      "cheap": "Por {{price}}, está barato: por debajo de la franja probable.",
+      "fair": "Por {{price}}, está en precio: dentro de la franja probable.",
+      "expensive": "Por {{price}}, está caro: por encima de la franja probable.",
       "base": "Pokemon sin TM: ~{{price}}",
       "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Fragmento de Z-Move) = {{total}}",
       "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
       "missingZMove": "Sin ventas de Fragmento de Z-Move en {{currency}}: el Z-Move quedó fuera de la cuenta. Carga el .csv de la pestaña Fragmentos.",
       "missingAoe": "Sin ventas de AoE TM Disk Piece en {{currency}}: el AoE quedó fuera de la cuenta. Carga el .csv de la pestaña Fragmentos.",
       "tmNote": "Cada TM vale 10 fragmentos. Las ventas de la Tabla de precios no dicen quién tenía TM, así que el precio sin TM viene de ventas que pueden incluir algunos.",
-      "gemsSpread": "En Gemas, los pokemon que no son shiny se venden a precios muy distintos: úsalo como referencia."
+      "gemsSpread": "En Gemas, los pokemon que no son shiny se venden a precios muy distintos: úsalo como referencia.",
+      "basis": "Ventas de la especie: {{species, integer}} · de la familia: {{family, integer}} · última el {{date}}",
+      "correction": "Corrección de tendencia: {{percent}} (el error del cálculo en las ventas de los últimos 7 días)",
+      "distant": "Ninguna venta de la especie o de la familia con nota y nivel cercanos a estos: el precio sale más de la curva del mercado y puede fallar más."
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gemas"
     },
     "worth": "Vale ~{{price}} {{currency}}",
-    "worthTitle": "Mediana de {{count, integer}} ventas parecidas (pestaña Mercado)",
+    "worthTitle": "Estimado con {{count, integer}} ventas de la especie (pestaña Mercado)",
     "method": {
-      "close": "misma potencia, nota y nivel cercanos",
-      "model": "ventas de la especie, con el precio ajustado por nota, nivel y potencia",
-      "species": "ventas de la especie, sin ajuste (pocas ventas en el mercado)"
+      "weighted": "Toda venta del mercado entra en la cuenta, con más peso para las de la misma especie y familia, de nota y nivel parecidos, la misma potencia y más recientes. Nota, nivel y potencia ajustan el precio.",
+      "species": "Pocas ventas en el mercado: es la mediana de la especie, sin ajuste."
     }
   }
 }
