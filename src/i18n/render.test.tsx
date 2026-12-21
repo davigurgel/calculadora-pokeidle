@@ -173,7 +173,7 @@ describe('telas traduzidas', () => {
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
     // As vendas de referência ficam lado a lado, uma coluna cada, com o stat por stat contra a ficha no nível dela.
-    expect(portuguese).toContain('Stat O seu Mais barata 500 Nv 100 · Nota 5,000 · P1 Mediano 1K Nv 300 · Nota 5,500 · P1 Mais cara 1,5K');
+    expect(portuguese).toContain('Stat O seu Mais barato 500 Nv 100 · Nota 5,000 · P1 Mediano 1K Nv 300 · Nota 5,500 · P1 Mais caro 1,5K');
     expect(portuguese).toContain('HP 5.694 17.082 O vendido +200% 5.694 Iguais 17.082 O vendido +200%');
     expect(portuguese).toContain('DEF 5.896 17.688 O vendido +200% 5.896 Iguais 1.965 O seu +200%');
     expect(portuguese).toContain('Com a nota e o nível do seu ~675 ~1K ~1,1K');

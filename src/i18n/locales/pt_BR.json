@@ -481,9 +481,9 @@
     "compare": {
       "heading": "Comparado com vendas de {{name}}",
       "only": "Única venda",
-      "cheapest": "Mais barata",
+      "cheapest": "Mais barato",
       "middle": "Mediano",
-      "priciest": "Mais cara",
+      "priciest": "Mais caro",
       "caption": "Os stats de cada vendido no Nv {{level, integer}} do seu; embaixo de cada valor, quem tem mais e quanto a mais",
       "stat": "Stat",
       "yours": "O seu",
