@@ -44,6 +44,12 @@ const roster = [
   entry(gengar.replace('Gengar (#94) — GHOST / POISON', 'Ancient Pupitar (#2010) — ROCK / DARK').replace('Shiny: sim', 'Shiny: não')),
 ];
 
+const gengarPokemon = (() => {
+  const pokemon = parseFicha(gengar);
+  if (!pokemon) throw new Error('ficha inválida');
+  return pokemon;
+})();
+
 const renderAll = (): string => {
   const { entries, bestIndex } = compare(
     [{ text: gengar, tag: '' }, { text: gengar.replace('Nível: 1,273', 'Nível: 1,000'), tag: 'alt' }],
@@ -69,11 +75,12 @@ const renderAll = (): string => {
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
       <TeamPage />
       <MarketPage />
-      <MarketEstimate currency="coins" estimate={null} name="Gengar" grade={null} level={1} shiny={false} />
-      <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny />
+      <MarketEstimate currency="coins" estimate={null} pokemon={{ ...gengarPokemon, shiny: false }} />
+      <MarketEstimate currency="gems" estimate={null} pokemon={gengarPokemon} />
       {([1, 3] as const).map((count) => (
         <MarketEstimate
-          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={count === 3}
+          key={count} currency="gems"
+          pokemon={{ ...gengarPokemon, grade: count === 3 ? 5.5 : null, level: 300, shiny: count === 3 }}
           estimate={{
             currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10), rule: count === 3 ? SHINY_GEMS_RULE : COINS_RULE,
             base: { median: 250, low: 200, high: 280 },
@@ -83,10 +90,14 @@ const renderAll = (): string => {
             floor: { count: 3, median: 4 },
             sales: [],
             references: [1, 2, 3].slice(0, count).map((id) => ({
-              id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 100 * id, currency: 'gems', price: 500 * id, shiny: false,
-              grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
+              id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: id === 2 ? 300 : 100 * id, currency: 'gems', price: 500 * id,
+              shiny: false, grade: 4.5 + id * 0.5, ivTotal: id === 2 ? 127 : 120, potency: 1, quality: id === 2 ? 1.461 : 1.2,
+              zMove: null, aoe: false,
               ivs: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
-              stats: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },
+              // A do meio igual à ficha em tudo; as outras, mais fraca e mais forte que ela.
+              stats: id === 2 ? { ...gengarPokemon.stats } : {
+                HP: 5694 * id, ATK: 5327, DEF: 5896 / id, 'SP.ATK': 8793 * id, 'SP.DEF': 6155, SPD: 7884,
+              },
               refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null }, refineTotal: 0,
             })),
           }}
@@ -161,6 +172,10 @@ describe('telas traduzidas', () => {
     const portuguese = await renderIn('pt-BR');
     expect(portuguese).toContain('Cadastre os seus pokemon');
     expect(portuguese).toContain('Nv 1.273');
+    // Cada venda de referência diz em que é melhor e em que é pior que a ficha.
+    expect(portuguese).toContain('Mais barata 500 Nv 100 · Nota 5,000 · P1 ▼ Pior que o seu em: nível, nota, qualidade e IV');
+    expect(portuguese).toContain('Do meio 1K Nv 300 · Nota 5,500 · P1 Parecido com o seu em tudo o que a ficha mostra.');
+    expect(portuguese).toContain('▲ Melhor que o seu em: nota, poder total, HP e SP.ATK ▼ Pior que o seu em: qualidade, IV e DEF');
     // Os fatores da conta vêm da regra do mercado: shiny em Gemas e o resto.
     expect(portuguese).toContain('cada ponto multiplica o preço por ~3,3');
     expect(portuguese).toContain('o preço fica ~3× maior');

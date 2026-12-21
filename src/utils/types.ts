@@ -43,6 +43,7 @@ export type Pokemon = {
   qualityRank: number | null; // "melhor que 74% dos nascimentos": 74
   ivTotal: number | null; // IV somado, de 6 a 192
   ivMax: number | null; // o máximo do IV somado que a ficha diz (192)
+  refineTotal: number | null; // soma da coluna Refino; null quando a ficha não traz a coluna
   ivs: Record<Stat, number> | null; // IV de cada stat, de 1 a 32
 };
 

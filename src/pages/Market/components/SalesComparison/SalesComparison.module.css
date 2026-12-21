@@ -49,23 +49,31 @@
   font-size: 0.85rem;
 }
 
-.tag {
-  margin-left: auto;
-  padding: 0 6px;
-  font-size: 0.78rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-small);
+/* Em que o vendido é melhor e em que é pior que o seu, uma linha para cada lado. */
+.versus {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
 }
 
-.better {
+.line {
+  display: block;
+}
+
+.betterMark,
+.worseMark {
+  display: inline-block;
+  width: 1.2em;
+  font-size: 0.75rem;
+}
+
+.betterMark {
   color: var(--gain);
 }
 
-.similar {
-  color: var(--muted);
-}
-
-.worse {
+.worseMark {
   color: var(--loss);
 }
 

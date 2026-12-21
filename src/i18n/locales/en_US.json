@@ -474,9 +474,20 @@
       "cheapest": "Cheapest",
       "middle": "Middle",
       "priciest": "Priciest",
-      "better": "your score: higher",
-      "similar": "your score: similar",
-      "worse": "your score: lower",
+      "better": "Better than yours in:",
+      "worse": "Worse than yours in:",
+      "same": "Similar to yours in everything the sheet shows.",
+      "and": "and",
+      "traits": {
+        "level": "level",
+        "grade": "score",
+        "potency": "potency",
+        "quality": "quality",
+        "ivTotal": "IV",
+        "refine": "refine",
+        "power": "total power",
+        "allStats": "all stats"
+      },
       "adjusted": "with your score and level: ~{{price}}"
     },
     "currency": {

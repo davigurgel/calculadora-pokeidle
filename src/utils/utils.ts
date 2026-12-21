@@ -147,14 +147,16 @@ export const parseFicha = (text: string): Pokemon | null => {
   const baseStats: Partial<Record<Stat, number>> = {};
   const ivs: Partial<Record<Stat, number>> = {};
   // Linha da tabela: | Stat | Base da espécie | IV | Stat atual |. A ficha de pokemon refinado traz
-  // a coluna Refino ("+1" ou "0") depois da base; ela já entra no stat atual, então só é pulada.
-  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|(?:\s*[+-]?\d+\s*\|)?\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
+  // a coluna Refino ("+1" ou "0") depois da base; ela já entra no stat atual, e só a soma é guardada.
+  const statPattern = /\|\s*(HP|ATK|DEF|SP\.ATK|SP\.DEF|SPD)\s*\|\s*(\d+)\s*\|(?:\s*([+-]?\d+)\s*\|)?\s*(\d+)\s*\|\s*([\d.,]+)\s*\|/g;
   let statMatch: RegExpExecArray | null;
+  let refineTotal: number | null = null;
   while ((statMatch = statPattern.exec(text))) {
     if (isStat(statMatch[1])) {
       baseStats[statMatch[1]] = parseNumber(statMatch[2]);
-      ivs[statMatch[1]] = Number(statMatch[3]);
-      stats[statMatch[1]] = parseNumber(statMatch[4]);
+      if (statMatch[3] !== undefined) refineTotal = (refineTotal ?? 0) + Number(statMatch[3]);
+      ivs[statMatch[1]] = Number(statMatch[4]);
+      stats[statMatch[1]] = parseNumber(statMatch[5]);
     }
   }
   if (!level || ALL_STATS.some((stat) => !(stat in stats))) return null;
@@ -188,6 +190,7 @@ export const parseFicha = (text: string): Pokemon | null => {
     ivTotal: ivTotalMatch ? Number(ivTotalMatch[1]) : null,
     ivMax: ivTotalMatch?.[2] ? Number(ivTotalMatch[2]) : null,
     ivs: ALL_STATS.every((stat) => stat in ivs) ? ivs as Record<Stat, number> : null,
+    refineTotal,
   };
 };
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COINS_RULE, SHINY_GEMS_RULE, adjustedPrice, estimatePrice, priceRule, ruleMultipliers, fragmentPrice, gradeComparison, median, onlyWithSales, referenceSales, topSale,
+  COINS_RULE, SHINY_GEMS_RULE, adjustedPrice, estimatePrice, priceRule, ruleMultipliers, fragmentPrice, median, onlyWithSales, referenceSales, topSale,
   weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
@@ -232,13 +232,6 @@ describe('comparação com as vendas da espécie', () => {
     const sales = [500, 100, 300, 200, 400].map((price) => sale({ price }));
     expect(referenceSales(sales).map((item) => item.price)).toEqual([100, 300, 500]);
     expect(referenceSales(sales.slice(0, 2)).map((item) => item.price)).toEqual([100, 500]);
-  });
-
-  it('compara a nota', () => {
-    expect(gradeComparison(5.945, 5.302)).toBe('better');
-    expect(gradeComparison(5.945, 6.0)).toBe('similar');
-    expect(gradeComparison(5.945, 6.217)).toBe('worse');
-    expect(gradeComparison(null, 6)).toBeNull();
   });
 
   it('o Larvitar sai pela mediana das três vendas ajustadas', () => {

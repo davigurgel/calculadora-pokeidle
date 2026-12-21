@@ -484,9 +484,20 @@
       "cheapest": "Más barata",
       "middle": "Del medio",
       "priciest": "Más cara",
-      "better": "nota del tuyo: mayor",
-      "similar": "nota del tuyo: parecida",
-      "worse": "nota del tuyo: menor",
+      "better": "Mejor que el tuyo en:",
+      "worse": "Peor que el tuyo en:",
+      "same": "Parecido al tuyo en todo lo que muestra la ficha.",
+      "and": "y",
+      "traits": {
+        "level": "nivel",
+        "grade": "nota",
+        "potency": "potencia",
+        "quality": "calidad",
+        "ivTotal": "IV",
+        "refine": "refinado",
+        "power": "poder total",
+        "allStats": "todos los stats"
+      },
       "adjusted": "con la nota y el nivel del tuyo: ~{{price}}"
     },
     "currency": {

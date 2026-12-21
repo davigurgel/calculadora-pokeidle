@@ -1,0 +1,30 @@
+# Charizard — ficha do PokeIdle
+
+## O pokemon
+
+- Espécie: Charizard (#6) — FIRE / FLYING
+- Shiny: sim
+- Nível: 3,191
+- Potência: P1 (sem bônus)
+- Qualidade: 1.093 (melhor que 42% dos nascimentos)
+- IV somado: 135 de 192
+- Nota da Calculadora: 5.952 de 10 (Forte)
+- Poder (⚔): 19,436
+- HP de combate: 170,004 (o HP do stat × 12)
+
+## Stats
+
+| Stat | Base da espécie | IV (1–32) | Stat atual (nível 3,191) |
+|---|---|---|---|
+| HP | 78 | 29 | 14,167 |
+| ATK | 84 | 25 | 13,774 |
+| DEF | 78 | 3 | 8,634 |
+| SP.ATK | 109 | 16 | 14,493 |
+| SP.DEF | 85 | 32 | 15,315 |
+| SPD | 100 | 30 | 16,667 |
+| Total | 534 | 135 | 83,050 |
+
+## TMs e Z-Move
+
+- Z-Move: nenhum (sem TM elemental)
+- TM AoE: sim — na hunt, todos os golpes deste pokemon acertam em área (11×11, centro no herói); no PvP cada golpe acerta um alvo só
