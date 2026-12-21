@@ -386,6 +386,7 @@
     "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar).",
     "trademark": "Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners and appear here only to identify each pokemon.",
     "unofficial": "Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The rules come from the game's wiki, and the values are estimates, with no guarantee.",
+    "privacy": "Privacy: the site doesn't collect data. Your list, theme and language are saved only in this browser. The hosting (Vercel) and the images (GitHub) receive the technical access data, such as the IP address.",
     "copyright": "© {{year}} Davi Gurgel. All rights reserved."
   }
 }

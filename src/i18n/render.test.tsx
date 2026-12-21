@@ -92,6 +92,7 @@ describe('telas traduzidas', () => {
     // O link do rodapé leva o texto da tradução.
     expect(portuguese).toMatch(/Imagens dos pokemon: PokeAPI ?,/);
     expect(portuguese).toContain('Variante de Outland: só é capturada na Outland');
+    expect(portuguese).toContain('Privacidade: o site não coleta dados.');
     expect(portuguese).toContain('© 2026 Davi Gurgel. Todos os direitos reservados.');
 
     const english = await renderIn('en-US');

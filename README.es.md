@@ -83,6 +83,7 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
 - El pie de página de todas las pestañas dice de dónde vienen las imágenes y lleva los avisos de abajo.
 - Pokémon y los nombres de los pokemon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc. Las imágenes pertenecen a sus dueños.
 - Sitio de fans, no oficial: no tiene relación con PokeIdle, Nintendo ni The Pokémon Company. Los valores son estimaciones, sin garantía.
+- **Privacidad:** el sitio no recoge datos. La lista, el tablero, el tema y el idioma se guardan solo en el navegador de quien lo usa. El alojamiento (Vercel) y las imágenes (GitHub) reciben los datos técnicos de acceso, como la IP.
 - **Licencia:** todos los derechos reservados. El código es público para leerlo, pero no se puede copiar, modificar ni publicar sin permiso. Mira el [LICENSE](LICENSE).
 
 ## Desarrollo
