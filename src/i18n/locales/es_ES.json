@@ -448,8 +448,7 @@
       "sameTms": "Para comparar: {{name}} con los mismos TMs salió por ~{{median}} (de {{low}} a {{high}}). Ventas: {{count, integer}}.",
       "gemsSpread": "En Gemas, los pokemon que no son shiny salen a precios muy distintos: úsalo como referencia.",
       "basis": "Ventas sin TM de la especie: {{species, integer}} · de la familia: {{family, integer}} · última el {{date}}",
-      "correction": "Corrección de tendencia: {{percent}} (el error del cálculo en las ventas de los últimos 7 días)",
-      "distant": "Ninguna venta de la especie o de la familia con nota y nivel cerca de estos: el precio viene más de la curva del mercado y puede fallar más."
+      "distant": "Ninguna venta de la propia especie: el precio viene de las otras especies de la familia y puede fallar más."
     },
     "top": {
       "heading": "Mayor venta de {{name}}",
@@ -478,7 +477,7 @@
       "better": "nota del tuyo: mayor",
       "similar": "nota del tuyo: parecida",
       "worse": "nota del tuyo: menor",
-      "closest": "El tuyo (nota {{grade}}, Nv {{level}}) queda más cerca de la venta de {{price}}. Por la comparación con esas ventas, sin TM vale ~{{median}}: cuanto mayor la nota, más caro, y las ventas de nota y nivel parecidos pesan más."
+      "adjusted": "con la nota y el nivel del tuyo: ~{{price}}"
     },
     "currency": {
       "coins": "Coins",
@@ -486,10 +485,7 @@
     },
     "worth": "Vale ~{{price}} {{currency}}",
     "worthTitle": "Estimado con {{count, integer}} ventas de la especie en los últimos 30 días (pestaña Mercado)",
-    "method": {
-      "weighted": "Cuentan las ventas sin TM de la familia, con más peso para las de la misma especie, de nota y nivel parecidos, de la misma potencia y más recientes. Nota, nivel y potencia ajustan el precio.",
-      "compared": "Pocas ventas en la familia: el precio sale de la comparación con las ventas de la especie, por la nota y el nivel."
-    }
+    "method": "Cada venta sin TM de la especie (y, con poco peso, de la familia) se lleva a la nota y el nivel del tuyo, y el precio es su mediana. Por las ventas reales: cada punto de nota multiplica el precio por ~1,8; hasta el Nv 400 el nivel casi no cambia el precio, y por encima cada vez que el nivel se duplica el precio queda ~3× mayor."
   },
   "types": {
     "label": "Tipos",

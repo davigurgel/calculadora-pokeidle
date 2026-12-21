@@ -69,7 +69,8 @@
   color: var(--loss);
 }
 
-.note {
-  margin: 6px 0 0;
+.adjusted {
+  flex-basis: 100%;
   font-size: 0.85rem;
+  color: var(--muted);
 }

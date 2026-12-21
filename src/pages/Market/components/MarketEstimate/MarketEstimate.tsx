@@ -63,9 +63,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing
       {title}
       <p className={styles.price}>~{short(estimate.median)}</p>
       <p className={styles.detail}>{t('market.result.range', { low: short(estimate.low), high: short(estimate.high) })}</p>
-      <SalesComparison
-        name={name} grade={grade} level={level} references={estimate.references} method={estimate.method} median={estimate.base.median}
-      />
+      <SalesComparison name={name} grade={grade} level={level} references={estimate.references} />
       {hasTms && (
         <div className={styles.calculation}>
           <p className={styles.calculationHeading}>{t('market.result.tmHeading')}</p>
@@ -121,7 +119,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing
         <p className={`${styles.verdict} ${VERDICT_CLASSES[verdict]}`}>{t(`market.result.${verdict}`, { price: short(listing) })}</p>
       )}
       {estimate.distant && <p className={styles.warning}>{t('market.result.distant')}</p>}
-      <p className={styles.muted}>{t(`market.method.${estimate.method}`)}</p>
+      <p className={styles.muted}>{t('market.method')}</p>
       <p className={styles.muted}>
         {t('market.result.basis', {
           species: estimate.speciesCount,
@@ -129,14 +127,7 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing
           date: formatSaleDate(estimate.lastSale, locale),
         })}
       </p>
-      {estimate.correction !== null && (
-        <p className={styles.muted}>
-          {t('market.result.correction', {
-            percent: (estimate.correction - 1).toLocaleString(locale, { style: 'percent', signDisplay: 'always', maximumFractionDigits: 0 }),
-          })}
-        </p>
-      )}
-      {estimate.method === 'compared' && estimate.speciesCount < FEW_SALES && <p className={styles.muted}>{t('market.result.few')}</p>}
+      {estimate.speciesCount < FEW_SALES && <p className={styles.muted}>{t('market.result.few')}</p>}
       {currency === 'gems' && !shiny && <p className={styles.muted}>{t('market.result.gemsSpread')}</p>}
       {estimate.floor && (
         <p className={styles.muted}>{t('market.result.floor', { count: estimate.floor.count, max: GEM_FLOOR_MAX })}</p>

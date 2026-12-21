@@ -438,8 +438,7 @@
       "sameTms": "To compare: {{name}} with the same TMs sold for ~{{median}} ({{low}} to {{high}}). Sales: {{count, integer}}.",
       "gemsSpread": "In Gems, non-shiny pokemon sell at very different prices: use it as a reference.",
       "basis": "Sales without TM of the species: {{species, integer}} · of the family: {{family, integer}} · latest on {{date}}",
-      "correction": "Trend correction: {{percent}} (the calculation's error on the last 7 days of sales)",
-      "distant": "No sale of the species or the family with a score and level close to these: the price leans more on the market curve and may be further off."
+      "distant": "No sale of the species itself: the price comes from the other species of the family and may be further off."
     },
     "top": {
       "heading": "Top sale of {{name}}",
@@ -468,7 +467,7 @@
       "better": "your score: higher",
       "similar": "your score: similar",
       "worse": "your score: lower",
-      "closest": "Yours (score {{grade}}, Lv {{level}}) is closest to the {{price}} sale. Compared with these sales, without TM it is worth ~{{median}}: the higher the score, the pricier, and sales with similar score and level weigh more."
+      "adjusted": "with your score and level: ~{{price}}"
     },
     "currency": {
       "coins": "Coins",
@@ -476,10 +475,7 @@
     },
     "worth": "Worth ~{{price}} {{currency}}",
     "worthTitle": "Estimated from {{count, integer}} sales of the species in the last 30 days (Market tab)",
-    "method": {
-      "weighted": "Sales without TM of the family count, with more weight for the same species, similar score and level, the same potency and more recent sales. Score, level and potency adjust the price.",
-      "compared": "Few sales in the family: the price comes from comparing with the species' sales, by score and level."
-    }
+    "method": "Each sale without TM of the species (and, with little weight, of the family) is brought to your score and level, and the price is their median. From real sales: each score point multiplies the price by ~1.8; up to Lv 400 the level barely changes the price, and above it each time the level doubles the price gets ~3× higher."
   },
   "types": {
     "label": "Types",

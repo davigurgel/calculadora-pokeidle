@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../../../i18n/useLocale';
 import { formatShortPrice } from '../../../../utils/market';
-import { closestSale, gradeComparison } from '../../../../utils/pricing';
-import type { MarketSale, PriceMethod } from '../../../../utils/types';
+import { adjustedPrice, gradeComparison } from '../../../../utils/pricing';
+import type { MarketSale } from '../../../../utils/types';
 import { formatGrade, gradeBand } from '../../../../utils/utils';
 import styles from './SalesComparison.module.css';
 
@@ -11,8 +11,6 @@ type SalesComparisonProps = {
   grade: number | null;
   level: number;
   references: MarketSale[];
-  method: PriceMethod;
-  median: number; // o preço sem TM que saiu da conta
 };
 
 // Nome de cada venda mostrada, pela quantidade: só uma, barata e cara, ou barata, do meio e cara.
@@ -25,13 +23,12 @@ const COMPARISON_CLASSES = {
 };
 
 // A ficha ao lado de vendas de verdade da espécie (a mais barata, a do meio e a mais cara), dizendo se a nota
-// dela é maior ou menor que a de cada uma; com poucas vendas, é dessa comparação que o preço sai.
-const SalesComparison = ({ name, grade, level, references, method, median }: SalesComparisonProps) => {
+// dela é maior ou menor que a de cada uma e quanto cada venda valeria com a nota e o nível da ficha.
+const SalesComparison = ({ name, grade, level, references }: SalesComparisonProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   if (references.length === 0) return null;
   const labels = LABELS[Math.min(references.length, 3) - 1];
-  const closest = closestSale(references, grade, level);
   return (
     <div className={styles.box}>
       <p className={styles.heading}>{t('market.compare.heading', { name })}</p>
@@ -52,20 +49,13 @@ const SalesComparison = ({ name, grade, level, references, method, median }: Sal
                 P{sale.potency}
               </span>
               {comparison && <span className={`${styles.tag} ${COMPARISON_CLASSES[comparison]}`}>{t(`market.compare.${comparison}`)}</span>}
+              <span className={styles.adjusted}>
+                {t('market.compare.adjusted', { price: formatShortPrice(adjustedPrice(sale, grade, level), locale) })}
+              </span>
             </li>
           );
         })}
       </ul>
-      {method === 'compared' && closest && grade !== null && (
-        <p className={styles.note}>
-          {t('market.compare.closest', {
-            grade: formatGrade(grade, locale),
-            level,
-            price: formatShortPrice(closest.price, locale),
-            median: formatShortPrice(median, locale),
-          })}
-        </p>
-      )}
     </div>
   );
 };

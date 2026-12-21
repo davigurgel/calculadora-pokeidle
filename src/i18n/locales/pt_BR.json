@@ -448,8 +448,7 @@
       "sameTms": "Para comparar: {{name}} com os mesmos TMs saiu por ~{{median}} (de {{low}} a {{high}}). Vendas: {{count, integer}}.",
       "gemsSpread": "Em Gemas, pokemon que não é shiny sai por preços muito diferentes: use como referência.",
       "basis": "Vendas sem TM da espécie: {{species, integer}} · da família: {{family, integer}} · última em {{date}}",
-      "correction": "Correção de tendência: {{percent}} (o erro do cálculo nas vendas dos últimos 7 dias)",
-      "distant": "Nenhuma venda da espécie ou da família com nota e nível perto destes: o preço vem mais da curva do mercado e pode errar mais."
+      "distant": "Nenhuma venda da própria espécie: o preço vem das outras espécies da família e pode errar mais."
     },
     "top": {
       "heading": "Maior venda de {{name}}",
@@ -478,7 +477,7 @@
       "better": "nota do seu: maior",
       "similar": "nota do seu: parecida",
       "worse": "nota do seu: menor",
-      "closest": "O seu (nota {{grade}}, Nv {{level}}) fica mais perto da venda de {{price}}. Pela comparação com essas vendas, sem TM ele vale ~{{median}}: quanto maior a nota, mais caro, e as vendas de nota e nível parecidos pesam mais."
+      "adjusted": "com a nota e o nível do seu: ~{{price}}"
     },
     "currency": {
       "coins": "Coins",
@@ -486,10 +485,7 @@
     },
     "worth": "Vale ~{{price}} {{currency}}",
     "worthTitle": "Estimado com {{count, integer}} vendas da espécie nos últimos 30 dias (aba Mercado)",
-    "method": {
-      "weighted": "Entram as vendas sem TM da família, com mais peso para as da mesma espécie, de nota e nível parecidos, da mesma potência e mais recentes. Nota, nível e potência ajustam o preço.",
-      "compared": "Poucas vendas na família: o preço sai da comparação com as vendas da espécie, pela nota e pelo nível."
-    }
+    "method": "Cada venda sem TM da espécie (e, com pouco peso, da família) é trazida para a nota e o nível do seu, e o preço é a mediana delas. Pelas vendas reais: cada ponto de nota multiplica o preço por ~1,8; até o Nv 400 o nível quase não muda o preço, e acima dele cada vez que o nível dobra o preço fica ~3× maior."
   },
   "types": {
     "label": "Tipos",

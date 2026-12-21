@@ -66,17 +66,17 @@ const renderAll = (): string => {
       <MarketPage />
       <MarketEstimate currency="coins" estimate={null} name="Gengar" grade={null} level={1} shiny={false} listing={null} />
       <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny listing={null} />
-      {(['weighted', 'compared'] as const).map((method) => (
+      {([1, 3] as const).map((count) => (
         <MarketEstimate
-          key={method} currency="gems" name="Gengar" grade={method === 'compared' ? 5.5 : null} level={300} shiny={false} listing={300}
+          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={false} listing={300}
           estimate={{
-            currency: 'gems', method, speciesCount: 2, familyCount: 3, correction: 1.12, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
+            currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
             base: { median: 250, low: 200, high: 280 },
-            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: method === 'weighted' }],
+            tms: [{ kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true }, { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: count === 1 }],
             missingTms: ['zMove', 'aoe'],
             sameTms: { median: 2000, low: 1800, high: 2200, count: 2 },
             floor: { count: 3, median: 4 },
-            references: [1, 2, 3].slice(0, method === 'compared' ? 3 : 1).map((id) => ({
+            references: [1, 2, 3].slice(0, count).map((id) => ({
               id, at: Date.UTC(2026, 11, 20, 10), species: 'Gengar', level: 100 * id, currency: 'gems', price: 500 * id, shiny: false,
               grade: 4.5 + id * 0.5, ivTotal: 120, potency: 1, quality: 1.2, zMove: null, aoe: false,
               ivs: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null },

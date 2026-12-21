@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MIN_MODEL_SALES, backtest, closestSale, comparePrice, estimatePrice, fitCurve, fragmentPrice, gradeComparison, headlineEstimate,
-  listingVerdict, median, referenceSales, topSale, weightedQuantile,
+  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, headlineEstimate, listingVerdict, median, referenceSales, topSale,
+  weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
 
@@ -41,25 +41,12 @@ const market = (sales: MarketSale[], fragments: FragmentSale[] = []): MarketData
 
 const query: PriceQuery = { species: 'Gengar', level: 300, shiny: false, potency: 1, grade: 4, zMove: false, aoe: false };
 
-// Vendas de outras espécies, para o mercado ter vendas suficientes para a curva (preço fixo de 25M).
-const filler = (count = MIN_MODEL_SALES): MarketSale[] => Array.from({ length: count }, (_, index) => sale({
+// Vendas de outras espécies, fora da família do Gengar (preço fixo de 25M).
+const filler = (count = 20): MarketSale[] => Array.from({ length: count }, (_, index) => sale({
   species: ['Pidgey', 'Rattata', 'Spearow', 'Zubat'][index % 4],
   grade: 3.5 + (index % 5) * 0.1,
   level: 100 + 10 * (index % 3),
 }));
-
-// Mercado shiny de mentira em que cada ponto de nota multiplica o preço por 4 e o nível (20, 30 ou 40) não importa.
-const shinyMarket = (): MarketSale[] => {
-  const species = ['Larvitar', 'Charmander', 'Eevee', 'Buizel'];
-  return species.flatMap((name, speciesIndex) => [4.5, 5, 5.5, 6, 6.5, 7].map((grade, gradeIndex) => sale({
-    species: name,
-    currency: 'gems',
-    shiny: true,
-    grade,
-    level: 20 + 10 * ((gradeIndex + speciesIndex) % 3),
-    price: Math.round(1000 * 4 ** (grade - 5) * (speciesIndex + 1)),
-  })));
-};
 
 describe('mediana ponderada', () => {
   it('segue o peso, não a quantidade', () => {
@@ -73,31 +60,60 @@ describe('mediana ponderada', () => {
   });
 });
 
-describe('preço pelas vendas pesadas', () => {
-  it('a mesma espécie pesa mais que as outras', () => {
+describe('ajuste pela nota e pelo nível', () => {
+  it('cada ponto de nota multiplica o preço por e^0,6', () => {
+    expect(adjustedPrice(sale({ price: 1000, grade: 5 }), 6, 300)).toBeCloseTo(1000 * Math.exp(0.6));
+    expect(adjustedPrice(sale({ price: 1000, grade: 5 }), 4, 300)).toBeCloseTo(1000 / Math.exp(0.6));
+  });
+
+  it('até o Nv 400 o nível não muda o preço; acima, dobrar o nível multiplica por 2^1,6', () => {
+    expect(adjustedPrice(sale({ price: 1000, level: 20 }), 4, 390)).toBeCloseTo(1000);
+    expect(adjustedPrice(sale({ price: 1000, level: 400 }), 4, 800)).toBeCloseTo(1000 * 2 ** 1.6);
+    expect(adjustedPrice(sale({ price: 1000, level: 1600 }), 4, 800)).toBeCloseTo(1000 / 2 ** 1.6);
+    expect(adjustedPrice(sale({ price: 1000, level: 800 }), 4, 100)).toBeCloseTo(1000 / 2 ** 1.6);
+  });
+
+  it('sem nota na ficha ou na venda, só o nível conta', () => {
+    expect(adjustedPrice(sale({ price: 1000, grade: 5 }), null, 300)).toBeCloseTo(1000);
+    expect(adjustedPrice(sale({ price: 1000, grade: 0 }), 6, 300)).toBeCloseTo(1000);
+  });
+});
+
+describe('preço pelas vendas ajustadas', () => {
+  it('é a mediana das vendas da espécie trazidas para a ficha', () => {
+    const sales = [sale({ price: 1000, grade: 3 }), sale({ price: 3000, grade: 4 }), sale({ price: 9000, grade: 5 })];
+    // Ajustadas para nota 4: ~549, 3.000 e ~4.939.
+    const estimate = estimatePrice(market(sales), query, 'coins');
+    expect(estimate).toMatchObject({ speciesCount: 3, familyCount: 0, distant: false, median: 3000 });
+    expect(estimate?.low).toBeLessThan(3000);
+    expect(estimate?.high).toBeGreaterThan(3000);
+  });
+
+  it('nota e nível maiores saem mais caros', () => {
+    const data = market([sale({ price: 1000, grade: 4, level: 300 })]);
+    expect(estimatePrice(data, { ...query, grade: 5 }, 'coins')?.median).toBe(Math.round(1000 * Math.exp(0.6)));
+    expect(estimatePrice(data, { ...query, level: 800 }, 'coins')?.median).toBe(Math.round(1000 * 2 ** 1.6));
+  });
+
+  it('a mesma espécie pesa mais que a família', () => {
     const gengar = [20, 24, 30].map((millions) => sale({ price: millions * 1e6 }));
-    const others = filler().map((item) => ({ ...item, price: 200e6 }));
-    const estimate = estimatePrice(market([...gengar, ...others]), query, 'coins');
-    expect(estimate?.method).toBe('weighted');
-    expect(estimate?.speciesCount).toBe(3);
-    expect(estimate?.median).toBeGreaterThan(15e6);
-    expect(estimate?.median).toBeLessThan(40e6);
+    const haunter = [200, 200, 200, 200, 200].map((millions) => sale({ species: 'Haunter', price: millions * 1e6 }));
+    const estimate = estimatePrice(market([...gengar, ...haunter, ...filler()]), query, 'coins');
+    expect(estimate).toMatchObject({ speciesCount: 3, familyCount: 5, median: 24e6 });
   });
 
   it('a família ajuda quando a espécie não tem vendas; outras espécies sozinhas, não', () => {
     const tyranitar = [30, 32, 34].map((millions) => sale({ species: 'Tyranitar', grade: 4, price: millions * 1e6 }));
     const data = market([...tyranitar, ...filler()]);
     const larvitar = estimatePrice(data, { ...query, species: 'Larvitar' }, 'coins');
-    expect(larvitar).toMatchObject({ speciesCount: 0, familyCount: 3 });
-    expect(larvitar?.median).toBeGreaterThan(26e6);
+    expect(larvitar).toMatchObject({ speciesCount: 0, familyCount: 3, distant: true, median: 32e6 });
     expect(estimatePrice(data, { ...query, species: 'Mewtwo' }, 'coins')).toBeNull();
   });
 
   it('venda recente pesa mais que venda antiga', () => {
     const old = [10, 10, 10].map((millions) => sale({ at: when('2026-12-01 10:00'), price: millions * 1e6 }));
     const recent = [30, 30].map((millions) => sale({ at: when('2026-12-20 10:00'), price: millions * 1e6 }));
-    const filled = filler().map((item) => ({ ...item, at: when('2026-12-10 10:00') }));
-    expect(estimatePrice(market([...old, ...recent, ...filled]), query, 'coins')?.median).toBeGreaterThan(20e6);
+    expect(estimatePrice(market([...old, ...recent]), query, 'coins')?.median).toBe(30e6);
   });
 
   it('nunca mistura Coins com Gemas nem shiny com normal', () => {
@@ -109,73 +125,9 @@ describe('preço pelas vendas pesadas', () => {
   it('em Gemas, conta o piso à parte', () => {
     const sales = [2, 3, 4, 200, 250, 300].map((price) => sale({ currency: 'gems', price }));
     const estimate = estimatePrice(market(sales), query, 'gems');
-    expect(estimate).toMatchObject({ method: 'compared', speciesCount: 3, floor: { count: 3, median: 3 } });
-  });
-
-  it('com poucas vendas no mercado, usa a mediana da espécie', () => {
-    const sales = [sale({ grade: 5 }), sale({ grade: 5.5, price: 30e6 })];
-    expect(estimatePrice(market(sales), query, 'coins')).toMatchObject({ method: 'compared', speciesCount: 2 });
-  });
-});
-
-describe('curva do mercado', () => {
-  it('precisa de vendas suficientes', () => {
-    expect(fitCurve(shinyMarket().slice(0, MIN_MODEL_SALES - 1))).toBeNull();
-  });
-
-  it('aprende quanto a nota muda o preço, e não junta notas diferentes', () => {
-    const shinyQuery = { ...query, species: 'Larvitar', shiny: true, level: 30 };
-    const data = market(shinyMarket());
-    const low = estimatePrice(data, { ...shinyQuery, grade: 5 }, 'gems');
-    const high = estimatePrice(data, { ...shinyQuery, grade: 6.9 }, 'gems');
-    // Larvitar nota 5 vendeu por 1.000 e nota 7 por 16.000.
-    expect(low?.median).toBeLessThan(2000);
-    expect(high?.median).toBeGreaterThan(8000);
-    expect(high?.low).toBeLessThan(high?.median as number);
-    expect(high?.high).toBeGreaterThan(high?.median as number);
-  });
-
-  it('avisa quando nenhuma venda da espécie ou da família tem nota e nível perto', () => {
-    const data = market(shinyMarket());
-    const shinyQuery = { ...query, species: 'Larvitar', shiny: true, level: 30 };
-    expect(estimatePrice(data, { ...shinyQuery, grade: 6 }, 'gems')?.distant).toBe(false);
-    expect(estimatePrice(data, { ...shinyQuery, grade: 9.5 }, 'gems')?.distant).toBe(true);
-  });
-});
-
-describe('correção de tendência', () => {
-  // 40 vendas por dia, de 1 a 10 de dezembro, com o mercado inteiro pagando 10% a mais a cada dia:
-  // a conta, feita só com vendas anteriores, fica sempre um pouco abaixo.
-  const trending = (): MarketSale[] => Array.from({ length: 400 }, (_, index) => {
-    const day = 1 + Math.floor(index / 40);
-    return sale({
-      species: ['Pidgey', 'Rattata', 'Spearow', 'Zubat'][index % 4],
-      at: when(`2026-12-${String(day).padStart(2, '0')} ${String(index % 24).padStart(2, '0')}:00`),
-      grade: 3.5 + (index % 5) * 0.1,
-      price: Math.round(25e6 * 1.1 ** day),
-    });
-  });
-
-  it('corrige para cima quando as vendas recentes saem acima da conta', () => {
-    const estimate = estimatePrice(market(trending()), { ...query, species: 'Pidgey', level: 300 }, 'coins');
-    expect(estimate?.correction).toBeGreaterThan(1.1);
-  });
-
-  it('sem vendas suficientes para medir, não corrige', () => {
-    const estimate = estimatePrice(market([sale({}), ...filler()]), query, 'coins');
-    expect(estimate?.correction).toBeNull();
-  });
-});
-
-describe('teste contra vendas passadas', () => {
-  it('acerta quase tudo num mercado sem ruído', () => {
-    const result = backtest(shinyMarket(), 'gems', true);
-    expect(result.checked).toBe(24);
-    expect(result.hits / result.checked).toBeGreaterThan(0.6);
-  });
-
-  it('sem curva, não testa', () => {
-    expect(backtest([sale({})], 'coins', false)).toEqual({ checked: 0, hits: 0 });
+    expect(estimate).toMatchObject({ speciesCount: 3, median: 250, floor: { count: 3, median: 3 } });
+    // Só vendas no piso: o piso é o preço.
+    expect(estimatePrice(market(sales.slice(0, 3)), query, 'gems')).toMatchObject({ median: 3, floor: null });
   });
 });
 
@@ -189,7 +141,7 @@ describe('TM', () => {
       { kind: 'zMove', fragmentPrice: 100, total: 1000, count: 3, onSheet: true },
       { kind: 'aoe', fragmentPrice: 50, total: 500, count: 1, onSheet: true },
     ]);
-    expect(estimate).toMatchObject({ median: 1750, low: 1705, high: 1805, missingTms: [] });
+    expect(estimate).toMatchObject({ median: 1750, low: 1700, high: 1800, missingTms: [] });
   });
 
   it('mostra quanto cada TM sobe o preço, mas só soma os da ficha', () => {
@@ -284,53 +236,25 @@ describe('comparação com as vendas da espécie', () => {
   ];
   const larvitarQuery: PriceQuery = { species: 'Larvitar', level: 58, shiny: true, potency: 1, grade: 5.945, zMove: false, aoe: false };
 
-  it('fica mais perto da venda de nota parecida', () => {
-    const range = comparePrice(larvitar, larvitarQuery) as { median: number; low: number; high: number };
-    expect(range.median).toBeGreaterThan(5000);
-    expect(range.median).toBeLessThan(21_780);
-    expect(range.high / range.low).toBeLessThan(4);
-  });
-
-  it('nota maior nunca sai mais barata', () => {
-    const cheaper = comparePrice(larvitar, { ...larvitarQuery, grade: 5.5 })?.median ?? 0;
-    const pricier = comparePrice(larvitar, { ...larvitarQuery, grade: 6.1 })?.median ?? 0;
-    expect(pricier).toBeGreaterThan(cheaper);
-    // Vendas em que a nota maior saiu mais barata não viram reta ao contrário.
-    const upsideDown = [sale({ grade: 5, price: 900 }), sale({ grade: 6, price: 100 })];
-    expect(comparePrice(upsideDown, { ...query, grade: 6 })?.median).toBe(comparePrice(upsideDown, { ...query, grade: 5 })?.median);
-  });
-
-  it('não passa de 2× a venda mais cara nem da metade da mais barata', () => {
-    expect(comparePrice(larvitar, { ...larvitarQuery, grade: 9.5 })?.median).toBeLessThanOrEqual(43_560);
-    expect(comparePrice(larvitar, { ...larvitarQuery, grade: 1 })?.median).toBeGreaterThanOrEqual(500);
-  });
-
-  it('sem nota, as vendas de nível parecido pesam mais', () => {
-    const sales = [sale({ level: 50, price: 100 }), sale({ level: 60, price: 120 }), sale({ level: 1000, price: 900 })];
-    expect(comparePrice(sales, { ...query, grade: null, level: 55 })?.median).toBe(120);
-    expect(comparePrice(sales, { ...query, grade: null, level: 900 })?.median).toBe(900);
-    expect(comparePrice([], query)).toBeNull();
-  });
-
   it('mostra a mais barata, a do meio e a mais cara', () => {
     const sales = [500, 100, 300, 200, 400].map((price) => sale({ price }));
     expect(referenceSales(sales).map((item) => item.price)).toEqual([100, 300, 500]);
     expect(referenceSales(sales.slice(0, 2)).map((item) => item.price)).toEqual([100, 500]);
   });
 
-  it('compara a nota e acha a venda mais parecida', () => {
+  it('compara a nota', () => {
     expect(gradeComparison(5.945, 5.302)).toBe('better');
     expect(gradeComparison(5.945, 6.0)).toBe('similar');
     expect(gradeComparison(5.945, 6.217)).toBe('worse');
     expect(gradeComparison(null, 6)).toBeNull();
-    expect(closestSale(larvitar, 5.945, 58)?.price).toBe(21_780);
-    expect(closestSale(larvitar, null, 58)).toBeNull();
   });
 
-  it('com poucas vendas na família, o preço da ficha sai da comparação', () => {
+  it('o Larvitar sai pela mediana das três vendas ajustadas', () => {
     const estimate = estimatePrice(market(larvitar), larvitarQuery, 'gems');
-    expect(estimate?.method).toBe('compared');
     expect(estimate?.references.map((item) => item.price)).toEqual([1000, 2500, 21_780]);
-    expect(estimate?.median).toBe(comparePrice(larvitar, larvitarQuery)?.median);
+    // Ajustadas para nota 5,945: ~1.470, ~3.700 e ~14.100 (a cara tem nota maior que a dele).
+    expect(estimate?.median).toBe(Math.round(adjustedPrice(larvitar[1], 5.945, 58)));
+    expect(estimate?.median).toBeGreaterThan(3500);
+    expect(estimate?.median).toBeLessThan(4000);
   });
 });

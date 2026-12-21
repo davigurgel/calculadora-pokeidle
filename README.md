@@ -96,12 +96,12 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
 - **Limpeza:** ficam de fora as trocas entre contas da mesma pessoa (marcadas pelo coletor) e as vendas em Coins abaixo de 1M, que são ouro passado de mão, não preço.
 - **Nicks:** o coletor descarta os nicks antes de publicar. Eles não estão no repositório nem passam pelo site.
 - **Avaliar:** cole a ficha e veja, em Coins e em Gemas, o preço provável, a faixa onde ficou a metade delas (de 25% a 75%) e quanto você recebe depois da comissão (15% em Coins; em Gemas, 13% até 500, 10% até 5.000 e 7,5% acima, por faixa), com o valor do saque em dólar. Com o preço de um anúncio (ex.: 24M, 1,5B), o site diz se está barato, no preço ou caro.
-- **Preço:** as vendas sem TM da família do pokemon, no mesmo mercado (Coins, Gemas ou shiny), entram na conta em três passos.
-  - **Curva do mercado:** quanto o mercado paga por nota, nível e potência, ajustada em todas as vendas. A nota já resume os stats de nascimento (IV, qualidade, potência e shiny); o nível conta à parte, com peso extra acima do Nv 150.
-  - **Vendas pesadas:** de cada venda entra só o quanto ela saiu acima ou abaixo da curva, com um peso. A mesma espécie pesa tudo, a mesma família (cadeia evolutiva, com Outland e Mega à parte) metade, e as outras espécies quase nada. Pesam mais as de nota e nível parecidos, da mesma potência e as mais recentes (venda de uma semana atrás vale metade). O preço é a mediana ponderada, e a faixa provável são os quartis; com poucas vendas pesando, a faixa se aproxima da largura típica do mercado.
-  - **Correção de tendência:** cada venda dos últimos 7 dias é precificada só com as anteriores, e o erro mediano é descontado.
-  - Quando nenhuma venda da espécie ou da família tem nota e nível perto, o site avisa que o preço é mais incerto. Com menos de 20 vendas no mercado, o preço sai da **comparação com as vendas da espécie**: uma reta "nota → preço" pelas vendas (nota maior nunca sai mais barata), em que as de nível parecido pesam mais; o centro é a mediana das vendas trazidas para a nota da ficha, e a faixa é o quanto elas fogem da reta. Fora das notas vendidas, o preço fica entre metade da venda mais barata e o dobro da mais cara.
-- **Comparado com vendas:** cada card mostra a venda mais barata, a do meio e a mais cara da espécie, com nível, nota e potência, e se a nota do seu é maior, parecida ou menor; com poucas vendas, diz de qual o seu fica mais perto.
+- **Preço:** as vendas sem TM da espécie, no mesmo mercado (Coins, Gemas ou shiny), são trazidas para a nota e o nível da ficha, e o preço é a mediana delas; a faixa provável são os quartis.
+  - **Nota:** cada ponto de nota a mais multiplica o preço por ~1,8.
+  - **Nível:** até o Nv 400 o nível quase não muda o preço (sobe rápido treinando); acima dele, cada vez que o nível dobra o preço fica ~3× maior.
+  - Os dois fatores foram medidos nas vendas reais (1.198 vendas de pokemon em 21/12/2026), testando cada venda contra as outras: em Coins, 81% das vendas ficam a até 25% da conta (antes, 75%), e acima do Nv 400 o erro típico caiu de ×1,86 para ×1,55. Em Gemas ainda há poucas vendas, e a conta usa os mesmos fatores.
+  - Outras espécies da família (cadeia evolutiva, com Outland e Mega à parte) entram com peso 0,1, e venda de uma semana atrás vale metade. Sem nenhuma venda da própria espécie, o preço vem só da família e o site avisa que pode errar mais.
+- **Comparado com vendas:** cada card mostra a venda mais barata, a do meio e a mais cara da espécie, com nível, nota e potência, se a nota do seu é maior, parecida ou menor, e quanto cada venda valeria com a nota e o nível do seu.
 - **Z-Move e AoE:** um Z-Move e um AoE são feitos com 10 fragmentos cada, então cada um sobe o preço em 10 vezes o preço mediano do fragmento nas vendas, na mesma moeda. O quadro **Z-Move e AoE** mostra a conta (10 fragmentos × preço do fragmento) de cada um. Se a ficha tem o TM, diz quanto ele impacta no preço ("O AoE impacta em ~3,5K Gemas no preço do pokemon"; com os dois, também o impacto somado); se não tem, quanto ele somaria ("Com AoE o preço tende a subir em ~3,5K Gemas"). Só os da ficha entram no total, que mostra o preço sem TM e com os TMs da ficha. A base usa só vendas sem TM. Sem venda do fragmento naquela moeda, o site avisa. Quando há vendas da espécie com os mesmos TMs, o preço delas aparece para comparar.
 - **Shiny à parte:** com uma ficha shiny, o preço, a comparação com os mesmos TMs e a maior venda usam só vendas shiny (e só em Gemas); sem shiny, só vendas sem shiny.
 - **Maior venda:** a venda mais cara da espécie nos últimos 30 dias, em Coins e em Gemas, com a data, o nível, a nota, a potência, a qualidade, os TMs e o IV, o valor e o refino de cada stat do pokemon vendido.
@@ -160,7 +160,7 @@ Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado 
         ├── marketLoader.ts # busca no repositório, com cache: só o arquivo de hoje é buscado de novo
         ├── family.ts    # família de preço: cadeia evolutiva, com Outland e Mega à parte
         ├── evolutionChains.ts # cadeia evolutiva de cada espécie (do PokeAPI)
-        ├── pricing.ts   # preço: curva do mercado, vendas pesadas, correção de tendência e o valor dos TMs
+        ├── pricing.ts   # preço: vendas ajustadas pela nota e pelo nível, e o valor dos TMs
         ├── commission.ts # comissão do Mercado e o valor do saque das Gemas
         ├── share.ts     # link da home no idioma aberto e o caminho: janela do sistema ou copiar
         └── *.test.ts    # testes

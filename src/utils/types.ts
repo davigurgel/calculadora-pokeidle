@@ -325,10 +325,6 @@ export type MarketData = {
   fragments: FragmentSale[];
 };
 
-// Como o preço saiu: da curva do mercado com as vendas pesadas pela semelhança ou, com poucas
-// vendas no mercado inteiro, da mediana da espécie.
-export type PriceMethod = 'weighted' | 'compared';
-
 export type PriceQuery = {
   species: string;
   level: number;
@@ -356,11 +352,9 @@ export type PriceRange = {
 
 export type PriceEstimate = PriceRange & {
   currency: Currency;
-  method: PriceMethod;
   speciesCount: number; // vendas da mesma espécie
   familyCount: number; // vendas das outras espécies da família (cadeia evolutiva)
-  correction: number | null; // correção de tendência aplicada (1,1 = +10%); null sem correção
-  distant: boolean; // nenhuma venda da espécie ou da família com nota e nível perto: preço mais incerto
+  distant: boolean; // nenhuma venda da própria espécie: o preço vem só da família
   lastSale: number; // quando foi a venda mais nova que entrou na conta, em ms
   base: PriceRange; // o pokemon sem TM
   tms: TmValue[]; // quanto cada TM sobe o preço, tenha a ficha ou não esse TM
