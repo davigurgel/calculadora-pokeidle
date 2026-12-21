@@ -86,8 +86,8 @@ const tierColor = (tier: number): string => `var(--tier-${Math.min(TIERS, Math.m
 // do jogo (21/12/2026).
 // Qualidade em degraus de 0,2: 1,094 cinza, 1,129 verde, 1,499 azul, 1,509 roxo, 1,599 roxo, 1,700 dourado.
 export const QUALITY_CUTS = [1.1, 1.3, 1.5, 1.7];
-// IV somado: 94 cinza e 102 verde, 136 verde e 137 azul, 163 azul e 166 roxo, 179 ainda roxo. O dourado começa
-// acima de 179 (nenhum visto): 183 é 95% da escala de 6 a 192, seguindo os outros cortes (50%, 70% e 85%).
+// IV somado: 94 cinza e 102 verde, 136 verde e 137 azul, 163 azul e 166 roxo, 181 roxo e 184 dourado. O dourado
+// começa em 182, 183 ou 184 (nenhum desses visto): 183 é 95% da escala de 6 a 192, seguindo os outros cortes.
 export const IV_TOTAL_CUTS = [99, 137, 165, 183];
 
 // Folga pequena para que um valor bem no corte (1,7) não caia na faixa de baixo por arredondamento.

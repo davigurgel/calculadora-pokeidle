@@ -467,7 +467,8 @@ describe('cores das faixas', () => {
       [134, 'verde'], [135, 'verde'], [136, 'verde'],
       [137, 'azul'], [138, 'azul'], [139, 'azul'], [141, 'azul'], [158, 'azul'], [143, 'azul'], [144, 'azul'], [146, 'azul'], [147, 'azul'], [148, 'azul'], [150, 'azul'],
       [152, 'azul'], [153, 'azul'], [161, 'azul'], [163, 'azul'],
-      [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'],
+      [166, 'roxo'], [172, 'roxo'], [175, 'roxo'], [176, 'roxo'], [177, 'roxo'], [178, 'roxo'], [179, 'roxo'], [180, 'roxo'], [181, 'roxo'],
+      [184, 'dourado'], [188, 'dourado'],
     ];
     seen.forEach(([total, color]) => expect([total, name(ivTotalColor(total))]).toEqual([total, color]));
   });
@@ -476,6 +477,9 @@ describe('cores das faixas', () => {
     const seen: [number, string][] = [
       [0.946, 'cinza'], [1.038, 'cinza'], [1.043, 'cinza'], [1.044, 'cinza'], [1.06, 'cinza'], [1.076, 'cinza'], [1.094, 'cinza'],
       [1.129, 'verde'], [1.159, 'verde'], [1.213, 'verde'],
+      [1.327, 'azul'], [1.341, 'azul'], [1.442, 'azul'],
+      [1.542, 'roxo'], [1.555, 'roxo'], [1.557, 'roxo'], [1.56, 'roxo'], [1.577, 'roxo'], [1.593, 'roxo'],
+      [1.72, 'dourado'], [1.771, 'dourado'],
       [1.304, 'azul'], [1.426, 'azul'], [1.486, 'azul'], [1.499, 'azul'],
       [1.514, 'roxo'], [1.568, 'roxo'], [1.581, 'roxo'], [1.588, 'roxo'], [1.592, 'roxo'], [1.595, 'roxo'],
       [1.777, 'dourado'], [1.783, 'dourado'], [1.784, 'dourado'], [1.79, 'dourado'],
