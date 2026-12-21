@@ -35,6 +35,7 @@ Cole a ficha de cada pokemon (botão **Copiar p/ ChatGPT** da ficha no jogo) e v
 
 - **Nível usado:** o de cada ficha ou um nível igual para todos.
 - **Ficha lida:** cada card mostra a imagem do pokemon e os tipos dele em etiquetas coloridas.
+- **Limpar:** apaga as fichas e volta a aba ao início, com **Desfazer** no aviso.
 - **Resultado:**
   - o vencedor e a diferença para o 2º colocado;
   - um ranking com uma barra do poder total, as etiquetas dos stats em que cada um é o melhor e o nível em que cada um empataria com o 1º;

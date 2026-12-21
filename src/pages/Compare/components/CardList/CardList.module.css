@@ -5,10 +5,34 @@
   margin-bottom: 12px;
 }
 
-.add {
-  padding: 7px 12px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 22px;
+}
+
+.add,
+.clear {
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.add {
   border-color: var(--accent);
   color: var(--accent);
-  cursor: pointer;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--loss);
+  color: var(--loss);
+}
+
+.clear:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
 }

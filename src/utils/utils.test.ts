@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard,
+  COMBAT_STATS, MAX_CARDS, buildRanking, buildRows, buildVerdict, cardStatus, compare, emptyCard, initialCompareState, isInitialCompareState,
   arenaLevel, formatDifference, formatGrade, formatNumber, formatPercent, gradeBand, parseCard, parseFicha,
   realLevelFor, statsLed, tabFromHash, topByStat,
 } from './utils';
@@ -38,6 +38,31 @@ describe('constantes', () => {
   it('emptyCard cria um objeto novo a cada chamada', () => {
     expect(emptyCard()).toEqual({ text: '', tag: '' });
     expect(emptyCard()).not.toBe(emptyCard());
+  });
+});
+
+describe('estado inicial do Comparar', () => {
+  it('começa com 3 fichas vazias, PvP e o nível de cada ficha', () => {
+    const state = initialCompareState();
+    expect(state.cards).toEqual([emptyCard(), emptyCard(), emptyCard()]);
+    expect(state.arena).toBe('pvp');
+    expect(state.levelMode).toBe('ficha');
+    expect(state.levelInput).toBe('1000');
+    expect(isInitialCompareState(state)).toBe(true);
+  });
+
+  it('cria cartões novos a cada chamada', () => {
+    expect(initialCompareState().cards[0]).not.toBe(initialCompareState().cards[0]);
+  });
+
+  it('percebe qualquer mudança', () => {
+    const initial = initialCompareState();
+    expect(isInitialCompareState({ ...initial, arena: 'hunt' })).toBe(false);
+    expect(isInitialCompareState({ ...initial, levelMode: 'igual' })).toBe(false);
+    expect(isInitialCompareState({ ...initial, levelInput: '500' })).toBe(false);
+    expect(isInitialCompareState({ ...initial, cards: [emptyCard()] })).toBe(false);
+    expect(isInitialCompareState({ ...initial, cards: [{ text: '', tag: 'alt' }, emptyCard(), emptyCard()] })).toBe(false);
+    expect(isInitialCompareState({ ...initial, cards: [{ text: 'ficha', tag: '' }, emptyCard(), emptyCard()] })).toBe(false);
   });
 });
 
