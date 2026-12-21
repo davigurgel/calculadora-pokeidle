@@ -74,6 +74,12 @@
     },
     "tagPlaceholder": "Identificación (ej.: alt, nv 397, P3)",
     "addCard": "Añadir pokemon",
+    "clear": {
+      "button": "Limpiar",
+      "hint": "Borra las fichas y vuelve la pestaña al inicio",
+      "title": "Comparación limpia",
+      "done": "Las fichas y las opciones volvieron al inicio."
+    },
     "status": {
       "waiting": "Esperando la ficha.",
       "invalid": "No encontré el nivel y los 6 stats. Pega la ficha completa."

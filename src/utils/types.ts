@@ -13,6 +13,14 @@ export type Card = {
   tag: string;
 };
 
+// Tudo o que a aba Comparar guarda: o botão Limpar volta para o estado inicial disso.
+export type CompareState = {
+  cards: Card[];
+  arena: Arena;
+  levelMode: LevelMode;
+  levelInput: string;
+};
+
 export type CardStatus = {
   ok: boolean;
   text: string;

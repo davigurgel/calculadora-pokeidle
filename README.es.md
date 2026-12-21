@@ -35,6 +35,7 @@ Pega la ficha de cada pokemon (botón **Copiar p/ ChatGPT** de la ficha en el ju
 
 - **Nivel usado:** el de cada ficha o el mismo nivel para todos.
 - **Ficha leída:** cada card muestra la imagen del pokemon y sus tipos en etiquetas de color.
+- **Limpiar:** borra las fichas y vuelve la pestaña al inicio, con **Deshacer** en el aviso.
 - **Resultado:**
   - el ganador y la diferencia con el 2.º;
   - un ranking con una barra del poder total, las etiquetas de los stats en los que cada uno es el mejor y el nivel en el que cada uno empataría con el 1.º;

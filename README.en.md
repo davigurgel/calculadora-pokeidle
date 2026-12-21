@@ -35,6 +35,7 @@ Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the 
 
 - **Level used:** each sheet's own level, or the same level for everyone.
 - **Sheet read:** each card shows the pokemon's image and its types as colored tags.
+- **Clear:** erases the sheets and resets the tab, with **Undo** in the notice.
 - **Result:**
   - the winner and how far ahead of the runner-up it is;
   - a ranking with a total power bar, tags for the stats where each one is best, and the level at which each one would tie with #1;

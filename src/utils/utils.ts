@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import type {
-  Arena, Card, CardStatus, CombatStat, Comparison, Entry, LevelMode, Pokemon, RankingItem, Row, Stat, StatCell, TabId, Verdict,
+  Arena, Card, CardStatus, CompareState, CombatStat, Comparison, Entry, LevelMode, Pokemon, RankingItem, Row, Stat, StatCell, TabId, Verdict,
 } from './types';
 
 // ---------- Constantes ----------
@@ -21,6 +21,25 @@ export const ARENA_IDS: Arena[] = ['hunt', 'pvp', 'guerra', 'showdown'];
 export const LEVEL_MODE_IDS: LevelMode[] = ['ficha', 'igual'];
 
 export const emptyCard = (): Card => ({ text: '', tag: '' });
+
+export const INITIAL_CARD_COUNT = 3;
+
+export const initialCompareState = (): CompareState => ({
+  cards: Array.from({ length: INITIAL_CARD_COUNT }, emptyCard),
+  arena: 'pvp',
+  levelMode: 'ficha',
+  levelInput: '1000',
+});
+
+// Só há o que limpar quando algo saiu do estado inicial.
+export const isInitialCompareState = (state: CompareState): boolean => {
+  const initial = initialCompareState();
+  return state.arena === initial.arena
+    && state.levelMode === initial.levelMode
+    && state.levelInput === initial.levelInput
+    && state.cards.length === initial.cards.length
+    && state.cards.every((card) => !card.text && !card.tag);
+};
 
 export const TOAST_DURATION_MS = 8000; // tempo do aviso com "Desfazer" na tela
 

@@ -74,6 +74,12 @@
     },
     "tagPlaceholder": "Label (e.g. alt, lv 397, P3)",
     "addCard": "Add pokemon",
+    "clear": {
+      "button": "Clear",
+      "hint": "Erases the sheets and resets the tab",
+      "title": "Comparison cleared",
+      "done": "The sheets and options are back to the start."
+    },
     "status": {
       "waiting": "Waiting for the sheet.",
       "invalid": "Couldn't find the level and the 6 stats. Paste the whole sheet."

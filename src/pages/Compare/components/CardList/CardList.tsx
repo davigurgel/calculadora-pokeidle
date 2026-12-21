@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import TrashIcon from '../../../../components/TrashIcon/TrashIcon';
 import type { Card } from '../../../../utils/types';
 import { MAX_CARDS } from '../../../../utils/utils';
 import PokemonCard from '../PokemonCard/PokemonCard';
@@ -9,9 +10,11 @@ type CardListProps = {
   onChange: (cardIndex: number, patch: Partial<Card>) => void;
   onRemove: (cardIndex: number) => void;
   onAdd: () => void;
+  canClear: boolean;
+  onClear: () => void;
 };
 
-const CardList = ({ cards, onChange, onRemove, onAdd }: CardListProps) => {
+const CardList = ({ cards, onChange, onRemove, onAdd, canClear, onClear }: CardListProps) => {
   const { t } = useTranslation();
   return (
     <>
@@ -26,11 +29,20 @@ const CardList = ({ cards, onChange, onRemove, onAdd }: CardListProps) => {
           />
         ))}
       </div>
-      {cards.length < MAX_CARDS && (
-        <button type="button" className={styles.add} onClick={onAdd}>
-          {t('compare.addCard')}
+      <div className={styles.actions}>
+        {cards.length < MAX_CARDS && (
+          <button type="button" className={styles.add} onClick={onAdd}>
+            {t('compare.addCard')}
+          </button>
+        )}
+        <button
+          type="button" className={styles.clear} onClick={onClear} disabled={!canClear}
+          title={t('compare.clear.hint')}
+        >
+          <TrashIcon size={16} />
+          {t('compare.clear.button')}
         </button>
-      )}
+      </div>
     </>
   );
 };
