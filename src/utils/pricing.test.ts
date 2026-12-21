@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, headlineEstimate, listingVerdict, median, referenceSales, topSale,
+  adjustedPrice, estimatePrice, fragmentPrice, gradeComparison, headlineEstimate, median, onlyWithSales, referenceSales, topSale,
   weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
@@ -193,19 +193,20 @@ describe('TM', () => {
   });
 });
 
-describe('preço de cara e anúncio', () => {
+describe('preço de cara', () => {
   it('shiny só vale em Gemas; o normal prefere Coins', () => {
     const sales = [sale({ price: 30e6 }), sale({ currency: 'gems', price: 200 }), sale({ shiny: true, currency: 'gems', price: 3000 })];
     expect(headlineEstimate(market(sales), query)?.currency).toBe('coins');
     expect(headlineEstimate(market(sales), { ...query, shiny: true })?.median).toBe(3000);
   });
 
-  it('diz se o anúncio está barato', () => {
-    const estimate = estimatePrice(market([20, 24, 30].map((millions) => sale({ price: millions * 1e6 }))), query, 'coins');
-    if (!estimate) throw new Error('sem estimativa');
-    expect(listingVerdict(15e6, estimate)).toBe('cheap');
-    expect(listingVerdict(24e6, estimate)).toBe('fair');
-    expect(listingVerdict(40e6, estimate)).toBe('expensive');
+});
+
+describe('moedas com venda', () => {
+  it('mostra só as moedas com venda; sem nenhuma, mostra todas', () => {
+    const items = [{ currency: 'coins', price: null }, { currency: 'gems', price: 300 }];
+    expect(onlyWithSales(items, (item) => item.price !== null).map((item) => item.currency)).toEqual(['gems']);
+    expect(onlyWithSales(items, () => false)).toHaveLength(2);
   });
 });
 

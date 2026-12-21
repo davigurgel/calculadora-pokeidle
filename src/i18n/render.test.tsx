@@ -64,11 +64,11 @@ const renderAll = (): string => {
       <XpResult plan={xpPlan} targetLevel={500} atrasadosTarget={4613} />
       <TeamPage />
       <MarketPage />
-      <MarketEstimate currency="coins" estimate={null} name="Gengar" grade={null} level={1} shiny={false} listing={null} />
-      <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny listing={null} />
+      <MarketEstimate currency="coins" estimate={null} name="Gengar" grade={null} level={1} shiny={false} />
+      <MarketEstimate currency="gems" estimate={null} name="Gengar" grade={null} level={1} shiny />
       {([1, 3] as const).map((count) => (
         <MarketEstimate
-          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={false} listing={300}
+          key={count} currency="gems" name="Gengar" grade={count === 3 ? 5.5 : null} level={300} shiny={false}
           estimate={{
             currency: 'gems', speciesCount: count, familyCount: 3, distant: true, median: 1750, low: 1700, high: 1780, lastSale: Date.UTC(2026, 11, 20, 10),
             base: { median: 250, low: 200, high: 280 },

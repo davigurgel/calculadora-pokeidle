@@ -31,23 +31,6 @@
   color: var(--muted);
 }
 
-.verdict {
-  margin: 8px 0 0;
-  font-weight: 600;
-}
-
-.cheap {
-  color: var(--gain);
-}
-
-.fair {
-  color: var(--ink);
-}
-
-.expensive {
-  color: var(--loss);
-}
-
 .parts {
   margin: 6px 0 0;
   padding-left: 18px;

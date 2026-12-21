@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  OUTLAND_SPECIES, formatSaleDate, formatShortPrice, fragmentKind, isOutlandSpecies, looksLikeUnknownOutland, parseShortPrice,
+  OUTLAND_SPECIES, formatSaleDate, formatShortPrice, fragmentKind, isOutlandSpecies, looksLikeUnknownOutland,
 } from './market';
 
 describe('nome do fragmento', () => {
@@ -50,24 +50,6 @@ describe('preço curto', () => {
     expect(formatShortPrice(1_500_000_000, 'en-US')).toBe('1.5B');
     expect(formatShortPrice(950, 'pt-BR')).toBe('950');
     expect(formatShortPrice(179_000_000, 'pt-BR')).toBe('179M');
-  });
-});
-
-describe('preço digitado', () => {
-  it('entende o jeito do jogo de escrever', () => {
-    expect(parseShortPrice('24M')).toBe(24_000_000);
-    expect(parseShortPrice('1,5B')).toBe(1_500_000_000);
-    expect(parseShortPrice('1.5b')).toBe(1_500_000_000);
-    expect(parseShortPrice('24kk')).toBe(24_000_000);
-    expect(parseShortPrice('950k')).toBe(950_000);
-    expect(parseShortPrice('24.000.000')).toBe(24_000_000);
-    expect(parseShortPrice(' 300 ')).toBe(300);
-  });
-
-  it('recusa o que não é preço', () => {
-    expect(parseShortPrice('')).toBeNull();
-    expect(parseShortPrice('abc')).toBeNull();
-    expect(parseShortPrice('0')).toBeNull();
   });
 });
 

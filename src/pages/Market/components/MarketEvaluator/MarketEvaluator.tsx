@@ -4,8 +4,8 @@ import OutlandBadge from '../../../../components/OutlandBadge/OutlandBadge';
 import PokemonSprite from '../../../../components/PokemonSprite/PokemonSprite';
 import { useSpeciesMarket } from '../../../../hooks/useSpeciesMarket';
 import { useLocale } from '../../../../i18n/useLocale';
-import { isOutlandSpecies, parseShortPrice } from '../../../../utils/market';
-import { estimatePrice, queryFromPokemon, topSale } from '../../../../utils/pricing';
+import { isOutlandSpecies } from '../../../../utils/market';
+import { estimatePrice, onlyWithSales, queryFromPokemon, topSale } from '../../../../utils/pricing';
 import type { Currency } from '../../../../utils/types';
 import { formatGrade, gradeBand, parseFicha } from '../../../../utils/utils';
 import MarketEstimate from '../MarketEstimate/MarketEstimate';
@@ -17,31 +17,29 @@ const CURRENCIES: Currency[] = ['coins', 'gems'];
 // Shiny só se vende em Gemas: nem procura em Coins, e compara só com shiny.
 const currenciesFor = (shiny: boolean): Currency[] => (shiny ? ['gems'] : CURRENCIES);
 
-// Cola a ficha e vê quanto o pokemon vale nas duas moedas, como a conta foi feita e a maior venda da espécie;
-// com o preço de um anúncio, se ele está barato.
+// Cola a ficha e vê quanto o pokemon vale em Coins e em Gemas (as que tiverem venda), como a conta foi feita
+// e a maior venda da espécie.
 const MarketEvaluator = () => {
   const { t } = useTranslation();
   const locale = useLocale();
   const fichaId = useId();
   const [text, setText] = useState('');
-  const [listingText, setListingText] = useState('');
-  const [listingCurrency, setListingCurrency] = useState<Currency>('coins');
 
   const pokemon = useMemo(() => (text.trim() ? parseFicha(text) : null), [text]);
   const market = useSpeciesMarket(pokemon?.name ?? null);
   const data = market.status === 'ready' ? market.market.data : null;
   const estimates = useMemo(() => {
     if (!pokemon || !data) return [];
-    return currenciesFor(pokemon.shiny)
+    const all = currenciesFor(pokemon.shiny)
       .map((currency) => ({ currency, estimate: estimatePrice(data, queryFromPokemon(pokemon), currency) }));
+    return onlyWithSales(all, (item) => item.estimate !== null);
   }, [pokemon, data]);
   const topSales = useMemo(() => {
     if (!pokemon || !data) return [];
-    return currenciesFor(pokemon.shiny)
+    const all = currenciesFor(pokemon.shiny)
       .map((currency) => ({ currency, sale: topSale(data.sales, pokemon.name, currency, pokemon.shiny) }));
+    return onlyWithSales(all, (item) => item.sale !== null);
   }, [pokemon, data]);
-  const listing = listingText.trim() ? parseShortPrice(listingText) : null;
-  const listingInvalid = listingText.trim() !== '' && listing === null;
 
   let status: string | null = null;
   if (!text.trim()) status = t('market.evaluate.waitingFicha');
@@ -57,24 +55,6 @@ const MarketEvaluator = () => {
         id={fichaId} className={styles.text} rows={6} value={text}
         placeholder={t('common.pastePlaceholder')} onChange={(event) => setText(event.target.value)}
       />
-
-      <div className={styles.row}>
-        <label className={styles.field}>{t('market.evaluate.listingLabel')}
-          <input
-            className={styles.price} type="text" inputMode="decimal" value={listingText}
-            placeholder={t('market.evaluate.listingPlaceholder')} onChange={(event) => setListingText(event.target.value)}
-          />
-        </label>
-        <label className={styles.field}>{t('market.evaluate.currencyLabel')}
-          <select
-            className={styles.select} value={listingCurrency}
-            onChange={(event) => setListingCurrency(event.target.value as Currency)}
-          >
-            {CURRENCIES.map((currency) => <option key={currency} value={currency}>{t(`market.currency.${currency}`)}</option>)}
-          </select>
-        </label>
-      </div>
-      {listingInvalid && <p className={styles.error}>{t('market.evaluate.listingInvalid')}</p>}
 
       {status && <p className={styles.status}>{status}</p>}
 
@@ -109,7 +89,6 @@ const MarketEvaluator = () => {
               <MarketEstimate
                 key={currency} currency={currency} estimate={estimate} name={pokemon.name} shiny={pokemon.shiny}
                 grade={pokemon.grade} level={pokemon.level}
-                listing={currency === listingCurrency ? listing : null}
               />
             ))}
           </div>

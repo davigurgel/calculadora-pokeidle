@@ -90,12 +90,12 @@ Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/Po
 
 ## Mercado
 
-Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.
+Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado del juego, en Coins y en Gemas.
 
 - **Ventas:** un recolector pide el Historial global del Mercado cada 30 segundos y publica las ventas cada 30 minutos en el [repositorio de datos](https://github.com/davigurgel/pokeidle-mercado-dados), con los últimos 30 días. La pestaña lee de ahí solo la familia del pokemon de la ficha y las piezas de TM, y muestra cuándo se actualizaron los datos.
 - **Limpieza:** quedan fuera los intercambios entre cuentas de la misma persona (marcados por el recolector) y las ventas en Coins por debajo de 1M, que son oro pasando de mano, no precio.
 - **Nicks:** el recolector descarta los nicks antes de publicar. No están en el repositorio ni pasan por el sitio.
-- **Tasar:** pega la ficha y mira, en Coins y en Gemas, el precio probable, la franja donde quedó la mitad de ellas (del 25% al 75%) y cuánto recibes tras la comisión (15% en Coins; en Gemas, 13% hasta 500, 10% hasta 5.000 y 7,5% por encima, por tramo), con el valor del retiro en dólares. Con el precio de un anuncio (ej.: 24M, 1,5B), el sitio dice si está barato, en precio o caro.
+- **Tasar:** pega la ficha y mira, en Coins y en Gemas (solo las monedas en que la especie tuvo ventas), el precio probable, la franja donde quedó la mitad de ellas (del 25% al 75%) y cuánto recibes tras la comisión (15% en Coins; en Gemas, 13% hasta 500, 10% hasta 5.000 y 7,5% por encima, por tramo), con el valor del retiro en dólares.
 - **Precio:** las ventas sin TM de la especie, en el mismo mercado (Coins, Gemas o shiny), se llevan a la nota y el nivel de la ficha, y el precio es su mediana; la franja probable son los cuartiles.
   - **Nota:** cada punto de nota de más multiplica el precio por ~1,8.
   - **Nivel:** hasta el Nv 400 el nivel casi no cambia el precio (sube rápido entrenando); por encima, cada vez que el nivel se duplica el precio queda ~3× mayor.

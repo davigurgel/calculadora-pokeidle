@@ -389,7 +389,7 @@
     }
   },
   "market": {
-    "intro": "How much a pokemon is worth, from real sales in the Market's Global History: to price yours and to tell whether a listing is cheap.",
+    "intro": "How much a pokemon is worth, from real sales in the Market's Global History, in Coins and in Gems.",
     "data": {
       "loading": "Fetching the market sales…",
       "error": "Couldn't fetch the market sales. Check your connection and try again.",
@@ -399,16 +399,12 @@
     },
     "evaluate": {
       "heading": "Price a pokemon",
-      "listingLabel": "Listing price (optional)",
-      "listingPlaceholder": "e.g. 24M",
-      "currencyLabel": "Currency",
       "waitingFicha": "Paste the sheet to see how much the pokemon is worth.",
       "unreadable": "Couldn't read that sheet.",
       "loading": "Fetching the sales of {{name}}…",
       "error": "Couldn't fetch the sales of {{name}}. Check your connection and try again.",
       "outland": "Outland variant: worth much less than the normal form, and only its own sales count.",
-      "shiny": "Shinies only sell for Gems.",
-      "listingInvalid": "Didn't understand the price. Examples: 24M, 1.5B, 300."
+      "shiny": "Shinies only sell for Gems."
     },
     "result": {
       "in_coins": "In Coins",
@@ -420,9 +416,6 @@
       "floor": "Another {{count, integer}} sold for up to {{max}} Gems: that is the floor of buyers who grab anything cheap.",
       "noSales": "No sales of {{name}} in {{currency}} in the last 30 days.",
       "noSalesShiny": "No sales of shiny {{name}} in {{currency}} in the last 30 days. Shiny is only compared with shiny.",
-      "cheap": "At {{price}}, it's cheap: below the likely range.",
-      "fair": "At {{price}}, it's fair: within the likely range.",
-      "expensive": "At {{price}}, it's expensive: above the likely range.",
       "tmHeading": "Z-Move and AoE",
       "tmZMove": "With Z-Move the price tends to go up by ~{{total}} {{currency}}.",
       "tmAoe": "With AoE the price tends to go up by ~{{total}} {{currency}}.",

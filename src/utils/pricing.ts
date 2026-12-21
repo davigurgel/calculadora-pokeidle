@@ -1,7 +1,7 @@
 import { priceFamily } from './family';
 import { GEM_FLOOR_MAX, speciesKey } from './market';
 import type {
-  Currency, FragmentKind, FragmentSale, ListingVerdict, MarketData, MarketSale, Pokemon, PriceEstimate, PriceQuery, PriceRange,
+  Currency, FragmentKind, FragmentSale, MarketData, MarketSale, Pokemon, PriceEstimate, PriceQuery, PriceRange,
   TmValue,
 } from './types';
 
@@ -203,11 +203,10 @@ export const headlineEstimate = (data: MarketData, query: PriceQuery): PriceEsti
   return estimatePrice(data, query, 'coins') ?? estimatePrice(data, query, 'gems');
 };
 
-// O anúncio está barato? Abaixo da faixa do meio é barato; acima, caro.
-export const listingVerdict = (price: number, estimate: PriceEstimate): ListingVerdict => {
-  if (price < estimate.low) return 'cheap';
-  if (price > estimate.high) return 'expensive';
-  return 'fair';
+// Só as moedas com venda; sem venda em nenhuma, ficam todas, para os cards dizerem que faltou venda.
+export const onlyWithSales = <Item,>(items: Item[], hasSales: (item: Item) => boolean): Item[] => {
+  const found = items.filter(hasSales);
+  return found.length > 0 ? found : items;
 };
 
 // ---------- Maior venda ----------

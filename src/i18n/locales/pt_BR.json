@@ -398,7 +398,7 @@
     }
   },
   "market": {
-    "intro": "Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado: para pôr preço no seu e para saber se um anúncio está barato.",
+    "intro": "Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado, em Coins e em Gemas.",
     "data": {
       "loading": "Buscando as vendas do mercado…",
       "error": "Não consegui buscar as vendas do mercado. Confira a internet e tente de novo.",
@@ -408,16 +408,12 @@
     },
     "evaluate": {
       "heading": "Avaliar um pokemon",
-      "listingLabel": "Preço de um anúncio (opcional)",
-      "listingPlaceholder": "ex.: 24M",
-      "currencyLabel": "Moeda",
       "waitingFicha": "Cole a ficha para ver quanto o pokemon vale.",
       "unreadable": "Não consegui ler essa ficha.",
       "loading": "Buscando as vendas de {{name}}…",
       "error": "Não consegui buscar as vendas de {{name}}. Confira a internet e tente de novo.",
       "outland": "Variante de Outland: vale bem menos que a forma normal, e só entram vendas dela mesma.",
-      "shiny": "Shiny só se vende em Gemas.",
-      "listingInvalid": "Não entendi o preço. Exemplos: 24M, 1,5B, 300."
+      "shiny": "Shiny só se vende em Gemas."
     },
     "result": {
       "in_coins": "Em Coins",
@@ -429,9 +425,6 @@
       "floor": "Outras {{count, integer}} saíram por até {{max}} Gemas: é o piso de quem compra qualquer coisa barata.",
       "noSales": "Nenhuma venda de {{name}} em {{currency}} nos últimos 30 dias.",
       "noSalesShiny": "Nenhuma venda de {{name}} shiny em {{currency}} nos últimos 30 dias. Shiny só é comparado com shiny.",
-      "cheap": "Por {{price}}, está barato: abaixo da faixa provável.",
-      "fair": "Por {{price}}, está no preço: dentro da faixa provável.",
-      "expensive": "Por {{price}}, está caro: acima da faixa provável.",
       "tmHeading": "Z-Move e AoE",
       "tmZMove": "Com Z-Move o preço tende a subir em ~{{total}} {{currency}}.",
       "tmAoe": "Com AoE o preço tende a subir em ~{{total}} {{currency}}.",

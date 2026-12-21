@@ -74,26 +74,6 @@ export const formatShortPrice = (value: number, locale: string): string => {
   return `${scaled.toLocaleString(locale, { maximumFractionDigits: digits })}${unit[1]}`;
 };
 
-const SUFFIX_SIZES: Record<string, number> = { k: 1e3, kk: 1e6, m: 1e6, kkk: 1e9, b: 1e9 };
-
-// Preço digitado como no jogo: "24M", "1,5B", "24kk", "950k", "24.000.000" ou "300". null se não der.
-export const parseShortPrice = (text: string): number | null => {
-  const match = /^\s*([\d.,\s]+?)\s*(k{1,3}|m|b)?\s*$/i.exec(text);
-  if (!match) return null;
-  const suffix = match[2]?.toLowerCase();
-  const digits = match[1].replace(/\s/g, '');
-  let value: number;
-  if (suffix) {
-    // Com sufixo, vírgula ou ponto é a casa decimal: "1,5B" e "1.5B".
-    value = Number(digits.replace(',', '.'));
-  } else {
-    // Sem sufixo, ponto e vírgula só separam milhar.
-    value = Number(digits.replace(/[.,]/g, ''));
-  }
-  if (!Number.isFinite(value) || value <= 0) return null;
-  return Math.round(value * (suffix ? SUFFIX_SIZES[suffix] : 1));
-};
-
 // Data e hora de uma venda no fuso de quem está vendo: "20/12 17:56" (pt-BR) ou "12/20, 5:56 PM" (en-US).
 export const formatSaleDate = (timestamp: number, locale: string): string =>
   new Date(timestamp).toLocaleString(locale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

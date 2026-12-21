@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../../../i18n/useLocale';
 import { gemsToUsd, sellerReceives } from '../../../../utils/commission';
 import { GEM_FLOOR_MAX, formatSaleDate, formatShortPrice } from '../../../../utils/market';
-import { FRAGMENTS_PER_TM, listingVerdict } from '../../../../utils/pricing';
+import { FRAGMENTS_PER_TM } from '../../../../utils/pricing';
 import type { Currency, FragmentKind, PriceEstimate } from '../../../../utils/types';
 import SalesComparison from '../SalesComparison/SalesComparison';
 import styles from './MarketEstimate.module.css';
@@ -14,13 +14,6 @@ type MarketEstimateProps = {
   grade: number | null;
   level: number;
   shiny: boolean;
-  listing: number | null; // preço do anúncio digitado, quando é nesta moeda
-};
-
-const VERDICT_CLASSES = {
-  cheap: styles.cheap,
-  fair: styles.fair,
-  expensive: styles.expensive,
 };
 
 // Com menos vendas que isso, a mediana da espécie é só uma pista.
@@ -38,7 +31,7 @@ const MISSING_KEYS = {
 } as const satisfies Record<FragmentKind, string>;
 
 // O preço numa moeda: a mediana, a faixa do meio, o que cada TM soma, o que cai para quem vende e de onde veio a conta.
-const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing }: MarketEstimateProps) => {
+const MarketEstimate = ({ currency, estimate, name, grade, level, shiny }: MarketEstimateProps) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const short = (value: number) => formatShortPrice(value, locale);
@@ -55,7 +48,6 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing
   }
 
   const net = sellerReceives(estimate.median, currency);
-  const verdict = listing !== null ? listingVerdict(listing, estimate) : null;
   const hasTms = estimate.tms.length > 0 || estimate.missingTms.length > 0;
   const sheetTms = estimate.tms.filter((tm) => tm.onSheet);
   return (
@@ -115,9 +107,6 @@ const MarketEstimate = ({ currency, estimate, name, grade, level, shiny, listing
             usd: gemsToUsd(net).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
           })}
       </p>
-      {verdict && listing !== null && (
-        <p className={`${styles.verdict} ${VERDICT_CLASSES[verdict]}`}>{t(`market.result.${verdict}`, { price: short(listing) })}</p>
-      )}
       {estimate.distant && <p className={styles.warning}>{t('market.result.distant')}</p>}
       <p className={styles.muted}>{t('market.method')}</p>
       <p className={styles.muted}>

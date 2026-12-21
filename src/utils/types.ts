@@ -366,4 +366,3 @@ export type PriceEstimate = PriceRange & {
   references: MarketSale[];
 };
 
-export type ListingVerdict = 'cheap' | 'fair' | 'expensive';

@@ -90,12 +90,12 @@ The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) p
 
 ## Market
 
-What a pokemon is worth, from real sales in the game's Market global history: to price your own and to tell whether a listing is cheap.
+What a pokemon is worth, from real sales in the game's Market global history, in Coins and in Gems.
 
 - **Sales:** a collector asks for the Market global history every 30 seconds and publishes the sales every 30 minutes to the [data repository](https://github.com/davigurgel/pokeidle-mercado-dados), keeping the last 30 days. The tab reads from there only the family of the pokemon on the sheet and the TM pieces, and shows when the data was updated.
 - **Cleanup:** trades between accounts of the same person (flagged by the collector) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
 - **Nicks:** the collector drops nicks before publishing. They're not in the repository and never reach the site.
-- **Price a pokemon:** paste the sheet and see, in Coins and in Gems, the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars. With a listing price (e.g. 24M, 1.5B), the site says whether it is cheap, fair or expensive.
+- **Price a pokemon:** paste the sheet and see, in Coins and in Gems (only the currencies the species sold in), the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars.
 - **Price:** sales without a TM of the species, in the same market (Coins, Gems or shiny), are brought to the sheet's score and level, and the price is their median; the likely range is the quartiles.
   - **Score:** each extra score point multiplies the price by ~1.8.
   - **Level:** up to Lv 400 the level barely changes the price (it rises fast with training); above it, each time the level doubles the price gets ~3× higher.

@@ -398,7 +398,7 @@
     }
   },
   "market": {
-    "intro": "Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado: para ponerle precio al tuyo y saber si un anuncio está barato.",
+    "intro": "Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado, en Coins y en Gemas.",
     "data": {
       "loading": "Buscando las ventas del mercado…",
       "error": "No pude buscar las ventas del mercado. Revisa la conexión e inténtalo de nuevo.",
@@ -408,16 +408,12 @@
     },
     "evaluate": {
       "heading": "Valorar un pokemon",
-      "listingLabel": "Precio de un anuncio (opcional)",
-      "listingPlaceholder": "ej.: 24M",
-      "currencyLabel": "Moneda",
       "waitingFicha": "Pega la ficha para ver cuánto vale el pokemon.",
       "unreadable": "No pude leer esa ficha.",
       "loading": "Buscando las ventas de {{name}}…",
       "error": "No pude buscar las ventas de {{name}}. Revisa la conexión e inténtalo de nuevo.",
       "outland": "Variante de Outland: vale mucho menos que la forma normal, y solo cuentan sus propias ventas.",
-      "shiny": "Los shiny solo se venden en Gemas.",
-      "listingInvalid": "No entendí el precio. Ejemplos: 24M, 1,5B, 300."
+      "shiny": "Los shiny solo se venden en Gemas."
     },
     "result": {
       "in_coins": "En Coins",
@@ -429,9 +425,6 @@
       "floor": "Otras {{count, integer}} salieron por hasta {{max}} Gemas: es el piso de quien compra cualquier cosa barata.",
       "noSales": "Ninguna venta de {{name}} en {{currency}} en los últimos 30 días.",
       "noSalesShiny": "Ninguna venta de {{name}} shiny en {{currency}} en los últimos 30 días. Shiny solo se compara con shiny.",
-      "cheap": "Por {{price}}, está barato: por debajo del rango probable.",
-      "fair": "Por {{price}}, está en precio: dentro del rango probable.",
-      "expensive": "Por {{price}}, está caro: por encima del rango probable.",
       "tmHeading": "Z-Move y AoE",
       "tmZMove": "Con Z-Move el precio tiende a subir ~{{total}} {{currency}}.",
       "tmAoe": "Con AoE el precio tiende a subir ~{{total}} {{currency}}.",

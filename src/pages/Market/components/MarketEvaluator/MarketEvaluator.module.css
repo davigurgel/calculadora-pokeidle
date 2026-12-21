@@ -24,28 +24,6 @@
   resize: vertical;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px 20px;
-}
-
-.price {
-  width: 160px;
-  padding: 6px 8px;
-}
-
-.select {
-  padding: 6px 8px;
-}
-
-.error {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
-  color: var(--loss);
-}
-
 .status {
   padding: 14px 0;
   margin: 0;
