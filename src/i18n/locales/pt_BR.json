@@ -482,7 +482,7 @@
       "heading": "Comparado com vendas de {{name}}",
       "only": "Única venda",
       "cheapest": "Mais barata",
-      "middle": "Do meio",
+      "middle": "Mediano",
       "priciest": "Mais cara",
       "caption": "Os stats de cada vendido no Nv {{level, integer}} do seu; embaixo de cada valor, quem tem mais e quanto a mais",
       "stat": "Stat",
