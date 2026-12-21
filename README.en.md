@@ -34,6 +34,8 @@ Paste each pokemon's sheet (the **Copy for ChatGPT** button on the sheet in the 
   | Showdown | capped at 150 | Lv 1,000 fights as 150 |
 
 - **Level used:** each sheet's own level, or the same level for everyone.
+- **Sheet read:** each card shows the pokemon's image and its types as colored tags.
+- **Clear:** erases the sheets and resets the tab, with **Undo** in the notice.
 - **Result:**
   - the winner and how far ahead of the runner-up it is;
   - a ranking with a total power bar, tags for the stats where each one is best, and the level at which each one would tie with #1;
@@ -47,12 +49,12 @@ See how much XP is left until a level and how long it takes at your current pace
 
 - **Inputs:**
   - who is leveling up (trainer or pokemon);
-  - current level and the XP already earned in it;
+  - current level and the progress within it, in % (as the game shows it) or in XP;
   - target level;
   - XP per hour (from the game's **Session** panel);
   - the bonuses that are already on.
 - **Result:** the time until the target level, the XP left, how much is left for the next level, and the **"What if I turn on one more bonus?"** table.
-- **Bonuses:** they multiply, as in the game. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon.
+- **Bonuses:** they multiply, as in the game. With any bonus checked, the site shows your XP per hour without them. The XP Boost applies only to the trainer and the Pokemon XP Boost only to the pokemon.
 - **Late Joiner Boost:** calculated in stretches, ×500 up to level 3,000 and ×10 up to the target level.
 
 The time assumes your XP per hour stays the same until the end. Since it goes up when you move to higher hunts, the real time tends to be shorter.
@@ -62,9 +64,10 @@ The time assumes your XP per hour stays the same until the end. Since it goes up
 Add your pokemon with the **Add pokemon** button, which opens a window to paste the sheet. The list is saved in this browser.
 
 - **List:** each pokemon shows its pixel art sprite and its range next to the name (e.g. "Gengar - 4🏹").
+- **Types:** each card shows the pokemon's types as colored tags, and the **Types: strengths and weaknesses** accordion opens the wiki's type chart for it: what it takes more damage from (×2 or ×4), what it resists (×0.5 or ×0.25), what it is immune to, and what its types' moves are strong (×2) or weak (×0.5 or nothing) against. In the hunt these effects grow (×2 becomes ×2.5).
 - **Remove and undo:** the trash can asks for confirmation, and then a notice lets you undo it for a few seconds.
 - **Spreadsheet:** **Export spreadsheet** downloads the list and the settings as an .xlsx file (it opens in Excel and Google Sheets). **Import spreadsheet** loads that file back, for example in another browser or after clearing the site's data. If there is already a list, the site asks whether to replace it or add the new sheets (repeated ones are left out). The notice after the import also lets you undo it. Don't edit the pokemon sheet column: that's where the site reads the pokemon from.
-- **Worth:** with sales loaded in the Market tab, each pokemon in the list shows a "Worth ~24M Coins" (shiny, in Gems), from the median of similar sales.
+- **Worth:** each pokemon in the list shows a "Worth ~24M Coins" (shiny, in Gems), from the Market tab's sales.
 - **Edit without pasting again:** for each pokemon you can change the level, role, label, Z-Move and AoE TM.
 - **Composition:** you choose how many Tank, Bruiser and Carry slots the team has; whatever is left up to 5 are free slots. There is a default (1 Tank, 2 Bruisers, 2 Carries) and the **Just the 5 strongest** shortcut. If a role has no pokemon left, the slot goes to the strongest one remaining, with an ⓘ icon that explains why.
 - **Suggested role:** Carry for ranged attackers (range from the PvP board, by base stats). In melee, Tank for whoever defends more than they hit and Bruiser for whoever hits harder.
@@ -75,22 +78,31 @@ Add your pokemon with the **Add pokemon** button, which opens a window to paste 
 - **Positioning:** in PvP, Gym, World Championship and Showdown, the site draws your half of the board (the 30 squares: 6, 8, 8, 4 and 4) with a square for each team member, and explains why. Every pokemon attacks the nearest enemy, so whoever stands furthest forward gets hit first: the sturdiest one (HP × defense, at the level it fights at) goes in front, in the center. A melee pokemon that takes much less stands diagonally behind it, out of the first target but one square from the fight, and each ranged one goes on the row from which its range reaches the enemy's front. It doesn't account for the opponent's team, types or passives.
 - **Set up on the board:** the button in the Positioning section opens the board with your whole list so you can set it up your way: drag each pokemon to a square (up to 5; dropping on another one swaps them, dragging back to the list takes it off) or, on mobile, tap the pokemon and then the square. A double click takes whoever is on the board off it and puts whoever is off it on the best free square, given who is already there (on an empty board, the square its stats call for). Each one gets an evaluation (good, could be better or bad) with the pros and cons of its square, by the same rules as the suggestion, and the site tells you who will be the first target. The setup is saved in this browser; **Use the suggestion** and **Clear** start over.
 
-The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and show a "?".
+The pokemon images come from the [PokeAPI](https://github.com/PokeAPI/sprites) project, by the sheet's Pokédex number (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar). Their name gets a compass icon, with a tooltip that explains what an Outland variant is.
+
+## Notices and license
+
+- The footer on every tab says where the images come from and carries the notices below.
+- Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners.
+- Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The values are estimates, with no guarantee.
+- **Privacy:** the site doesn't collect data. The list, board, theme and language are saved only in the user's browser. The hosting (Vercel) and the images (GitHub) receive the technical access data, such as the IP address.
+- **License:** all rights reserved. The code is public to be read, but it may not be copied, modified or published without permission. See [LICENSE](LICENSE).
 
 ## Market
 
-What a pokemon is worth, from real sales in the game's Price table: to price your own and to tell whether a listing is cheap.
+What a pokemon is worth, from real sales in the game's Market global history: to price your own and to tell whether a listing is cheap.
 
-- **Sales:** in the game, the Price table's **Export spreadsheet** button downloads a .csv with up to 5,000 sales (unfiltered, it covers a few hours; searching for a species first gives more of its history). Load one or several files, with the button or by dragging: repeated sales count once, and what falls within the last 30 days is saved in this browser. The same table's **Fragments** tab gives the price of the Z-Move Fragment and the AoE TM Disk Piece.
-- **Cleanup:** trades between accounts of the same person (seller and buyer with the same nick start, or one nick inside the other) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
-- **Nicks:** they're only used to find those trades, in the browser itself, and are discarded on reading. They're neither stored nor sent.
+- **Sales:** a collector asks for the Market global history every 30 seconds and publishes the sales every 30 minutes to the [data repository](https://github.com/davigurgel/pokeidle-mercado-dados), keeping the last 30 days. The tab reads from there only the family of the pokemon on the sheet and the TM pieces, and shows when the data was updated.
+- **Cleanup:** trades between accounts of the same person (flagged by the collector) and Coins sales under 1M, which are gold changing hands rather than a price, are left out.
+- **Nicks:** the collector drops nicks before publishing. They're not in the repository and never reach the site.
 - **Price a pokemon:** paste the sheet and see, in Coins and in Gems, the likely price, the range where half of them fell (25% to 75%) and what you get after the commission (15% in Coins; in Gems, 13% up to 500, 10% up to 5,000 and 7.5% above, by bracket), with the withdrawal value in dollars. With a listing price (e.g. 24M, 1.5B), the site says whether it is cheap, fair or expensive.
-- **Price:** every sale in the same market (Coins, Gems or shiny) counts, in three steps.
+- **Price:** sales without a TM from the pokemon's family, in the same market (Coins, Gems or shiny), count in three steps.
   - **Market curve:** how much the market pays for score, level and potency, fitted on all sales. The score already sums up the birth stats (IV, quality, potency and shiny); level counts separately, with extra weight above Lv 150.
   - **Weighted sales:** each sale only contributes how far above or below the curve it sold, with a weight. The same species weighs fully, the same family (evolution chain, with Outland and Mega apart) half, and other species almost nothing. Sales with similar score and level, the same potency and more recent ones weigh more (a sale from a week ago counts half). The price is the weighted median, and the likely range is the quartiles; with few sales weighing in, the range moves toward the market's typical width.
   - **Trend correction:** each sale from the last 7 days is priced only from earlier ones, and the median error is taken off.
   - When no sale of the species or family has a close score and level, the site warns that the price is less certain. With fewer than 20 sales in the market, the species median is used.
-- **Z-Move and AoE:** each TM on the sheet adds 10 fragments at the fragment's median price in the same currency (10 pieces make a TM). With no fragment sales in that currency, the site warns. Price table sales don't say who had a TM.
+- **Z-Move and AoE:** the base is the price of the pokemon without a TM, and each TM on the sheet adds 10 pieces at the piece's median price in the same currency (10 pieces make a TM). The **How the price was worked out** box shows the base, each TM and the total; with no piece sales in that currency, the site warns. When the species has sales with the same TMs, their price shows up for comparison.
+- **Top sale:** the species' most expensive sale in the last 30 days, in Coins and in Gems, with the date, level, score, potency, quality, TMs and the IV, value and refinement of each stat of the pokemon sold.
 - **Non-shiny Gems:** prices vary a lot for the same pokemon, so the site warns the value is only a reference.
 - **Gems floor:** many players sell common pokemon for up to 5 Gems. Those sales are counted separately, so they don't drag down the price of real sellers.
 - **Outland:** Outland variants are worth much less than the normal form and are recognized by name (Ancient Pupitar, Furious Gyarados…). An Outland-looking name the site doesn't know triggers a warning.
@@ -107,7 +119,7 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
 
     public/              # favicon, home screen icons, manifest and the link preview image (og-image.png)
     src/
-    ├── index.tsx        # title, tabs and the active tab (kept in the URL: #comparar, #xp, #time, #mercado)
+    ├── index.tsx        # title, tabs, footer and the active tab (kept in the URL: #comparar, #xp, #time, #mercado)
     ├── styles/
     │   ├── index.css    # puts the global styles together, in order
     │   ├── tokens.css   # what doesn't change with the theme (font, corners, timings) and the list of color variables
@@ -115,8 +127,14 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
     │   └── base.css     # page and field base styles, using only the variables
     ├── hooks/
     │   ├── useTheme.ts  # active theme: saved choice or the system's
-    │   └── useMarketData.ts # market sales, the same in the Market tab and in Build a team
-    ├── components/      # one component per folder, each with its own .module.css
+    │   └── useSpeciesMarket.ts # sales of a species' family and the data repository index
+    ├── pages/           # one folder per tab
+    │   ├── Compare/     # ComparePage.tsx and, in components/, the parts only the Compare tab uses
+    │   ├── Xp/          # XpPage.tsx and the parts of the XP calculator tab
+    │   ├── Team/        # TeamPage.tsx and the parts of the Build a team tab
+    │   └── Market/      # MarketPage.tsx and the parts of the Market tab
+    ├── layout/          # the site's frame: Header, Footer and what only they use
+    ├── components/      # generic, reusable components (icons, Modal, Toast, Tabs, types…)
     ├── i18n/
     │   ├── i18n.ts      # i18next setup: languages, detection and number format
     │   ├── locales/     # each language's texts: pt_BR.json, en_US.json and es_ES.json
@@ -126,6 +144,8 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
         ├── utils.ts     # sheet parsing, level scales and comparison
         ├── xp.ts        # XP curve, bonuses and time
         ├── team.ts      # roles, range, power and team building
+        ├── typeChart.ts # type chart and each pokemon's strengths and weaknesses
+        ├── outland.ts   # normal species of each Outland variant, for the image
         ├── storage.ts   # pokemon list saved in the browser
         ├── spreadsheet.ts # export and import the list as an .xlsx spreadsheet
         ├── positioning.ts # PvP board and where each team member goes
@@ -133,11 +153,12 @@ What a pokemon is worth, from real sales in the game's Price table: to price you
         ├── language.ts  # the site's languages, each one's address and picking the browser's language
         ├── meta.ts      # title, description and link preview for each language (vite.config.ts generates en/ and es/)
         ├── theme.ts     # site themes, saved choice and the system theme
-        ├── market.ts    # Price table .csv (pokemon and fragments), Outland and cleanup
+        ├── market.ts    # Outland, TM piece names, short prices and sale dates
+        ├── marketRepo.ts # reads the data repository's index and files
+        ├── marketLoader.ts # fetches from the data repository, cached: only today's file is fetched again
         ├── family.ts    # price family: evolution chain, with Outland and Mega apart
         ├── evolutionChains.ts # evolution chain of each species (from PokeAPI)
         ├── pricing.ts   # price: market curve, weighted sales, trend correction and TM value
-        ├── marketStorage.ts # sales and fragments saved in the browser, without nicks
         ├── commission.ts # Market commission and the Gems withdrawal value
         ├── share.ts     # home link in the open language and the route: system share sheet or copy
         └── *.test.ts    # tests

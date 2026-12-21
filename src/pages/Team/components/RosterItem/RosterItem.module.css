@@ -1,0 +1,197 @@
+.item {
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.withSprite {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.header > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.power {
+  flex-shrink: 0;
+}
+
+/* Nome e nota, com o alcance logo ao lado. */
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.range {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  color: var(--loss);
+  background: color-mix(in srgb, var(--loss) 12%, transparent);
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -2px 0 8px;
+}
+
+.details {
+  margin: -4px 0 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.level {
+  width: 100px;
+  padding: 5px 7px;
+}
+
+.select {
+  padding: 5px 7px;
+}
+
+.tag {
+  width: 140px;
+  padding: 5px 7px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.advice {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.inTeam {
+  color: var(--gain);
+}
+
+.enters {
+  color: var(--accent);
+}
+
+.blocked {
+  color: var(--loss);
+}
+
+/*
+ * Celular (até 600px, a mesma quebra do Toast): a imagem fica só ao lado do nome,
+ * e os campos usam a largura inteira do card, em grade de duas colunas:
+ *   Nível         | Função
+ *   Identificação (linha inteira)
+ *   Z-Move        | TM AoE
+ */
+@media (max-width: 600px) {
+  .withSprite {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .header {
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .types,
+  .details,
+  .fields,
+  .advice,
+  .matchups {
+    grid-column: 1 / -1;
+  }
+
+  .types {
+    margin: 8px 0 0;
+  }
+
+  .details {
+    margin: 8px 0 0;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 10px;
+  }
+
+  .tagField {
+    grid-column: 1 / -1;
+  }
+
+  .level,
+  .select,
+  .tag {
+    width: 100%;
+  }
+
+  .check {
+    padding-bottom: 0;
+  }
+}

@@ -2,13 +2,14 @@ import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n/i18n';
-import ComparePage from './components/ComparePage/ComparePage';
-import Header from './components/Header/Header';
-import MarketPage from './components/MarketPage/MarketPage';
+import ComparePage from './pages/Compare/ComparePage';
+import Footer from './layout/Footer/Footer';
+import Header from './layout/Header/Header';
+import MarketPage from './pages/Market/MarketPage';
 import Tabs from './components/Tabs/Tabs';
-import TeamPage from './components/TeamPage/TeamPage';
+import TeamPage from './pages/Team/TeamPage';
 import type { TabItem } from './components/Tabs/Tabs';
-import XpPage from './components/XpPage/XpPage';
+import XpPage from './pages/Xp/XpPage';
 import type { TabId } from './utils/types';
 import { TAB_IDS, tabFromHash } from './utils/utils';
 import './styles/index.css';
@@ -40,10 +41,13 @@ const App = () => {
   const tabItems: TabItem<TabId>[] = TAB_IDS.map((id) => ({ id, label: t(`tabs.${id}`), content: PAGES[id] }));
 
   return (
-    <main className={styles.main}>
-      <Header />
-      <Tabs label={t('app.toolsLabel')} tabs={tabItems} activeId={activeTab} onChange={changeTab} />
-    </main>
+    <>
+      <main className={styles.main}>
+        <Header />
+        <Tabs label={t('app.toolsLabel')} tabs={tabItems} activeId={activeTab} onChange={changeTab} />
+      </main>
+      <Footer />
+    </>
   );
 };
 

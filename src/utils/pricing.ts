@@ -49,8 +49,11 @@ const rangeOf = (prices: number[]): PriceRange => {
   return { median: quantile(sorted, 0.5), low: quantile(sorted, 0.25), high: quantile(sorted, 0.75) };
 };
 
-// "2026-12-20 17:56" em dias, para medir a idade de uma venda.
-const saleDay = (date: string): number => Date.parse(`${date.slice(0, 10)}T${date.slice(11, 16) || '00:00'}:00Z`) / 86_400_000;
+// A idade de uma venda, em dias.
+const saleDay = (at: number): number => at / 86_400_000;
+
+// Venda de pokemon com Z-Move ou AoE: o preço dela inclui o TM, então fica fora da base (o TM entra somado depois).
+const hasTm = (sale: MarketSale): boolean => sale.zMove !== null || sale.aoe;
 
 // ---------- Curva do mercado ----------
 
@@ -191,9 +194,9 @@ export const DISTANT_LIKENESS = 0.25;
 // Abaixo disso, a largura da faixa vai se aproximando da largura típica do mercado.
 export const SPREAD_PRIOR = 8;
 
-// As vendas que contam como preço de verdade nesse mercado: em Gemas sem shiny, o piso fica de fora.
+// As vendas que contam como preço de verdade nesse mercado: sem TM e, em Gemas sem shiny, sem o piso.
 const marketSales = (sales: MarketSale[], currency: Currency, shiny: boolean): MarketSale[] =>
-  sales.filter((sale) => sale.currency === currency && sale.shiny === shiny
+  sales.filter((sale) => sale.currency === currency && sale.shiny === shiny && !hasTm(sale)
     && !(currency === 'gems' && !shiny && sale.price <= GEM_FLOOR_MAX));
 
 const pointQuery = (sale: MarketSale): QueryPoint => ({
@@ -260,7 +263,7 @@ const buildMarket = (sales: MarketSale[]): Market | null => {
     sale,
     species: speciesKey(sale.species),
     family: priceFamily(sale.species),
-    day: saleDay(sale.date),
+    day: saleDay(sale.at),
     residual: Math.log(sale.price) - dot(curve, saleFeatures(sale)),
   }));
   const newestDay = points.reduce((newest, point) => Math.max(newest, point.day), -Infinity);
@@ -309,8 +312,9 @@ const TM_KINDS: FragmentKind[] = ['zMove', 'aoe'];
 export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Currency): PriceEstimate | null => {
   const key = speciesKey(query.species);
   const family = priceFamily(query.species);
-  const species = data.sales.filter((sale) => sale.currency === currency && sale.shiny === query.shiny
+  const sameSpecies = data.sales.filter((sale) => sale.currency === currency && sale.shiny === query.shiny
     && speciesKey(sale.species) === key);
+  const species = sameSpecies.filter((sale) => !hasTm(sale));
   const splitsFloor = currency === 'gems' && !query.shiny;
   const floor = splitsFloor ? species.filter((sale) => sale.price <= GEM_FLOOR_MAX) : [];
   const priced = splitsFloor ? species.filter((sale) => sale.price > GEM_FLOOR_MAX) : species;
@@ -361,7 +365,10 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
   });
   const extra = tms.reduce((sum, tm) => sum + tm.total, 0);
   const related = market ? market.points.filter((point) => point.species === key || point.family === family) : [];
-  const dates = [...species, ...related.map((point) => point.sale)].map((sale) => sale.date).sort();
+  const lastSale = [...species, ...related.map((point) => point.sale)].reduce((newest, sale) => Math.max(newest, sale.at), 0);
+  const withSameTms = sameSpecies
+    .filter((sale) => (sale.zMove !== null) === query.zMove && sale.aoe === query.aoe && hasTm(sale))
+    .map((sale) => sale.price);
 
   return {
     currency,
@@ -376,7 +383,8 @@ export const estimatePrice = (data: MarketData, query: PriceQuery, currency: Cur
     base,
     tms,
     missingTms,
-    lastSale: dates[dates.length - 1],
+    lastSale,
+    sameTms: withSameTms.length > 0 ? { ...rangeOf(withSameTms), count: withSameTms.length } : null,
     floor: floor.length > 0 && priced.length > 0 ? { count: floor.length, median: median(floor.map((sale) => sale.price)) } : null,
   };
 };
@@ -404,6 +412,17 @@ export const listingVerdict = (price: number, estimate: PriceEstimate): ListingV
   if (price < estimate.low) return 'cheap';
   if (price > estimate.high) return 'expensive';
   return 'fair';
+};
+
+// ---------- Maior venda ----------
+
+// A venda mais cara da espécie numa moeda, nos dias que o repositório guarda (com ou sem TM e shiny):
+// a página mostra a ficha dela inteira.
+export const topSale = (sales: MarketSale[], species: string, currency: Currency): MarketSale | null => {
+  const key = speciesKey(species);
+  return sales
+    .filter((sale) => sale.currency === currency && speciesKey(sale.species) === key)
+    .reduce<MarketSale | null>((best, sale) => (!best || sale.price > best.price ? sale : best), null);
 };
 
 // ---------- Teste contra vendas passadas ----------

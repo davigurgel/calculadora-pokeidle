@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MIN_MODEL_SALES, backtest, estimatePrice, fitCurve, fragmentPrice, headlineEstimate, listingVerdict, median, weightedQuantile,
+  MIN_MODEL_SALES, backtest, estimatePrice, fitCurve, fragmentPrice, headlineEstimate, listingVerdict, median, topSale, weightedQuantile,
 } from './pricing';
 import type { FragmentSale, MarketData, MarketSale, PriceQuery } from './types';
 
+// "2026-12-20 10:00" (UTC) em ms.
+const when = (text: string): number => Date.parse(`${text.replace(' ', 'T')}:00Z`);
+
+const NO_STATS = { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null, SPD: null };
+
+let nextId = 1;
+
 const sale = (overrides: Partial<MarketSale>): MarketSale => ({
-  date: '2026-12-20 10:00',
+  id: nextId++,
+  at: when('2026-12-20 10:00'),
   species: 'Gengar',
   level: 300,
   currency: 'coins',
@@ -15,11 +23,17 @@ const sale = (overrides: Partial<MarketSale>): MarketSale => ({
   ivTotal: 130,
   potency: 1,
   quality: 1.2,
+  zMove: null,
+  aoe: false,
+  ivs: NO_STATS,
+  stats: NO_STATS,
+  refine: { HP: null, ATK: null, DEF: null, 'SP.ATK': null, 'SP.DEF': null },
+  refineTotal: 0,
   ...overrides,
 });
 
 const fragment = (overrides: Partial<FragmentSale>): FragmentSale => ({
-  date: '2026-12-20 10:00', kind: 'zMove', currency: 'gems', price: 100, quantity: 1, ...overrides,
+  id: nextId++, at: when('2026-12-20 10:00'), kind: 'zMove', currency: 'gems', price: 100, quantity: 1, ...overrides,
 });
 
 const market = (sales: MarketSale[], fragments: FragmentSale[] = []): MarketData => ({ sales, fragments });
@@ -79,9 +93,9 @@ describe('preço pelas vendas pesadas', () => {
   });
 
   it('venda recente pesa mais que venda antiga', () => {
-    const old = [10, 10, 10].map((millions) => sale({ date: '2026-12-01 10:00', price: millions * 1e6 }));
-    const recent = [30, 30].map((millions) => sale({ date: '2026-12-20 10:00', price: millions * 1e6 }));
-    const filled = filler().map((item) => ({ ...item, date: '2026-12-10 10:00' }));
+    const old = [10, 10, 10].map((millions) => sale({ at: when('2026-12-01 10:00'), price: millions * 1e6 }));
+    const recent = [30, 30].map((millions) => sale({ at: when('2026-12-20 10:00'), price: millions * 1e6 }));
+    const filled = filler().map((item) => ({ ...item, at: when('2026-12-10 10:00') }));
     expect(estimatePrice(market([...old, ...recent, ...filled]), query, 'coins')?.median).toBeGreaterThan(20e6);
   });
 
@@ -135,7 +149,7 @@ describe('correção de tendência', () => {
     const day = 1 + Math.floor(index / 40);
     return sale({
       species: ['Pidgey', 'Rattata', 'Spearow', 'Zubat'][index % 4],
-      date: `2026-12-${String(day).padStart(2, '0')} ${String(index % 24).padStart(2, '0')}:00`,
+      at: when(`2026-12-${String(day).padStart(2, '0')} ${String(index % 24).padStart(2, '0')}:00`),
       grade: 3.5 + (index % 5) * 0.1,
       price: Math.round(25e6 * 1.1 ** day),
     });
@@ -183,6 +197,21 @@ describe('TM', () => {
     expect(estimate).toMatchObject({ median: 250, tms: [], missingTms: ['zMove'] });
   });
 
+  it('vendas com TM ficam fora da base, mas entram na comparação com os mesmos TMs', () => {
+    const plain = [200, 250, 300].map((price) => sale({ currency: 'gems', price }));
+    const withZMove = [1900, 2100].map((price) => sale({ currency: 'gems', price, zMove: 'Ghost' }));
+    const withAoe = [sale({ currency: 'gems', price: 5000, aoe: true })];
+    const fragments = [fragment({ price: 100 })];
+    const estimate = estimatePrice(market([...plain, ...withZMove, ...withAoe], fragments), { ...query, zMove: true }, 'gems');
+    expect(estimate?.base.median).toBe(250);
+    expect(estimate?.sameTms).toMatchObject({ median: 2000, count: 2 });
+  });
+
+  it('sem TM na ficha não há comparação com TMs', () => {
+    const sales = [200, 250, 300].map((price) => sale({ currency: 'gems', price }));
+    expect(estimatePrice(market(sales), query, 'gems')?.sameTms).toBeNull();
+  });
+
   it('o preço do fragmento é a mediana das vendas dele', () => {
     const fragments = [fragment({ price: 80 }), fragment({ price: 100 }), fragment({ price: 9000 }), fragment({ price: 120 })];
     expect(fragmentPrice(fragments, 'zMove', 'gems')).toEqual({ median: 100, count: 3 });
@@ -203,5 +232,15 @@ describe('preço de cara e anúncio', () => {
     expect(listingVerdict(15e6, estimate)).toBe('cheap');
     expect(listingVerdict(24e6, estimate)).toBe('fair');
     expect(listingVerdict(40e6, estimate)).toBe('expensive');
+  });
+});
+
+describe('topSale', () => {
+  it('é a venda mais cara da espécie naquela moeda, com ou sem TM', () => {
+    const best = sale({ price: 90_000_000, zMove: 'Ghost' });
+    const sales = [sale({ price: 30_000_000 }), best, sale({ species: 'Pidgey', price: 500_000_000 }), sale({ currency: 'gems', price: 999 })];
+    expect(topSale(sales, 'gengar', 'coins')).toBe(best);
+    expect(topSale(sales, 'Gengar', 'gems')?.price).toBe(999);
+    expect(topSale(sales, 'Mew', 'coins')).toBeNull();
   });
 });

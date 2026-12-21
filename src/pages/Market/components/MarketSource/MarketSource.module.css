@@ -1,0 +1,36 @@
+.source {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.line {
+  margin: 0;
+}
+
+.line + .line {
+  margin-top: 4px;
+}
+
+.error {
+  margin: 0 0 4px;
+  color: var(--loss);
+}
+
+.retry {
+  padding: 2px 8px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.link {
+  color: var(--accent);
+}

@@ -34,6 +34,8 @@ Pega la ficha de cada pokemon (botón **Copiar p/ ChatGPT** de la ficha en el ju
   | Showdown | tope en 150 | Nv 1000 lucha como 150 |
 
 - **Nivel usado:** el de cada ficha o el mismo nivel para todos.
+- **Ficha leída:** cada card muestra la imagen del pokemon y sus tipos en etiquetas de color.
+- **Limpiar:** borra las fichas y vuelve la pestaña al inicio, con **Deshacer** en el aviso.
 - **Resultado:**
   - el ganador y la diferencia con el 2.º;
   - un ranking con una barra del poder total, las etiquetas de los stats en los que cada uno es el mejor y el nivel en el que cada uno empataría con el 1.º;
@@ -47,12 +49,12 @@ Mira cuánto XP falta hasta un nivel y cuánto tiempo lleva a tu ritmo actual.
 
 - **Datos:**
   - quién va a subir (entrenador o pokemon);
-  - nivel actual y el XP ya hecho dentro de él;
+  - nivel actual y el progreso dentro de él, en % (como lo muestra el juego) o en XP;
   - nivel deseado;
   - XP por hora (del panel **Sesión** del juego);
   - los bonos que ya están activos.
 - **Resultado:** el tiempo hasta el nivel deseado, el XP que falta, cuánto falta para el próximo nivel y la tabla **"¿Y si activo un bono más?"**.
-- **Bonos:** se multiplican, como en el juego. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon.
+- **Bonos:** se multiplican, como en el juego. Con algún bono marcado, el sitio muestra tu XP por hora sin ellos. El XP Boost vale solo para el entrenador y el XP Boost Pokemon solo para el pokemon.
 - **Boost de los Rezagados:** se calcula por tramos, ×500 hasta el nivel 3000 y ×10 hasta el nivel objetivo.
 
 El tiempo supone que el XP por hora se mantiene igual hasta el final. Como sube cuando cambias a hunts más altas, el tiempo real tiende a ser menor.
@@ -62,9 +64,10 @@ El tiempo supone que el XP por hora se mantiene igual hasta el final. Como sube 
 Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana para pegar la ficha. La lista se guarda en este navegador.
 
 - **Lista:** cada pokemon aparece con su sprite en pixel art y el alcance junto al nombre (ej.: "Gengar - 4🏹").
+- **Tipos:** cada card muestra los tipos del pokemon en etiquetas de color, y el acordeón **Tipos: fortalezas y debilidades** abre la tabla de tipos de la wiki para él: de qué recibe más daño (×2 o ×4), qué resiste (×0,5 o ×0,25), a qué es inmune, y contra qué los golpes de sus tipos son fuertes (×2) o débiles (×0,5 o nada). En la hunt estos efectos aumentan (×2 pasa a ×2,5).
 - **Quitar y deshacer:** la papelera pide confirmación, y luego un aviso permite deshacerlo durante unos segundos.
 - **Hoja de cálculo:** **Exportar planilla de cálculo** descarga la lista y la configuración en un archivo .xlsx (se abre en Excel y en Google Sheets). **Importar hoja de cálculo** vuelve a cargar ese archivo, por ejemplo en otro navegador o después de borrar los datos del sitio. Si ya hay una lista, el sitio pregunta si quieres sustituirla o sumar las fichas nuevas (las repetidas quedan fuera). El aviso después de importar también permite deshacerlo. No edites la columna de la ficha: de ella el sitio saca el pokemon.
-- **Cuánto vale:** con ventas cargadas en la pestaña Mercado, cada pokemon de la lista muestra un "Vale ~24M Coins" (shiny, en Gemas), por la mediana de las ventas parecidas.
+- **Cuánto vale:** cada pokemon de la lista muestra un "Vale ~24M Coins" (shiny, en Gemas), por las ventas de la pestaña Mercado.
 - **Edición sin volver a pegar:** en cada pokemon puedes cambiar el nivel, la función, la identificación, el Z-Move y el TM AoE.
 - **Composición:** eliges cuántos puestos de Tank, Bruiser y Carry tiene el equipo; lo que sobra hasta 5 son puestos libres. Hay uno por defecto (1 Tank, 2 Bruisers, 2 Carries) y el atajo **Solo los 5 más fuertes**. Si falta pokemon de una función, el puesto va para el más fuerte que queda, con un icono ⓘ que explica el motivo.
 - **Función sugerida:** Carry para quien ataca a distancia (alcance del tablero del PvP, por los stats base). En cuerpo a cuerpo, Tank para quien defiende más de lo que pega y Bruiser para quien pega más.
@@ -75,22 +78,31 @@ Registra tus pokemon con el botón **Añadir pokemon**, que abre una ventana par
 - **Posicionamiento:** en el PvP, el Gimnasio, el Mundial y el Showdown, el sitio dibuja tu mitad del tablero (las 30 casillas: 6, 8, 8, 4 y 4) con una casilla para cada uno del equipo, y explica el motivo. Todo pokemon ataca al enemigo más cercano, así que el que está más adelante recibe primero: delante, en el centro, va el que más aguanta (HP × defensa, en el nivel con que lucha). El cuerpo a cuerpo que aguanta mucho menos queda en diagonal detrás de él, fuera del primer objetivo pero a una casilla de la pelea, y cada tirador va en la fila desde la que su alcance llega al frente del enemigo. No tiene en cuenta el equipo del rival, los tipos ni las pasivas.
 - **Armar en el tablero:** el botón de la sección Posicionamiento abre el tablero con toda tu lista para que lo armes a tu manera: arrastra cada pokemon a una casilla (hasta 5; soltar encima de otro los intercambia, arrastrar de vuelta a la lista lo quita) o, en el celular, toca el pokemon y luego la casilla. Doble clic quita del tablero al que está en él y pone al que está fuera en la mejor casilla libre, según quién ya está allí (con el tablero vacío, en la casilla que piden sus atributos). Cada uno recibe una evaluación (buena, se puede mejorar o mala) con los pros y contras de su casilla, con las mismas reglas de la sugerencia, y el sitio dice quién será el primer objetivo. El armado se guarda en este navegador; **Usar la sugerencia** y **Limpiar** empiezan de nuevo.
 
-Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y aparecen con un "?".
+Las imágenes de los pokemon vienen del proyecto [PokeAPI](https://github.com/PokeAPI/sprites), por el número de la Pokédex de la ficha (en la versión shiny cuando el pokemon es shiny). Las variantes de Outland no tienen imagen allí y usan la de la especie normal (Ancient Pupitar muestra a Pupitar). Su nombre lleva un icono de brújula, con un globo que explica qué es la variante de Outland.
+
+## Avisos y licencia
+
+- El pie de página de todas las pestañas dice de dónde vienen las imágenes y lleva los avisos de abajo.
+- Pokémon y los nombres de los pokemon son marcas de Nintendo, Creatures Inc. y GAME FREAK inc. Las imágenes pertenecen a sus dueños.
+- Sitio de fans, no oficial: no tiene relación con PokeIdle, Nintendo ni The Pokémon Company. Los valores son estimaciones, sin garantía.
+- **Privacidad:** el sitio no recoge datos. La lista, el tablero, el tema y el idioma se guardan solo en el navegador de quien lo usa. El alojamiento (Vercel) y las imágenes (GitHub) reciben los datos técnicos de acceso, como la IP.
+- **Licencia:** todos los derechos reservados. El código es público para leerlo, pero no se puede copiar, modificar ni publicar sin permiso. Mira el [LICENSE](LICENSE).
 
 ## Mercado
 
-Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.
+Cuánto vale un pokemon, por las ventas reales del Historial global del Mercado del juego: para ponerle precio al tuyo y para saber si un anuncio está barato.
 
-- **Ventas:** en el juego, el botón **Exportar planilla** de la Tabla de precios descarga un .csv con hasta 5.000 ventas (sin filtro, cubre pocas horas; buscar una especie antes trae más historial de ella). Carga uno o varios archivos, con el botón o arrastrando: las ventas repetidas entran una sola vez, y queda guardado en este navegador lo que cae en los últimos 30 días. La pestaña **Fragmentos** de la misma tabla da el precio del Fragmento de Z-Move y de la AoE TM Disk Piece.
-- **Limpieza:** quedan fuera los intercambios entre cuentas de la misma persona (vendedor y comprador con el mismo comienzo de nick, o un nick dentro del otro) y las ventas en Coins por debajo de 1M, que son oro pasando de mano, no precio.
-- **Nicks:** solo sirven para encontrar esos intercambios, en el propio navegador, y se descartan al leer. No se guardan ni se envían.
+- **Ventas:** un recolector pide el Historial global del Mercado cada 30 segundos y publica las ventas cada 30 minutos en el [repositorio de datos](https://github.com/davigurgel/pokeidle-mercado-dados), con los últimos 30 días. La pestaña lee de ahí solo la familia del pokemon de la ficha y las piezas de TM, y muestra cuándo se actualizaron los datos.
+- **Limpieza:** quedan fuera los intercambios entre cuentas de la misma persona (marcados por el recolector) y las ventas en Coins por debajo de 1M, que son oro pasando de mano, no precio.
+- **Nicks:** el recolector descarta los nicks antes de publicar. No están en el repositorio ni pasan por el sitio.
 - **Tasar:** pega la ficha y mira, en Coins y en Gemas, el precio probable, la franja donde quedó la mitad de ellas (del 25% al 75%) y cuánto recibes tras la comisión (15% en Coins; en Gemas, 13% hasta 500, 10% hasta 5.000 y 7,5% por encima, por tramo), con el valor del retiro en dólares. Con el precio de un anuncio (ej.: 24M, 1,5B), el sitio dice si está barato, en precio o caro.
-- **Precio:** toda venta del mismo mercado (Coins, Gemas o shiny) entra en la cuenta, en tres pasos.
+- **Precio:** las ventas sin TM de la familia del pokemon, en el mismo mercado (Coins, Gemas o shiny), entran en la cuenta en tres pasos.
   - **Curva del mercado:** cuánto paga el mercado por nota, nivel y potencia, ajustada con todas las ventas. La nota ya resume los stats de nacimiento (IV, calidad, potencia y shiny); el nivel cuenta aparte, con peso extra por encima del Nv 150.
   - **Ventas ponderadas:** de cada venta entra solo cuánto salió por encima o por debajo de la curva, con un peso. La misma especie pesa todo, la misma familia (cadena evolutiva, con Outland y Mega aparte) la mitad, y las otras especies casi nada. Pesan más las de nota y nivel parecidos, la misma potencia y las más recientes (una venta de hace una semana vale la mitad). El precio es la mediana ponderada, y la franja probable son los cuartiles; con pocas ventas pesando, la franja se acerca al ancho típico del mercado.
   - **Corrección de tendencia:** cada venta de los últimos 7 días se tasa solo con las anteriores, y se descuenta el error mediano.
   - Cuando ninguna venta de la especie o de la familia tiene nota y nivel cercanos, el sitio avisa que el precio es más incierto. Con menos de 20 ventas en el mercado, vale la mediana de la especie.
-- **Z-Move y AoE:** cada TM de la ficha suma 10 fragmentos al precio mediano del fragmento en la misma moneda (10 piezas hacen un TM). Sin ventas del fragmento en esa moneda, el sitio avisa. Las ventas de la Tabla de precios no dicen quién tenía TM.
+- **Z-Move y AoE:** la base es el precio del pokemon sin TM, y cada TM de la ficha suma 10 piezas al precio mediano de la pieza en la misma moneda (10 piezas hacen un TM). El cuadro **Cómo se hizo la cuenta** muestra la base, cada TM y el total; sin ventas de la pieza en esa moneda, el sitio avisa. Cuando hay ventas de la especie con los mismos TMs, su precio aparece para comparar.
+- **Mayor venta:** la venta más cara de la especie en los últimos 30 días, en Coins y en Gemas, con la fecha, el nivel, la nota, la potencia, la calidad, los TMs y el IV, el valor y el refinamiento de cada stat del pokemon vendido.
 - **Gemas sin shiny:** los precios varían mucho para el mismo pokemon, así que el sitio avisa que el valor es solo una referencia.
 - **Piso en Gemas:** mucha gente vende pokemon común por hasta 5 Gemas. Esas ventas se cuentan aparte, para no hundir el precio de quien vende de verdad.
 - **Outland:** las variantes de Outland valen mucho menos que la forma normal y se reconocen por el nombre (Ancient Pupitar, Furious Gyarados…). Un nombre con pinta de Outland que el sitio no conoce genera un aviso.
@@ -107,7 +119,7 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
 
     public/              # favicon, íconos de la pantalla de inicio, manifiesto y la imagen de la vista previa del enlace (og-image.png)
     src/
-    ├── index.tsx        # título, pestañas y la pestaña activa (guardada en la URL: #comparar, #xp, #time, #mercado)
+    ├── index.tsx        # título, pestañas, pie de página y la pestaña activa (guardada en la URL: #comparar, #xp, #time, #mercado)
     ├── styles/
     │   ├── index.css    # junta los estilos globales, en orden
     │   ├── tokens.css   # lo que no cambia con el tema (fuente, esquinas, tiempos) y la lista de variables de color
@@ -115,8 +127,14 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
     │   └── base.css     # base de la página y de los campos, solo con las variables
     ├── hooks/
     │   ├── useTheme.ts  # tema activo: elección guardada o el del sistema
-    │   └── useMarketData.ts # ventas del mercado, las mismas en la pestaña Mercado y en Armar equipo
-    ├── components/      # un componente por carpeta, cada uno con su .module.css
+    │   └── useSpeciesMarket.ts # ventas de la familia de una especie y el índice del repositorio de datos
+    ├── pages/           # una carpeta por pestaña
+    │   ├── Compare/     # ComparePage.tsx y, en components/, las partes que solo usa la pestaña Comparar
+    │   ├── Xp/          # XpPage.tsx y las partes de la pestaña Calcular XP
+    │   ├── Team/        # TeamPage.tsx y las partes de la pestaña Armar equipo
+    │   └── Market/      # MarketPage.tsx y las partes de la pestaña Mercado
+    ├── layout/          # el marco del sitio: Header, Footer y lo que solo ellos usan
+    ├── components/      # componentes genéricos y reutilizables (íconos, Modal, Toast, Tabs, tipos…)
     ├── i18n/
     │   ├── i18n.ts      # configuración de i18next: idiomas, detección y formato de los números
     │   ├── locales/     # textos de cada idioma: pt_BR.json, en_US.json y es_ES.json
@@ -126,6 +144,8 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
         ├── utils.ts     # lectura de la ficha, escalas de nivel y comparación
         ├── xp.ts        # curva de XP, bonos y tiempo
         ├── team.ts      # funciones, alcance, poder y armado del equipo
+        ├── typeChart.ts # tabla de tipos y fortalezas y debilidades de cada pokemon
+        ├── outland.ts   # especie normal de cada variante de Outland, para la imagen
         ├── storage.ts   # lista de pokemon guardada en el navegador
         ├── spreadsheet.ts # exportar e importar la lista en una hoja .xlsx
         ├── positioning.ts # tablero del PvP y dónde va cada uno del equipo
@@ -133,11 +153,12 @@ Cuánto vale un pokemon, según las ventas reales de la Tabla de precios del jue
         ├── language.ts  # idiomas del sitio, la dirección de cada uno y elección del idioma del navegador
         ├── meta.ts      # título, descripción y vista previa del enlace de cada idioma (vite.config.ts genera en/ y es/)
         ├── theme.ts     # temas del sitio, elección guardada y el tema del sistema
-        ├── market.ts    # .csv de la Tabla de precios (pokemon y fragmentos), Outland y limpieza
+        ├── market.ts    # Outland, nombre de las piezas de TM, precio corto y fecha de la venta
+        ├── marketRepo.ts # lectura del índice y de los archivos del repositorio de datos
+        ├── marketLoader.ts # búsqueda en el repositorio, con caché: solo el archivo de hoy se busca de nuevo
         ├── family.ts    # familia de precio: cadena evolutiva, con Outland y Mega aparte
         ├── evolutionChains.ts # cadena evolutiva de cada especie (del PokeAPI)
         ├── pricing.ts   # precio: curva del mercado, ventas ponderadas, corrección de tendencia y el valor de los TMs
-        ├── marketStorage.ts # ventas y fragmentos guardados en el navegador, sin los nicks
         ├── commission.ts # comisión del Mercado y el valor del retiro de las Gemas
         ├── share.ts     # enlace de inicio en el idioma abierto y el camino: ventana del sistema o copiar
         └── *.test.ts    # pruebas

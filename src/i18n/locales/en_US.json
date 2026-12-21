@@ -51,6 +51,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Outland variant",
+    "outlandInfo": "Outland variant: only caught in the Outland, it doesn't evolve, is never shiny and can't enter the Showdown. The image is the normal species' one.",
     "level": "Level",
     "levelShort": "Lv {{level, integer}}",
     "tag": "Label",
@@ -73,6 +75,12 @@
     },
     "tagPlaceholder": "Label (e.g. alt, lv 397, P3)",
     "addCard": "Add pokemon",
+    "clear": {
+      "button": "Clear",
+      "hint": "Erases the sheets and resets the tab",
+      "title": "Comparison cleared",
+      "done": "The sheets and options are back to the start."
+    },
     "status": {
       "waiting": "Waiting for the sheet.",
       "invalid": "Couldn't find the level and the 6 stats. Paste the whole sheet."
@@ -118,12 +126,22 @@
     },
     "currentLevel": "Current level",
     "currentLevelPlaceholder": "e.g. 397",
-    "xpInLevel": "XP already earned in this level",
+    "levelProgress": "Progress in this level",
+    "progressUnit": "Progress unit",
+    "progressUnits": {
+      "percent": "%",
+      "xp": "XP"
+    },
+    "levelProgressPlaceholder": {
+      "percent": "e.g. 37.5",
+      "xp": "XP already earned"
+    },
     "targetLevel": "Target level",
     "targetLevelPlaceholder": "e.g. 500",
     "xpPerHour": "XP per hour",
     "xpPerHourPlaceholder": "from the Session panel",
     "activeBonuses": "Bonuses on right now (already in your XP per hour)",
+    "baseRate": "Without the checked bonuses (×{{multiplier}}), your XP per hour would be {{xp, integer}}.",
     "atrasadosTarget": "Late Joiner Boost target",
     "atrasadosTargetSimulate": "Late Joiner Boost target (to simulate)",
     "atrasadosTargetPlaceholder": "level of #1,000 in the ranking",
@@ -141,6 +159,7 @@
       "currentLevel": "Enter your current level.",
       "targetLevel": "The target level must be higher than the current one.",
       "xpInLevel": "The XP within the level is more than Lv {{level, integer}} requires ({{xp, integer}}).",
+      "levelPercent": "The level percentage must be below 100%.",
       "xpPerHour": "Enter your XP per hour.",
       "atrasadosTarget": "Enter the Late Joiner Boost target level."
     },
@@ -310,7 +329,6 @@
     },
     "notes": [
       "The list is saved in this browser. It doesn't go to your game account or to other devices.",
-      "The pokemon images come from the PokeAPI project, by the sheet's Pokédex number. Outland variants have no image there and show a \"?\".",
       "The ⚔ on the cards is an estimated value. It starts from the sheet's ⚔, the one from the \"Strongest Pokemon\" ranking. Since ⚔ = level × 10 × score, the site swaps the real level for the level the pokemon fights at in each arena. It's an estimate for comparing your pokemon with each other: the PvP Power and the PvE Power on the game's card use a different formula, which the wiki doesn't publish and the copied sheet doesn't include. A sheet without ⚔ uses the sum of HP, ATK, DEF, SP.ATK and SP.DEF. Z-Move and AoE break ties between equal powers.",
       "In the hunt only the active pokemon fights, so the site points out a single hunter. The wiki says the AoE TM hits everything in an 11×11 area and that an area attack clears a pack, so whoever has AoE scores their ⚔ times the number of wild pokemon per pack. The wiki doesn't give the pack size: the default is 5 and you can adjust it in the field. The composition doesn't apply in the hunt.",
       "Range follows the PvP board rule: slack = SP.ATK − the higher of ATK and HP, from the species' base stats. Zero or negative slack is melee; 1 to 24, 2 squares; 25 to 49, 3; 50 or more, 4.",
@@ -371,76 +389,99 @@
     }
   },
   "market": {
-    "intro": "What a pokemon is worth, from real sales in the game's Price table: to price your own and to tell whether a listing is cheap.",
+    "intro": "How much a pokemon is worth, from real sales in the Market's Global History: to price yours and to tell whether a listing is cheap.",
     "data": {
-      "heading": "Market sales",
-      "howTo": "In the game, open the Market, the Price table (the clipboard) and tap Export spreadsheet: on the Pokemon tab, for pokemon prices; on the Fragments tab, for the price of the Z-Move Fragment and the AoE TM Disk Piece, which goes into the value of pokemon with a TM. Each file holds at most 5,000 sales; searching for a species before exporting gives more of its history. You can load several files: repeated sales count only once.",
-      "load": "Load .csv",
-      "drop": "or drag the files here",
-      "dropActive": "Drop to load",
-      "clear": "Delete sales",
-      "clearTitle": "Delete all loaded sales",
-      "confirmTitle": "Delete the sales?",
-      "confirmMessage": "The loaded sales leave this browser. To see prices again, load the .csv again.",
-      "empty": "No sales loaded yet.",
-      "overview_one": "{{count, integer}} sale, from {{first}} to {{last}}",
-      "overview_other": "{{count, integer}} sales, from {{first}} to {{last}}",
-      "split": "Coins: {{coins, integer}} · Gems: {{gems, integer}} · Outland: {{outland, integer}}",
-      "reading": "Reading the files…",
-      "imported": "New sales: {{added, integer}} · fragments: {{fragments, integer}} · repeated: {{duplicates, integer}}",
-      "discarded": "Left out: trades between accounts of the same person: {{selfTrades, integer}} · nonsense price: {{junk, integer}} · unreadable lines: {{invalid, integer}}",
-      "unknownOutland": "Outland-looking names the calculator doesn't know (counted as normal pokemon): {{names, list}}.",
-      "badFile": "{{file}} isn't the Price table spreadsheet.",
-      "emptyFile": "{{file}} is empty.",
-      "readError": "Couldn't open {{file}}.",
-      "saveFailed": "The browser didn't allow saving: the sales last until you close the page.",
-      "privacy": "Seller and buyer nicks are neither stored nor sent: they're only used to leave out trades between accounts of the same person, then discarded on the spot. Everything stays in your browser.",
-      "fragments": "Fragments: Z-Move {{zMove, integer}} · AoE {{aoe, integer}}"
+      "loading": "Fetching the market sales…",
+      "error": "Couldn't fetch the market sales. Check your connection and try again.",
+      "retry": "Try again",
+      "updated": "Sales from the last 30 days, updated on {{date}}: {{species, integer}} species and {{items, integer}} items with sales.",
+      "source": "Sales are collected automatically every 30 minutes, without nicknames, and kept in the <repo>data repository</repo>."
     },
     "evaluate": {
       "heading": "Price a pokemon",
       "listingLabel": "Listing price (optional)",
       "listingPlaceholder": "e.g. 24M",
       "currencyLabel": "Currency",
-      "waitingData": "Load the Price table .csv to see prices.",
-      "waitingFicha": "Paste the sheet to see what the pokemon is worth.",
+      "waitingFicha": "Paste the sheet to see how much the pokemon is worth.",
       "unreadable": "Couldn't read that sheet.",
+      "loading": "Fetching the sales of {{name}}…",
+      "error": "Couldn't fetch the sales of {{name}}. Check your connection and try again.",
       "outland": "Outland variant: worth much less than the normal form, and only its own sales count.",
-      "shiny": "Shiny only sells for Gems.",
-      "listingInvalid": "Couldn't understand the price. Examples: 24M, 1.5B, 300."
+      "shiny": "Shinies only sell for Gems.",
+      "listingInvalid": "Didn't understand the price. Examples: 24M, 1.5B, 300."
     },
     "result": {
       "in_coins": "In Coins",
       "in_gems": "In Gems",
       "range": "Likely range: {{low}} to {{high}}",
-      "receivesCoins": "You get ~{{net}} (15% commission)",
-      "receivesGems": "You get ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
+      "receivesCoins": "You receive ~{{net}} (15% fee)",
+      "receivesGems": "You receive ~{{net}} Gems (≈ US$ {{usd}} when withdrawn)",
       "few": "Few sales: use it as a reference, not as an exact price.",
-      "floor": "Another {{count, integer}} went for up to {{max}} Gems: the floor of buyers who take anything cheap.",
-      "noSales": "No {{name}} sales in {{currency}} among the loaded sales.",
-      "cheap": "At {{price}}, it is cheap: below the likely range.",
-      "fair": "At {{price}}, it is fairly priced: within the likely range.",
-      "expensive": "At {{price}}, it is expensive: above the likely range.",
+      "floor": "Another {{count, integer}} sold for up to {{max}} Gems: that is the floor of buyers who grab anything cheap.",
+      "noSales": "No sales of {{name}} in {{currency}} in the last 30 days.",
+      "cheap": "At {{price}}, it's cheap: below the likely range.",
+      "fair": "At {{price}}, it's fair: within the likely range.",
+      "expensive": "At {{price}}, it's expensive: above the likely range.",
+      "calcHeading": "How the price was worked out",
       "base": "Pokemon without TM: ~{{price}}",
-      "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Z-Move Fragment) = {{total}}",
-      "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
-      "missingZMove": "No Z-Move Fragment sales in {{currency}}: the Z-Move was left out. Load the Fragments tab .csv.",
-      "missingAoe": "No AoE TM Disk Piece sales in {{currency}}: the AoE was left out. Load the Fragments tab .csv.",
-      "tmNote": "Each TM is worth 10 fragments. Price table sales don't say who had a TM, so the price without TM comes from sales that may include some.",
-      "gemsSpread": "In Gems, non-shiny pokemon sell for very different prices: use it as a reference.",
-      "basis": "Species sales: {{species, integer}} · family: {{family, integer}} · last on {{date}}",
-      "correction": "Trend correction: {{percent}} (the calculation error on the last 7 days of sales)",
-      "distant": "No sales of the species or family with a score and level close to these: the price comes more from the market curve and may be further off."
+      "tmZMove": "+ Z-Move: {{pieces}} pieces × {{fragment}} = {{total}}",
+      "tmAoe": "+ AoE: {{pieces}} pieces × {{fragment}} = {{total}}",
+      "tmPieces_one": "piece price: {{count, integer}} sale",
+      "tmPieces_other": "piece price: median of {{count, integer}} sales",
+      "total": "= ~{{price}}",
+      "missingZMove": "No Z-Move piece sales in {{currency}} in the last 30 days: the Z-Move was left out.",
+      "missingAoe": "No AoE TM Disk Piece sales in {{currency}} in the last 30 days: the AoE was left out.",
+      "sameTms": "To compare: {{name}} with the same TMs sold for ~{{median}} ({{low}} to {{high}}). Sales: {{count, integer}}.",
+      "tmNote": "Each TM is worth 10 pieces. The base uses only sales without TM, and each TM adds 10 times the piece's median market price.",
+      "gemsSpread": "In Gems, non-shiny pokemon sell at very different prices: use it as a reference.",
+      "basis": "Sales without TM of the species: {{species, integer}} · of the family: {{family, integer}} · latest on {{date}}",
+      "correction": "Trend correction: {{percent}} (the calculation's error on the last 7 days of sales)",
+      "distant": "No sale of the species or the family with a score and level close to these: the price leans more on the market curve and may be further off."
+    },
+    "top": {
+      "heading": "Top sale of {{name}}",
+      "intro": "The most expensive sale of the last 30 days in each currency, with or without TM, and the sheet of the pokemon that was sold.",
+      "none": "No sales in {{currency}}.",
+      "soldAt": "Sold on {{date}}",
+      "grade": "Score {{grade}}",
+      "quality": "Quality {{quality}}",
+      "ivTotal": "IV total {{total, integer}}",
+      "refine": "Refine +{{total, integer}}",
+      "shiny": "Shiny",
+      "caption": "IV, value and refine of each stat of the sold pokemon",
+      "stat": "Stat",
+      "iv": "IV",
+      "value": "Value",
+      "refineColumn": "Refine"
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gems"
     },
     "worth": "Worth ~{{price}} {{currency}}",
-    "worthTitle": "Estimated from {{count, integer}} sales of the species (Market tab)",
+    "worthTitle": "Estimated from {{count, integer}} sales of the species in the last 30 days (Market tab)",
     "method": {
-      "weighted": "Every market sale counts, with more weight for the same species and family, similar score and level, same potency and more recent sales. Score, level and potency adjust the price.",
-      "species": "Few sales in the market: it is the median of the species, unadjusted."
+      "weighted": "Sales without TM of the family count, with more weight for the same species, similar score and level, the same potency and more recent sales. Score, level and potency adjust the price.",
+      "species": "Few sales in the family: it is the median of the species, unadjusted."
     }
+  },
+  "types": {
+    "label": "Types",
+    "title": "Types: strengths and weaknesses",
+    "defense": "Defense",
+    "attack": "Attacking with its types",
+    "weakTo": "Takes more damage from",
+    "resists": "Resists",
+    "immuneTo": "Immune to",
+    "strongAgainst": "Strong against",
+    "weakAgainst": "Weak against",
+    "huntNote": "In the hunt the effect is stronger: ×2 becomes ×2.5, ×4 becomes ×5.5, ×0.5 becomes ×0.33 and ×0.25 becomes ×0.17."
+  },
+  "footer": {
+    "sprites": "Pokemon images: <pokeapi>PokeAPI</pokeapi>, by the Pokédex number in the sheet (the shiny version when the pokemon is shiny). Outland variants have no image there and use the normal species' one (Ancient Pupitar shows Pupitar).",
+    "trademark": "Pokémon and pokemon names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. The images belong to their owners and appear here only to identify each pokemon.",
+    "unofficial": "Unofficial fan site: not affiliated with PokeIdle, Nintendo or The Pokémon Company. The rules come from the game's wiki, and the values are estimates, with no guarantee.",
+    "privacy": "Privacy: the site doesn't collect data. Your list, theme and language are saved only in this browser. The hosting (Vercel), the images and the Market sales (GitHub) receive the technical access data, such as the IP address.",
+    "copyright": "© {{year}} Davi Gurgel. All rights reserved."
   }
 }

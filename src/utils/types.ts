@@ -13,6 +13,14 @@ export type Card = {
   tag: string;
 };
 
+// Tudo o que a aba Comparar guarda: o botão Limpar volta para o estado inicial disso.
+export type CompareState = {
+  cards: Card[];
+  arena: Arena;
+  levelMode: LevelMode;
+  levelInput: string;
+};
+
 export type CardStatus = {
   ok: boolean;
   text: string;
@@ -102,10 +110,14 @@ export type XpBonus = {
   appliesTo: XpTarget[];
 };
 
+// Como o progresso dentro do nível é informado: em % (o que o jogo mostra) ou em XP.
+export type ProgressUnit = 'percent' | 'xp';
+
 export type XpFormValues = {
   target: XpTarget;
   currentLevel: string;
-  xpInLevel: string;
+  levelProgress: string;
+  progressUnit: ProgressUnit;
   targetLevel: string;
   xpPerHour: string;
   atrasadosTarget: string;
@@ -115,7 +127,8 @@ export type XpFormValues = {
 export type XpInput = {
   target: XpTarget;
   currentLevel: number;
-  xpInLevel: number;
+  levelProgress: number;
+  progressUnit: ProgressUnit;
   targetLevel: number;
   xpPerHour: number;
   atrasadosTarget: number;
@@ -137,10 +150,13 @@ export type XpPlan = {
   xpToNextLevel: number;
   hoursToNextLevel: number;
   atrasadosActive: boolean;
+  // Produto dos bônus ligados agora (o Atrasados entra com o multiplicador do nível atual).
+  activeMultiplier: number;
+  baseXpPerHour: number;
   whatIf: WhatIf[];
 };
 
-export type XpErrorReason = 'currentLevel' | 'targetLevel' | 'xpInLevel' | 'xpPerHour' | 'atrasadosTarget';
+export type XpErrorReason = 'currentLevel' | 'targetLevel' | 'xpInLevel' | 'levelPercent' | 'xpPerHour' | 'atrasadosTarget';
 
 // Os utils não escrevem texto: o erro diz o motivo, e a tela traduz (xp.errors.<reason>).
 export type XpError = {
@@ -265,50 +281,49 @@ export type ShowdownBlocker = 'shiny' | 'p5' | 'outland' | 'zMove' | 'aoe';
 
 export type Currency = 'coins' | 'gems';
 
-// Uma venda da Tabela de preços do jogo, já sem os nicks de quem vendeu e de quem comprou.
+// Um valor por stat, como veio da ficha da venda; null quando o jogo não mandou.
+export type SaleStats = Record<Stat, number | null>;
+
+// Uma venda de pokemon do Histórico global do Mercado, lida do repositório de dados do coletor.
+// Nunca tem nick: o coletor já tira vendedor, comprador e quem capturou.
 export type MarketSale = {
-  date: string; // AAAA-MM-DD HH:MM, como o jogo exporta
+  id: number; // número da venda no jogo, sequencial
+  at: number; // quando foi vendida, em ms
   species: string;
   level: number;
   currency: Currency;
   price: number;
   shiny: boolean;
-  grade: number;
+  grade: number; // a nota do jogo, a mesma da Nota da Calculadora
   ivTotal: number;
   potency: number;
   quality: number;
+  zMove: string | null; // o tipo do Z-Move (FIRE, ICE…); null sem Z-Move
+  aoe: boolean;
+  ivs: SaleStats;
+  stats: SaleStats;
+  refine: Record<CombatStat, number | null>;
+  refineTotal: number;
 };
 
 // AoE e Z-Move vêm de 10 peças iguais, vendidas no Mercado (aba Fragmentos).
 export type FragmentKind = 'zMove' | 'aoe';
 
-// Uma venda de fragmento: o preço é o de uma peça.
+// Uma venda de fragmento: o preço é o de uma peça (o lote dividido pela quantidade).
 export type FragmentSale = {
-  date: string;
+  id: number;
+  at: number;
   kind: FragmentKind;
   currency: Currency;
   price: number;
   quantity: number;
 };
 
-// Tudo o que veio dos .csv: as vendas de pokemon e as de fragmento.
+// As vendas que valem para um pokemon: as da família dele e as dos fragmentos de TM.
 export type MarketData = {
   sales: MarketSale[];
   fragments: FragmentSale[];
 };
-
-export type MarketImport =
-  | {
-    ok: true;
-    sales: MarketSale[];
-    fragments: FragmentSale[];
-    selfTrades: number;
-    junk: number;
-    invalid: number;
-    otherTypes: number;
-    unknownOutland: string[];
-  }
-  | { ok: false; reason: 'empty' | 'header' };
 
 // Como o preço saiu: da curva do mercado com as vendas pesadas pela semelhança ou, com poucas
 // vendas no mercado inteiro, da mediana da espécie.
@@ -345,10 +360,12 @@ export type PriceEstimate = PriceRange & {
   familyCount: number; // vendas das outras espécies da família (cadeia evolutiva)
   correction: number | null; // correção de tendência aplicada (1,1 = +10%); null sem correção
   distant: boolean; // nenhuma venda da espécie ou da família com nota e nível perto: preço mais incerto
-  lastSale: string;
+  lastSale: number; // quando foi a venda mais nova que entrou na conta, em ms
   base: PriceRange; // o pokemon sem TM
   tms: TmValue[];
   missingTms: FragmentKind[]; // TMs da ficha sem venda de fragmento nesta moeda
+  // Vendas de verdade da espécie com os mesmos TMs, para comparar com a conta.
+  sameTms: (PriceRange & { count: number }) | null;
   floor: { count: number; median: number } | null; // vendas por quase nada em Gemas (comprador de piso)
 };
 

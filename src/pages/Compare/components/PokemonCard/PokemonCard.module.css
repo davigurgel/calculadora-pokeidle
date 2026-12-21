@@ -1,0 +1,71 @@
+.card {
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.remove {
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tag {
+  width: 100%;
+  padding: 5px 7px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.text {
+  width: 100%;
+  padding: 6px;
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.status {
+  min-height: 1.3em;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ok {
+  color: var(--ink);
+}
+
+/* Ficha lida: a imagem ao lado do nome, com os tipos embaixo. */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.summaryText {
+  min-width: 0;
+}
+
+.summaryText .status {
+  margin: 0;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}

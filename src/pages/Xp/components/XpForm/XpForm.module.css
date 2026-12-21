@@ -1,0 +1,72 @@
+.form {
+  padding: 12px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.input {
+  width: 170px;
+  padding: 6px 8px;
+}
+
+.progress {
+  display: flex;
+  width: 170px;
+  gap: 4px;
+}
+
+.progressInput {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+}
+
+.unit {
+  padding: 6px 4px;
+}
+
+.baseRate {
+  margin: -6px 0 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.bonuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 0;
+  margin: 16px 0;
+  border: 0;
+}
+
+.legend {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}

@@ -51,6 +51,8 @@
     }
   },
   "common": {
+    "outlandLabel": "Variante de Outland",
+    "outlandInfo": "Variante de Outland: só é capturada na Outland, não evolui, nunca é shiny e não entra no Showdown. A imagem é a da espécie normal.",
     "level": "Nível",
     "levelShort": "Nv {{level, integer}}",
     "tag": "Identificação",
@@ -73,6 +75,12 @@
     },
     "tagPlaceholder": "Identificação (ex.: alt, nv 397, P3)",
     "addCard": "Adicionar pokemon",
+    "clear": {
+      "button": "Limpar",
+      "hint": "Apaga as fichas e volta a aba para o início",
+      "title": "Comparação limpa",
+      "done": "As fichas e as opções voltaram ao início."
+    },
     "status": {
       "waiting": "Aguardando a ficha.",
       "invalid": "Não achei o nível e os 6 stats. Cole a ficha inteira."
@@ -118,12 +126,22 @@
     },
     "currentLevel": "Nível atual",
     "currentLevelPlaceholder": "ex.: 397",
-    "xpInLevel": "XP já feito neste nível",
+    "levelProgress": "Progresso neste nível",
+    "progressUnit": "Unidade do progresso",
+    "progressUnits": {
+      "percent": "%",
+      "xp": "XP"
+    },
+    "levelProgressPlaceholder": {
+      "percent": "ex.: 37,5",
+      "xp": "XP já feito"
+    },
     "targetLevel": "Nível desejado",
     "targetLevelPlaceholder": "ex.: 500",
     "xpPerHour": "XP por hora",
     "xpPerHourPlaceholder": "do painel Sessão",
     "activeBonuses": "Bônus ligados agora (já estão no seu XP por hora)",
+    "baseRate": "Sem os bônus marcados (×{{multiplier}}), o seu XP por hora seria {{xp, integer}}.",
     "atrasadosTarget": "Alvo do Boost dos Atrasados",
     "atrasadosTargetSimulate": "Alvo do Boost dos Atrasados (para simular)",
     "atrasadosTargetPlaceholder": "nível do 1.000º do ranking",
@@ -141,6 +159,7 @@
       "currentLevel": "Informe o nível atual.",
       "targetLevel": "O nível desejado precisa ser maior que o atual.",
       "xpInLevel": "O XP dentro do nível passa do que o Nv {{level, integer}} pede ({{xp, integer}}).",
+      "levelPercent": "A porcentagem do nível precisa ser menor que 100%.",
       "xpPerHour": "Informe o seu XP por hora.",
       "atrasadosTarget": "Informe o nível-alvo do Boost dos Atrasados."
     },
@@ -315,7 +334,6 @@
     },
     "notes": [
       "A lista fica salva neste navegador. Ela não vai para a sua conta do jogo nem para outros aparelhos.",
-      "As imagens dos pokemon vêm do projeto PokeAPI, pelo número da Pokédex da ficha. Variantes de Outland não têm imagem lá e aparecem com um \"?\".",
       "O ⚔ dos cards é um valor estimado. Ele parte do ⚔ da ficha, o do ranking \"Pokemon Forte\". Como ⚔ = nível × 10 × score, o site troca o nível real pelo nível com que o pokemon luta em cada arena. É uma estimativa para comparar os seus pokemon entre si: o Poder no PvP e o Poder no PvE do card do jogo usam outra conta, que a wiki não publica e a ficha copiada não traz. Ficha sem ⚔ usa a soma de HP, ATK, DEF, SP.ATK e SP.DEF. Z-Move e AoE desempatam poderes iguais.",
       "Na hunt só o pokemon ativo luta, então o site aponta um único caçador. A wiki diz que o TM AoE acerta tudo numa área 11×11 e que o golpe em área limpa um bando, por isso quem tem AoE pontua o ⚔ vezes o número de selvagens por bando. A wiki não diz o tamanho do bando: o padrão é 5 e você ajusta no campo. A composição não vale na hunt.",
       "O alcance segue a regra do tabuleiro do PvP: folga = SP.ATK − o maior entre ATK e HP, pelos stats base da espécie. Folga zero ou negativa é corpo a corpo; de 1 a 24, 2 casas; de 25 a 49, 3; 50 ou mais, 4.",
@@ -380,41 +398,23 @@
     }
   },
   "market": {
-    "intro": "Quanto vale um pokemon, pelas vendas de verdade da Tabela de preços do jogo: para pôr preço no seu e para saber se um anúncio está barato.",
+    "intro": "Quanto vale um pokemon, pelas vendas de verdade do Histórico global do Mercado: para pôr preço no seu e para saber se um anúncio está barato.",
     "data": {
-      "heading": "Vendas do mercado",
-      "howTo": "No jogo, abra o Mercado, a Tabela de preços (a prancheta) e toque em Exportar planilha: na aba Pokemon, para o preço dos pokemon; na aba Fragmentos, para o preço do Fragmento de Z-Move e da AoE TM Disk Piece, que entra no valor de quem tem TM. Cada arquivo traz no máximo 5.000 vendas; buscar uma espécie antes de exportar traz mais história dela. Pode carregar vários arquivos: as vendas repetidas entram uma vez só.",
-      "load": "Carregar .csv",
-      "drop": "ou arraste os arquivos para cá",
-      "dropActive": "Solte para carregar",
-      "clear": "Apagar vendas",
-      "clearTitle": "Apagar todas as vendas carregadas",
-      "confirmTitle": "Apagar as vendas?",
-      "confirmMessage": "As vendas carregadas saem deste navegador. Para ver preços de novo, carregue o .csv outra vez.",
-      "empty": "Nenhuma venda carregada ainda.",
-      "overview_one": "{{count, integer}} venda, de {{first}} a {{last}}",
-      "overview_many": "{{count, integer}} vendas, de {{first}} a {{last}}",
-      "overview_other": "{{count, integer}} vendas, de {{first}} a {{last}}",
-      "split": "Coins: {{coins, integer}} · Gemas: {{gems, integer}} · Outland: {{outland, integer}}",
-      "reading": "Lendo os arquivos…",
-      "imported": "Vendas novas: {{added, integer}} · fragmentos: {{fragments, integer}} · repetidas: {{duplicates, integer}}",
-      "discarded": "Fora da conta: trocas entre contas da mesma pessoa: {{selfTrades, integer}} · preço sem sentido: {{junk, integer}} · linhas ilegíveis: {{invalid, integer}}",
-      "unknownOutland": "Nomes com cara de Outland que a calculadora não conhece (contam como pokemon normal): {{names, list}}.",
-      "badFile": "{{file}} não é a planilha da Tabela de preços.",
-      "emptyFile": "{{file}} está vazio.",
-      "readError": "Não consegui abrir {{file}}.",
-      "saveFailed": "O navegador não deixou salvar: as vendas valem até fechar a página.",
-      "privacy": "Os nicks de quem vendeu e de quem comprou não são guardados nem enviados: servem só para tirar da conta as trocas entre contas da mesma pessoa e são descartados na hora. Tudo fica no seu navegador.",
-      "fragments": "Fragmentos: Z-Move {{zMove, integer}} · AoE {{aoe, integer}}"
+      "loading": "Buscando as vendas do mercado…",
+      "error": "Não consegui buscar as vendas do mercado. Confira a internet e tente de novo.",
+      "retry": "Tentar de novo",
+      "updated": "Vendas dos últimos 30 dias, atualizadas em {{date}}: {{species, integer}} espécies e {{items, integer}} itens com venda.",
+      "source": "As vendas são coletadas automaticamente a cada 30 minutos, sem nicks, e ficam no <repo>repositório de dados</repo>."
     },
     "evaluate": {
       "heading": "Avaliar um pokemon",
       "listingLabel": "Preço de um anúncio (opcional)",
       "listingPlaceholder": "ex.: 24M",
       "currencyLabel": "Moeda",
-      "waitingData": "Carregue o .csv da Tabela de preços para ver os preços.",
       "waitingFicha": "Cole a ficha para ver quanto o pokemon vale.",
       "unreadable": "Não consegui ler essa ficha.",
+      "loading": "Buscando as vendas de {{name}}…",
+      "error": "Não consegui buscar as vendas de {{name}}. Confira a internet e tente de novo.",
       "outland": "Variante de Outland: vale bem menos que a forma normal, e só entram vendas dela mesma.",
       "shiny": "Shiny só se vende em Gemas.",
       "listingInvalid": "Não entendi o preço. Exemplos: 24M, 1,5B, 300."
@@ -427,30 +427,71 @@
       "receivesGems": "Você recebe ~{{net}} Gemas (≈ US$ {{usd}} no saque)",
       "few": "Poucas vendas: use como referência, não como preço certo.",
       "floor": "Outras {{count, integer}} saíram por até {{max}} Gemas: é o piso de quem compra qualquer coisa barata.",
-      "noSales": "Nenhuma venda de {{name}} em {{currency}} nas vendas carregadas.",
+      "noSales": "Nenhuma venda de {{name}} em {{currency}} nos últimos 30 dias.",
       "cheap": "Por {{price}}, está barato: abaixo da faixa provável.",
       "fair": "Por {{price}}, está no preço: dentro da faixa provável.",
       "expensive": "Por {{price}}, está caro: acima da faixa provável.",
+      "calcHeading": "Como a conta foi feita",
       "base": "Pokemon sem TM: ~{{price}}",
-      "tmZMove": "+ Z-Move: {{pieces}} × {{fragment}} (Fragmento de Z-Move) = {{total}}",
-      "tmAoe": "+ AoE: {{pieces}} × {{fragment}} (AoE TM Disk Piece) = {{total}}",
-      "missingZMove": "Sem venda de Fragmento de Z-Move em {{currency}}: o Z-Move ficou fora da conta. Carregue o .csv da aba Fragmentos.",
-      "missingAoe": "Sem venda de AoE TM Disk Piece em {{currency}}: o AoE ficou fora da conta. Carregue o .csv da aba Fragmentos.",
-      "tmNote": "Cada TM vale 10 fragmentos. As vendas da Tabela de preços não dizem quem tinha TM, então o preço sem TM vem de vendas que podem ter alguns.",
+      "tmZMove": "+ Z-Move: {{pieces}} peças × {{fragment}} = {{total}}",
+      "tmAoe": "+ AoE: {{pieces}} peças × {{fragment}} = {{total}}",
+      "tmPieces_one": "preço da peça: {{count, integer}} venda",
+      "tmPieces_many": "preço da peça: mediana de {{count, integer}} vendas",
+      "tmPieces_other": "preço da peça: mediana de {{count, integer}} vendas",
+      "total": "= ~{{price}}",
+      "missingZMove": "Sem venda da peça de Z-Move em {{currency}} nos últimos 30 dias: o Z-Move ficou fora da conta.",
+      "missingAoe": "Sem venda da AoE TM Disk Piece em {{currency}} nos últimos 30 dias: o AoE ficou fora da conta.",
+      "sameTms": "Para comparar: {{name}} com os mesmos TMs saiu por ~{{median}} (de {{low}} a {{high}}). Vendas: {{count, integer}}.",
+      "tmNote": "Cada TM vale 10 peças. A base usa só vendas sem TM, e cada TM soma 10 vezes a mediana da peça no mercado.",
       "gemsSpread": "Em Gemas, pokemon que não é shiny sai por preços muito diferentes: use como referência.",
-      "basis": "Vendas da espécie: {{species, integer}} · da família: {{family, integer}} · última em {{date}}",
+      "basis": "Vendas sem TM da espécie: {{species, integer}} · da família: {{family, integer}} · última em {{date}}",
       "correction": "Correção de tendência: {{percent}} (o erro do cálculo nas vendas dos últimos 7 dias)",
       "distant": "Nenhuma venda da espécie ou da família com nota e nível perto destes: o preço vem mais da curva do mercado e pode errar mais."
+    },
+    "top": {
+      "heading": "Maior venda de {{name}}",
+      "intro": "A venda mais cara dos últimos 30 dias em cada moeda, com ou sem TM, e a ficha do pokemon que foi vendido.",
+      "none": "Nenhuma venda em {{currency}}.",
+      "soldAt": "Vendido em {{date}}",
+      "grade": "Nota {{grade}}",
+      "quality": "Qualidade {{quality}}",
+      "ivTotal": "IV total {{total, integer}}",
+      "refine": "Refino +{{total, integer}}",
+      "shiny": "Shiny",
+      "caption": "IV, valor e refino de cada stat do pokemon vendido",
+      "stat": "Stat",
+      "iv": "IV",
+      "value": "Valor",
+      "refineColumn": "Refino"
     },
     "currency": {
       "coins": "Coins",
       "gems": "Gemas"
     },
     "worth": "Vale ~{{price}} {{currency}}",
-    "worthTitle": "Estimado com {{count, integer}} vendas da espécie (aba Mercado)",
+    "worthTitle": "Estimado com {{count, integer}} vendas da espécie nos últimos 30 dias (aba Mercado)",
     "method": {
-      "weighted": "Toda venda do mercado entra na conta, com mais peso para as da mesma espécie e família, de nota e nível parecidos, da mesma potência e mais recentes. Nota, nível e potência ajustam o preço.",
-      "species": "Poucas vendas no mercado: é a mediana da espécie, sem ajuste."
+      "weighted": "Entram as vendas sem TM da família, com mais peso para as da mesma espécie, de nota e nível parecidos, da mesma potência e mais recentes. Nota, nível e potência ajustam o preço.",
+      "species": "Poucas vendas na família: é a mediana da espécie, sem ajuste."
     }
+  },
+  "types": {
+    "label": "Tipos",
+    "title": "Tipos: forças e fraquezas",
+    "defense": "Defesa",
+    "attack": "Ataque com os tipos dele",
+    "weakTo": "Leva mais dano de",
+    "resists": "Resiste a",
+    "immuneTo": "Imune a",
+    "strongAgainst": "Forte contra",
+    "weakAgainst": "Fraco contra",
+    "huntNote": "Na hunt o efeito é maior: ×2 vira ×2,5, ×4 vira ×5,5, ×0,5 vira ×0,33 e ×0,25 vira ×0,17."
+  },
+  "footer": {
+    "sprites": "Imagens dos pokemon: <pokeapi>PokeAPI</pokeapi>, pelo número da Pokédex da ficha (a versão shiny quando o pokemon é shiny). Variantes de Outland não têm imagem lá e usam a da espécie normal (Ancient Pupitar mostra o Pupitar).",
+    "trademark": "Pokémon e os nomes dos pokemon são marcas da Nintendo, Creatures Inc. e GAME FREAK inc. As imagens pertencem aos seus donos e aparecem aqui só para identificar cada pokemon.",
+    "unofficial": "Site de fã, não oficial: não tem ligação com o PokeIdle, a Nintendo ou a The Pokémon Company. As regras vêm da wiki do jogo, e os valores são estimativas, sem garantia.",
+    "privacy": "Privacidade: o site não coleta dados. A sua lista, o tema e o idioma ficam salvos só neste navegador. A hospedagem (Vercel), as imagens e as vendas do Mercado (GitHub) recebem os dados técnicos de acesso, como o IP.",
+    "copyright": "© {{year}} Davi Gurgel. Todos os direitos reservados."
   }
 }
